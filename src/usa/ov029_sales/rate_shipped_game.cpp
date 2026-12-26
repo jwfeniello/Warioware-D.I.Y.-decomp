@@ -39,7 +39,7 @@ extern "C" void RateShippedGame(ShopRatedGame *game) {
               12;
   ClampS8_021f2a70(&rating, 0, SHOP_RATING_TOP);
   if (rating == 19) {
-    s8 roll = RandomRangeInclusive_01ff80b4(rng, 0, 4);
+    s8 roll = RandomRangeInclusiveCopy(rng, 0, 4);
     if (roll == 0 && CountEarnedMedals(save) >= 80)
       rating = 19;
     else if (roll == 1)
@@ -53,7 +53,7 @@ extern "C" void RateShippedGame(ShopRatedGame *game) {
     else
       rating = 10;
   } else if (rating == 18) {
-    s8 roll = RandomRangeInclusive_01ff80b4(rng, 0, 2);
+    s8 roll = RandomRangeInclusiveCopy(rng, 0, 2);
     switch (roll) {
     case 0:
       rating = 18;
@@ -66,7 +66,7 @@ extern "C" void RateShippedGame(ShopRatedGame *game) {
       break;
     }
   } else if (rating >= 11 && rating <= 17) {
-    s8 roll = RandomRangeInclusive_01ff80b4(rng, 0, 2);
+    s8 roll = RandomRangeInclusiveCopy(rng, 0, 2);
     switch (roll) {
     case 0:
       roll = 1;
@@ -80,7 +80,7 @@ extern "C" void RateShippedGame(ShopRatedGame *game) {
     }
     rating += roll;
   } else if (rating >= 0 && rating <= 10)
-    rating += (s8)RandomRangeInclusive_01ff80b4(rng, -1, 1);
+    rating += (s8)RandomRangeInclusiveCopy(rng, -1, 1);
   if (rating <= 17 && CountEarnedMedals(save) >= 60)
     rating++;
   ClampS8_021f2a70(&rating, 0, SHOP_RATING_TOP);

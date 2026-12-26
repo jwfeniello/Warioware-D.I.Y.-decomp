@@ -17,7 +17,7 @@ extern "C" {
 void GetVectorReverseBegin(ReverseIterator *, void *),       /* rbegin() */
     MakeReverseIterator(ReverseIterator *, void *),     /* rend() */
     PostIncrementReverseIterator(ReverseIterator *, ReverseIterator *, int); /* it++ */
-int IteratorNotEqual_020017cc(ReverseIterator *, ReverseIterator *);
+int ReverseIteratorsDiffer(ReverseIterator *, ReverseIterator *);
 Item **DereferenceReverseIterator(ReverseIterator *);               /* &*it */
 }
 
@@ -26,7 +26,7 @@ Item **DereferenceReverseIterator(ReverseIterator *);               /* &*it */
 extern "C" void DispatchCollectionItems(Collection *owner) {
   ReverseIterator it, previous, end;
   GetVectorReverseBegin(&it, &owner->list);
-  while ((MakeReverseIterator(&end, &owner->list), IteratorNotEqual_020017cc(&it, &end))) {
+  while ((MakeReverseIterator(&end, &owner->list), ReverseIteratorsDiffer(&it, &end))) {
     Item *item = *DereferenceReverseIterator(&it);
     item->methods[7](item);
     PostIncrementReverseIterator(&previous, &it, 0);

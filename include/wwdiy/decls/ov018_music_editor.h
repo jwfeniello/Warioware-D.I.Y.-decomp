@@ -34,7 +34,7 @@ void CopySoundTrackIcon(void *self, void *p); /* 0x021dee6c */
 void UploadDrumPreviewTiles(void *self); /* 0x021def24 */
 void DrawInstrumentGroupIcons(void *); /* 0x021dfe80 */
 
-void SetSoundEditorPanelFlags_021e6f48(void *editor, s32 on); /* 0x021e6f48 */
+void SetSoundEditorPanelFlags(void *editor, s32 on); /* 0x021e6f48 */
 
 void ConfigureScoreWindow(void *); /* 0x021ea214 */
 void RefreshPatternOverview(void *); /* 0x021eac94 */

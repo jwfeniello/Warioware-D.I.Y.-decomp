@@ -11,15 +11,15 @@ typedef unsigned char u8;
  RestoreSavedTrackVolumes();
  RestoreSavedTrackPans();
  RestoreSavedTrackInstruments();
- SetSoundEditorPanelVisibilityWide_021f7428();
+ SetSoundEditorPanelVisibilityWide();
 extern s32 gScreens[];
 extern s32 gMessageBank;
 extern u8 target_021a2b75;
 s32 GetMessageString();
 
 /* Shows the slot widgets of columns 2-9 again. */
-void CallWithFlagTrue_021f3264(ArrangementScene *scene) {
-    SetSoundEditorPanelVisibilityWide_021f7428(scene, 1);
+void ShowWideSlotWidgetsA(ArrangementScene *scene) {
+    SetSoundEditorPanelVisibilityWide(scene, 1);
 }
 
 /* Applies RestoreSavedTrackVolumes to the picker track, restores the
@@ -54,8 +54,8 @@ void ShowSoundEditorControls(ArrangementScene *scene) {
 }
 
 /* Shows the slot widgets of columns 2-9 again. */
-void CallWithFlagTrue_021f32dc(ArrangementScene *scene) {
-    SetSoundEditorPanelVisibilityWide_021f7428(scene, 1);
+void ShowWideSlotWidgetsB(ArrangementScene *scene) {
+    SetSoundEditorPanelVisibilityWide(scene, 1);
 }
 
 /* Turns off the scene's element at 0xD4C (the call passes no argument; r0

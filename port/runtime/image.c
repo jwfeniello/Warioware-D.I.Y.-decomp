@@ -16,7 +16,7 @@ extern int port_overlay_active[128];
 
 #define OV_GRAPHICS 17
 #define CONSTRUCT_PAINT_SCREEN 0x021de4e0  // ConstructGraphicsEditorPaintScene(editor) -> editor
-#define DESTRUCT_PAINT_SCREEN 0x021df070   // DestructGraphicsEditorScene_021df070(editor)
+#define DESTRUCT_PAINT_SCREEN 0x021df070   // DestructGraphicsEditorScene(editor)
 #define SAVE_UNDO_SNAPSHOT 0x021f1a80      // SaveCanvasUndoSnapshot(editor)
 #define GET_CLEAR_COLOR 0x021f5de8         // GetCanvasClearColor(editor): 0 or 14
 

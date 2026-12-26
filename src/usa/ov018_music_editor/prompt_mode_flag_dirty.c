@@ -11,7 +11,7 @@ extern s8 target_021a2b75;
 
 /* Animates the prompt text for `widget`, with entry 1 of the table for the
  * rhythm track and entry 0 for a melodic track. */
-void OpenPromptWithModeFlag_021e77bc(NoteEditor *editor, MusicWidget *widget) {
+void ShowNoteEditorButtonHint(NoteEditor *editor, MusicWidget *widget) {
     s32 entry;
 
     if (gMusicEditTrack == MUSIC_RHYTHM_TRACK) {

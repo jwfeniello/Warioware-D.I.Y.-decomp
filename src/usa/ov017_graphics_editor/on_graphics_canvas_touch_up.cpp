@@ -38,10 +38,10 @@ void SetControlVisibility(GraphicsWidget *, u8 visible);
 void SetSlideInFromTop(GraphicsWidget *, int frames);
 void SwapCoordinates(int *, int *);
 int abs(int);
-void ClearFieldAndResetCastSprite_021ea254(GraphicsEditor *, GraphicsWidget *);
-void ClearFieldAndResetCastSprite_021ea334(GraphicsEditor *, GraphicsWidget *);
-void ClearFieldAndResetCastSprite_021ea418(GraphicsEditor *, GraphicsWidget *);
-void ClearFieldAndResetCastSprite_021ea4f8(GraphicsEditor *, GraphicsWidget *);
+void StopCanvasScrollYNegative(GraphicsEditor *, GraphicsWidget *);
+void StopCanvasScrollYPositive(GraphicsEditor *, GraphicsWidget *);
+void StopCanvasScrollXNegative(GraphicsEditor *, GraphicsWidget *);
+void StopCanvasScrollXPositive(GraphicsEditor *, GraphicsWidget *);
 
 extern int gGraphicsEditFrame;
 extern u8 gPaintScreenCallbacks[1552]; /* PaintStep[194] */
@@ -266,8 +266,8 @@ extern "C" void OnGraphicsCanvasTouchUp(GraphicsEditor *editor)
         StopSoundPlayer(&editor->toolSound, 0);
     StopSoundPlayer(&editor->strokeSound, 0);
     StopSoundPlayer(&editor->canvasScrollSound, 0);
-    ClearFieldAndResetCastSprite_021ea254(editor, &editor->buttons[28]);
-    ClearFieldAndResetCastSprite_021ea334(editor, &editor->buttons[29]);
-    ClearFieldAndResetCastSprite_021ea418(editor, &editor->buttons[30]);
-    ClearFieldAndResetCastSprite_021ea4f8(editor, &editor->buttons[31]);
+    StopCanvasScrollYNegative(editor, &editor->buttons[28]);
+    StopCanvasScrollYPositive(editor, &editor->buttons[29]);
+    StopCanvasScrollXNegative(editor, &editor->buttons[30]);
+    StopCanvasScrollXPositive(editor, &editor->buttons[31]);
 }

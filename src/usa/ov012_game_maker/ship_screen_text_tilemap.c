@@ -9,7 +9,7 @@ s32 SetRomDirectory();
 s32 FillTilemapRange();
 s32 LoadScreenTilemap();
 s32 ClearGame();
-s32 DrawSpriteText_020376c4();
+s32 DrawColoredSpriteText();
 /* data_0219f010: a main-binary state block; its byte 0xD3 is 1 while the
  * song preview plays (StartSongPreview) and cleared on leaving. */
 extern s32 target_0219f010;
@@ -79,7 +79,7 @@ void LoadEditorTextFieldTilemap(MicrogameMaker *scene) {
 
 /* For an object, draws its name (or the placeholder message) into the
  * object name label. */
-void DrawSelectedObjectName_021e7484(MicrogameMaker *scene) {
+void DrawMakerObjectName(MicrogameMaker *scene) {
     s32 name;
 
     if (gMakerArtItem == MAKER_ART_BACKGROUND) {
@@ -89,5 +89,5 @@ void DrawSelectedObjectName_021e7484(MicrogameMaker *scene) {
     if (name == 0) {
         name = GetMessageString(&gMessageBank, MSG_UNNAMED_OBJECT);
     }
-    DrawSpriteText_020376c4(&scene->objectNameWidgets[OBJECT_NAME_LABEL], name, 0xE);
+    DrawColoredSpriteText(&scene->objectNameWidgets[OBJECT_NAME_LABEL], name, 0xE);
 }

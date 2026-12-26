@@ -12,6 +12,6 @@ void ReloadStaffRoll(StaffRoll *scene) {
 }
 
 /* Slot 12 of the staff roll's vtable: FreeStaffRollResources. */
-void CallFreeSceneResources_021e0324(StaffRoll *scene) {
+void CallFreeStaffRollResources(StaffRoll *scene) {
     FreeStaffRollResources(scene);
 }

@@ -13,7 +13,7 @@ extern GeneratorRhythm *ComposeGeneratedSong_data_022004d0[], *ComposeGeneratedS
 extern GeneratorDrumPattern *ComposeGeneratedSong_data_022004a0[];
 extern GeneratorPreset *ComposeGeneratedSong_data_0220c4fc[], *ComposeGeneratedSong_data_0220c4f0[];
 extern GeneratorRhythmPreset *ComposeGeneratedSong_data_0220c4e4[];
-void GenerateChordSequence_021f9a60(SongGeneratorPanel *),
+void GenerateChordSequence(SongGeneratorPanel *),
     ChooseGeneratedRhythmPatterns(SongGeneratorPanel *),
     GenerateSongMelody(SongGeneratorPanel *, MusicPattern *),
     GenerateSongBass(SongGeneratorPanel *, MusicPattern *),
@@ -82,7 +82,7 @@ extern "C" void ComposeGeneratedSong(SongGeneratorPanel *panel, MusicPattern *pa
     panel->melodyRhythmTable = ComposeGeneratedSong_data_022004d0[panel->style];
     panel->bassRhythmTable = ComposeGeneratedSong_data_02200488[panel->style];
     panel->drumTable = ComposeGeneratedSong_data_022004a0[panel->style];
-    GenerateChordSequence_021f9a60(panel);
+    GenerateChordSequence(panel);
     ChooseGeneratedRhythmPatterns(panel);
     GenerateSongMelody(panel, patterns);
     GenerateSongBass(panel, patterns);

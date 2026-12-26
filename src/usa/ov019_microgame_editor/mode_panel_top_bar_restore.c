@@ -71,7 +71,7 @@ void RefreshEditorModePanelA(MicrogameEditor *editor) {
 }
 
 /* Enables input on the editor panels (SetEditorPanelInputDisabled(editor, 0)). */
-void CallWithFlagFalse(MicrogameEditor *editor) {
+void EnableEditorPanelInput(MicrogameEditor *editor) {
     SetEditorPanelInputDisabled(editor, 0);
 }
 
@@ -88,7 +88,7 @@ void SlideEditorTopBarOut(MicrogameEditor *editor) {
 /* Leaves the editor. In a lesson it first sets data_021a2b70, prepares the
  * lesson's template rules and, when the menu slot stored at data_021cad24 +
  * 0xB54 is in state 1, marks it 2 and commits the save. */
-void ExitEditorSceneAndCommitSave_021e031c(MicrogameEditor *editor) {
+void ExitEditorSceneAndCommitSave(MicrogameEditor *editor) {
     s32 slot;
 
     StartSceneBase();

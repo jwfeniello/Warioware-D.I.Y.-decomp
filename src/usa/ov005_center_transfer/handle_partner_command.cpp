@@ -6,7 +6,7 @@
 extern "C" SceneCallback gCenterStepReceiveRequestedKind;
 extern "C" SceneCallback gCenterStepSendProductKind_2;
 extern "C" SceneCallback gCenterStepSendRequestedKind;
-#define kDoNothing_021e770c gCenterSteps[511]  /* 021e770c */
+#define kCenterStep511_Wait gCenterSteps[511]  /* 021e770c */
 #define kStopExchange gCenterSteps[510]  /* 021e61b4 */
 #define kReceiveRequestedKind gCenterStepReceiveRequestedKind  /* 021e7570 */
 #define kSendProductKind gCenterStepSendProductKind_2  /* 021e6d28 */
@@ -51,7 +51,7 @@ extern "C" void HandlePartnerCommand(CenterScene *scene) {
     } else
       ShowWindowText(scene, GetMessageString(gMessageBank, CENTER_MESSAGE(0x3b)), &scene->control28610,
                              &scene->baseWindow1);
-    SceneCallback onOk = kDoNothing_021e770c;
+    SceneCallback onOk = kCenterStep511_Wait;
     onOk.adjust -= SCENE_CALLBACK_ADJUST;
     ShowPromptSingleA(scene, onOk, gNoCallback);
     scene->root.flags |= SCENE_CONTROL_LOCKED;

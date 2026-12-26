@@ -9,12 +9,12 @@
 #include "wwdiy/decls/main_lib_nitro.h"
 extern "C" {
 MicrogameRuntime *OperatorNew(unsigned),
-    *ConstructMicrogameRuntime_01ff9bc0(MicrogameRuntime *);
+    *ConstructMicrogameRuntime(MicrogameRuntime *);
 void ResetMicrogameRuntime(MicrogameRuntime *, int seed),
     DecodeMicrogameRulesAndInitializeObjects(MicrogameRuntime *),
     DrawMicrogameThumbnail(MicrogameRuntime *, CanvasSurface *, int, int, int),
     DestructMicrogameRuntime(MicrogameRuntime *),
-    OperatorDelete_02002878(MicrogameRuntime *);
+    OperatorDelete(MicrogameRuntime *);
 }
 
 // Makes the game's thumbnail (GAME_PREVIEW): runs the game's start state in a
@@ -23,7 +23,7 @@ void ResetMicrogameRuntime(MicrogameRuntime *, int seed),
 extern "C" void BuildGamePreviewTiles(u8 *game) {
   MicrogameRuntime *preview = OperatorNew(sizeof(MicrogameRuntime));
   if (preview)
-    preview = ConstructMicrogameRuntime_01ff9bc0(preview);
+    preview = ConstructMicrogameRuntime(preview);
   ResetMicrogameRuntime(preview, ((CreationHeader *)game)->previewSeed);
   preview->game = game;
   DecodeMicrogameRulesAndInitializeObjects(preview);
@@ -34,7 +34,7 @@ extern "C" void BuildGamePreviewTiles(u8 *game) {
   MIi_CpuCopyFast(canvas.pixels, game + GAME_PREVIEW, GAME_PREVIEW_SIZE);
   if (preview) {
     DestructMicrogameRuntime(preview);
-    OperatorDelete_02002878(preview);
+    OperatorDelete(preview);
   }
   DestructImageBuffer(&canvas);
 }

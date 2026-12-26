@@ -26,7 +26,7 @@ int IsShelfEntryInSlot(Shelf *shelf, int slot) {
 
 /* The step of the item in the extra slot (SHELF_HANDLER_EXTRA_SLOT_STEP): it
  * follows sprite9534. */
-void FollowShelfSprite9534(int shelf, void *item) {
+void FollowShelfExtraSlot(int shelf, void *item) {
     PlaceDisplayObjectAt(item, shelf + 0x9534);
 }
 

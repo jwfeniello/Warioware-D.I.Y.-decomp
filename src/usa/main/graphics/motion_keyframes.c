@@ -45,13 +45,13 @@ void *DestructKeyframeVector(Vector *vector) {
         size = vector->size;
         MemClear(&tag, 1);
         vector->size = vector->size - size;
-        OperatorDelete_02002878(vector->data);
+        OperatorDelete(vector->data);
     }
     return vector;
 }
 
 /* The same code for a second element type. */
-void *DestroyVectorStorage_0200dc54(Vector *vector) {
+void *FreeKeyframeVectorStorage(Vector *vector) {
     int tag;
     int size;
 
@@ -59,7 +59,7 @@ void *DestroyVectorStorage_0200dc54(Vector *vector) {
         size = vector->size;
         MemClear(&tag, 1);
         vector->size = vector->size - size;
-        OperatorDelete_02002878(vector->data);
+        OperatorDelete(vector->data);
     }
     return vector;
 }

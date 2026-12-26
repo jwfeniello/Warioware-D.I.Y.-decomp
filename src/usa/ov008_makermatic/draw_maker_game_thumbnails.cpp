@@ -5,11 +5,11 @@
 typedef unsigned char u8;
 extern "C" {
 extern u8 gRandom[];
-u8 *OperatorNew(unsigned), *ConstructMicrogameRuntime_01ff9bc0(u8 *);
+u8 *OperatorNew(unsigned), *ConstructMicrogameRuntime(u8 *);
 void ResetMicrogameRuntime(u8 *, int),
     DecodeMicrogameRulesAndInitializeObjects(u8 *),
     DrawMicrogameThumbnail(u8 *, CanvasSurface *, int, int, int),
-    DestructMicrogameRuntime(u8 *), OperatorDelete_02002878(u8 *),
+    DestructMicrogameRuntime(u8 *), OperatorDelete(u8 *),
     QueueTileLayerUpload(MakerMaticPreview *);
 }
 /* The microgame runtime object (wwdiy/microgame.h); its first word is the
@@ -34,7 +34,7 @@ extern "C" void DrawMakerGameThumbnails(MakerMatic *scene) {
     if (IsCreationHeaderValid(game)) {
       runtime = OperatorNew(MICROGAME_RUNTIME_SIZE);
       if (runtime)
-        runtime = ConstructMicrogameRuntime_01ff9bc0(runtime);
+        runtime = ConstructMicrogameRuntime(runtime);
       ResetMicrogameRuntime(runtime, NextMicrogameRandomValue(gRandom));
       *(u8 **)runtime = game;
       DecodeMicrogameRulesAndInitializeObjects(runtime);
@@ -43,7 +43,7 @@ extern "C" void DrawMakerGameThumbnails(MakerMatic *scene) {
       DrawMicrogameThumbnail(runtime, thumbnail, 1, 0, 1);
       if (runtime) {
         DestructMicrogameRuntime(runtime);
-        OperatorDelete_02002878(runtime);
+        OperatorDelete(runtime);
       }
     }
   }

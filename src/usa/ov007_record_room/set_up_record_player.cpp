@@ -29,7 +29,7 @@ typedef void (*ClearCanvas)(void *canvas, int color);
 #define CLEAR_CANVAS(canvas, color) (*(ClearCanvas **)((canvas) + 20))[1](canvas, color)
 
 extern "C" {
-void ShutdownSceneResources_021e009c(RecordPlayer *);
+void ReleaseRecordRoomResources(RecordPlayer *);
 void InitializeScenePromptControls(RecordPlayer *);
 void ResetScreenSettings(ScreenSettings *);
 void ApplyDisplaySettings(ScreenSettings *);
@@ -116,7 +116,7 @@ static inline int SongBpm(int tempo) {
  * drawn into cardTitles), places the discs of the banks that hold records,
  * loads the first record and draws the texts of the list's rows. */
 extern "C" void SetUpRecordPlayer(RecordPlayer *player) {
-  ShutdownSceneResources_021e009c(player);
+  ReleaseRecordRoomResources(player);
   InitializeScenePromptControls(player);
   ResetScreenSettings(gScreens);
   SCREEN_WORD(SCREEN_SUB, 0x08) = 0;

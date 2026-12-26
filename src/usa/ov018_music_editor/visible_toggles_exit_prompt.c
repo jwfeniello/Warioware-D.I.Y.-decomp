@@ -5,12 +5,12 @@ typedef unsigned char u8;
 
  ReturnToPreviousScene();
  ShowTimedButtonHint();
- SetSoundEditorPanelVisibilityNarrow_021f74d8();
+ SetSoundEditorPanelVisibilityNarrow();
 extern u8 target_021a2b75;
 
 /* Marks the scene dirty through the scene manager and clears
  * target_021a2b75. */
-void ExitSceneAndClearFlag_021f3438(ArrangementScene *scene) {
+void ExitSceneAndClearFlag(ArrangementScene *scene) {
     ReturnToPreviousScene(scene->sceneManager);
     if (target_021a2b75 != 0) {
         target_021a2b75 = 0;
@@ -18,29 +18,29 @@ void ExitSceneAndClearFlag_021f3438(ArrangementScene *scene) {
 }
 
 /* The next four show or hide the slot widgets of columns 3-8
- * (SetSoundEditorPanelVisibilityNarrow_021f74d8). This one hides them. */
-void SetVisibleFalse_021f32ec(ArrangementScene *scene) {
-    SetSoundEditorPanelVisibilityNarrow_021f74d8(scene, 0);
+ * (SetSoundEditorPanelVisibilityNarrow). This one hides them. */
+void HideNarrowSlotWidgetsA(ArrangementScene *scene) {
+    SetSoundEditorPanelVisibilityNarrow(scene, 0);
 }
 
 /* Shows them. */
-void SetVisibleTrue_021f331c(ArrangementScene *scene) {
-    SetSoundEditorPanelVisibilityNarrow_021f74d8(scene, 1);
+void ShowNarrowSlotWidgetsB(ArrangementScene *scene) {
+    SetSoundEditorPanelVisibilityNarrow(scene, 1);
 }
 
 /* Shows them. */
-void SetVisibleTrue_021f32fc(ArrangementScene *scene) {
-    SetSoundEditorPanelVisibilityNarrow_021f74d8(scene, 1);
+void ShowNarrowSlotWidgetsA(ArrangementScene *scene) {
+    SetSoundEditorPanelVisibilityNarrow(scene, 1);
 }
 
 /* Hides them. */
-void SetVisibleFalse_021f330c(ArrangementScene *scene) {
-    SetSoundEditorPanelVisibilityNarrow_021f74d8(scene, 0);
+void HideNarrowSlotWidgetsB(ArrangementScene *scene) {
+    SetSoundEditorPanelVisibilityNarrow(scene, 0);
 }
 
 /* Animates the prompt text for `widget`, with entry 1 of the table when the
  * picker is on the rhythm track and entry 0 otherwise. */
-void OpenPromptWithModeFlag_021f3378(ArrangementScene *scene, MusicWidget *widget) {
+void ShowArrangementButtonHint(ArrangementScene *scene, MusicWidget *widget) {
     s32 entry;
 
     if (scene->pickerTrack == MUSIC_RHYTHM_TRACK) {

@@ -35,7 +35,7 @@ void ShowButtonHint(GraphicsEditor *, GraphicsWidget *, int), PlaySoundEffect(Gr
  * AnimateGraphicsFrameCreation (50). */
 extern "C" void PressAddFrameButton(GraphicsEditor *editor,
                                                                   GraphicsWidget *control) {
-  if (FinishGraphicsToolStep_021f4ea4((u8 *)editor))
+  if (FinishGraphicsToolStep((u8 *)editor))
     return;
   u8 **context = &gSaveWriteRecord;
   if (GetObjectArtFrameCount(*context, gGraphicsEditObject, gGraphicsEditAnimation) == MAX_FRAMES) {

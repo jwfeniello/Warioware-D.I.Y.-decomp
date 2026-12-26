@@ -34,7 +34,7 @@ extern "C" int AnimateAnimationCopyCost(GraphicsObjectMenu *menu, GraphicsWidget
     frame = cost;
   u8 *const layer = gMainBg1;
   CopyTilemap(layer, 3, 5, &menu->tilemaps[3]);
-  DrawNumberAlt(layer, 9, 7, available - frame, 3, 15);
+  DrawTwoRowNumber(layer, 9, 7, available - frame, 3, 15);
   DrawNumber(layer, 17, 7, cost - frame, 3, 15);
   DrawNumber(layer, 25, 7, available - cost, 3, 15);
   return clock->timer >= (cost + COST_END_DELAY) * 4096;

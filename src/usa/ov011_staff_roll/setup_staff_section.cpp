@@ -9,7 +9,7 @@ int GetSpriteTileNumber(void *);
 void NNS_G2dCharCanvasInitForOBJ1D(CharCanvas *, u8 *characters, int width, int height, int colorBits);
 const char *GetMessageString(u8 *, int);
 void NNSi_G2dTextCanvasDrawText(TextCanvas *, int x, int y, int color, int flags, const char *, Direction);
-int RandomRangeInclusive_01ff80b4(u8 *, int, int);
+int RandomRangeInclusiveCopy(u8 *, int, int);
 void PositionStaffTargetSprites(StaffRoll *, int, int x, int y);
 void SetControlVisibility(void *, int);
 int GetStaffCreatureAnimation(StaffRoll *, int kind);
@@ -86,7 +86,7 @@ extern "C" void SetupStaffSection(StaffRoll *scene, int which) {
     }
 
     StaffFormation *formation = 0;
-    int choice = RandomRangeInclusive_01ff80b4(gRandom, 0, 2);
+    int choice = RandomRangeInclusiveCopy(gRandom, 0, 2);
     switch (scene->targetCount) {
     case 0:
         break;
@@ -110,7 +110,7 @@ extern "C" void SetupStaffSection(StaffRoll *scene, int which) {
         break;
     }
     bool longStay = false;
-    if (RandomRangeInclusive_01ff80b4(gRandom, 0, 1))
+    if (RandomRangeInclusiveCopy(gRandom, 0, 1))
         longStay = true;
     if (formation) {
         for (int i = 0; i < scene->targetCount; i++) {
@@ -129,7 +129,7 @@ extern "C" void SetupStaffSection(StaffRoll *scene, int which) {
             target->x = target->startX;
             target->y = target->startY;
             target->frames = 0;
-            target->angle = RandomRangeInclusive_01ff80b4(gRandom, 0, 0xFFFF);
+            target->angle = RandomRangeInclusiveCopy(gRandom, 0, 0xFFFF);
             target->fadeFrames = 0;
             target->enterFrames = formation[i].enterFrames;
             target->leaveFrames = formation[i].leaveFrames;

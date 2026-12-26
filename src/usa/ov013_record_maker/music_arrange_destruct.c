@@ -10,14 +10,14 @@
 #include "wwdiy/decls/ov013_record_maker.h"
 
 extern int target_021e358c;
-void ReleaseSceneResources_021dffd4(void *);
+void ReleaseRecordHomeResources(void *);
 
 /* The members in reverse order of construction, then the scene base. */
 #define DESTROY_RECORD_HOME(home)                                                       \
     (home)->base.vtable = &vtable_CRTHome_021e3878;                                             \
     (home)->virtualBase = &vtable_CRTHome_021e3948;                                             \
     (home)->base.control.vtable = &vtable_CRTHome;                                     \
-    ReleaseSceneResources_021dffd4(home);                                               \
+    ReleaseRecordHomeResources(home);                                               \
     DestructKeyboard(&(home)->keyboard);                                              \
     DestructEventProc(&(home)->script);                                                 \
     DestructMask(&(home)->scriptText);                                            \
@@ -64,6 +64,6 @@ void *DestructMusicArrangeScene(RecordHome *home) {
 /* The scene's deleting destructor: the destructor, then frees the object. */
 void *DestructMusicArrangeSceneDeleting(RecordHome *home) {
     DESTROY_RECORD_HOME(home);
-    OperatorDelete_02002878(home);
+    OperatorDelete(home);
     return home;
 }

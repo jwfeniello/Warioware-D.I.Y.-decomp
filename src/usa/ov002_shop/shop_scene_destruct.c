@@ -23,7 +23,7 @@ extern s32 vtable_CShop;
 extern s32 vtable_CShop_021f04f0;
 s32 DestructSavingWindow(void *);
 void * DestructStagePlate(void *);
-void ReleaseSceneResources_021e1964(void *);
+void ReleaseShopResources(void *);
 
 /* The scene's destructor (vtable slot 0): frees the resources, then destroys
  * the members in the reverse order of the constructor (0x021de824) and the
@@ -32,7 +32,7 @@ void *DestructShopScene(ShopScene *scene) {
     scene->base.vtable = &vtable_CShop_021f0420;
     scene->virtualBaseVtable = &vtable_CShop_021f04f0;
     scene->base.control.vtable = &vtable_CShop;
-    ReleaseSceneResources_021e1964(scene);
+    ReleaseShopResources(scene);
     DestructSoundPlayer(&scene->sound2EA5C);
     DESTROY_ARRAY(scene->musicSounds, DestructSoundPlayer);
     DestructKeyboard(&scene->keyboard);
@@ -108,7 +108,7 @@ void *DeletingDestructShopScene(ShopScene *scene) {
     scene->base.vtable = &vtable_CShop_021f0420;
     scene->virtualBaseVtable = &vtable_CShop_021f04f0;
     scene->base.control.vtable = &vtable_CShop;
-    ReleaseSceneResources_021e1964(scene);
+    ReleaseShopResources(scene);
     DestructSoundPlayer(&scene->sound2EA5C);
     DESTROY_ARRAY(scene->musicSounds, DestructSoundPlayer);
     DestructKeyboard(&scene->keyboard);
@@ -176,7 +176,7 @@ void *DeletingDestructShopScene(ShopScene *scene) {
     DESTROY_ARRAY(scene->boothImages, DestructImageBuffer);
     DESTROY_ARRAY(scene->boothTopImages, DestructImageBuffer);
     DestructSceneBase(scene, &target_021efd8c);
-    OperatorDelete_02002878(scene);
+    OperatorDelete(scene);
     return scene;
 }
 

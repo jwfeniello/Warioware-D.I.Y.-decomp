@@ -22,7 +22,7 @@ unsigned short *GetTouchHistoryEntry(void *touch, int index);
 void MI_CpuCopy8(const void *source, void *destination, unsigned size);
 void HandleSoundPanelListTouch(NoteEditor *editor, MusicWidget *area);
 void ConfigureScoreWindow(NoteEditor *editor);
-void SetSoundEditorPanelFlags_021e6f48(NoteEditor *editor, int locked);
+void SetSoundEditorPanelFlags(NoteEditor *editor, int locked);
 void MarkNoteEditorEdited(NoteEditor *editor);
 void UpdateTrackIndicatorSprite(NoteEditor *editor);
 }
@@ -85,13 +85,13 @@ extern "C" void ShowNoteEditorHelp(NoteEditor *editor) {
  * command, SCRIPT_PANEL_SLOT_18 and _19): hide the sound panel's button
  * widgets314C[1] and play the motion of widgets314C[0] backwards or
  * forwards. */
-extern "C" void ShowSoundPanelButtonSlot18(NoteEditor *editor) {
+extern "C" void PlaySoundPanelMotionBackwards(NoteEditor *editor) {
   editor->flag24C4 = 1;
   SetControlVisibility(&editor->widgets314C[1], 0);
   SetMotionReverse(&editor->widgets314C[0], 1);
 }
 
-extern "C" void ShowSoundPanelButtonSlot19(NoteEditor *editor) {
+extern "C" void PlaySoundPanelMotionForwards(NoteEditor *editor) {
   editor->flag24C4 = 1;
   SetControlVisibility(&editor->widgets314C[1], 0);
   SetMotionReverse(&editor->widgets314C[0], 0);
@@ -119,7 +119,7 @@ extern "C" int GetTouchYInMusicWidget(MusicWidget *widget, int touch) {
 extern "C" void ReturnToScoreFromPrompt(NoteEditor *editor) {
   SetControlVisibility(&editor->widgets44D4[3], 1);
   ConfigureScoreWindow(editor);
-  SetSoundEditorPanelFlags_021e6f48(editor, 0);
+  SetSoundEditorPanelFlags(editor, 0);
   if ((unsigned char)editor->flag2B778 != 0)
     SetEntryAnimation(&editor->widgets314C[1], 1, 0);
 }
@@ -127,7 +127,7 @@ extern "C" void ReturnToScoreFromPrompt(NoteEditor *editor) {
 extern "C" void ReturnToScoreFromPromptB(NoteEditor *editor) {
   SetControlVisibility(&editor->widgets44D4[3], 1);
   ConfigureScoreWindow(editor);
-  SetSoundEditorPanelFlags_021e6f48(editor, 0);
+  SetSoundEditorPanelFlags(editor, 0);
 }
 
 /* Closes the song generator or the track settings and keeps the result,
@@ -136,7 +136,7 @@ extern "C" void ReturnToScoreFromPromptB(NoteEditor *editor) {
  * point. */
 extern "C" void KeepMusicSettings(NoteEditor *editor) {
   editor->settingsOpen = 0;
-  SetSoundEditorPanelFlags_021e6f48(editor, 0);
+  SetSoundEditorPanelFlags(editor, 0);
   SetControlVisibility(&editor->widgets44D4[3], 1);
   MI_CpuCopy8(&editor->backups[2], &editor->backups[0], sizeof(MusicPattern));
   MarkNoteEditorEdited(editor);
@@ -154,7 +154,7 @@ extern "C" void SwapNotes(volatile signed char *a, volatile signed char *b) {
 }
 
 /* An empty touch handler (entry 68 of the note editor's table). */
-extern "C" void DoNothing_021e8f00(void) {
+extern "C" void OnNoteGridLeave(void) {
 }
 
 /* Release handler of the keyboard, probably: forgets the last key

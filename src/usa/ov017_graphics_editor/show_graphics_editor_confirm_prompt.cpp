@@ -46,7 +46,7 @@ class CallbackOwner;
 typedef void (CallbackOwner::*Callback)();
 
 extern "C" {
-s32 FinishGraphicsToolStep_021f4ea4(GraphicsEditor *);
+s32 FinishGraphicsToolStep(GraphicsEditor *);
 void ShowButtonStateAndPlaySound(GraphicsEditor *, u32 *, int, int, int);
 void ApplyGraphicsSelection(GraphicsEditor *);
 void EnableGraphicsEditorLayerFlags(GraphicsEditor *);
@@ -80,11 +80,11 @@ extern "C" void ShowGraphicsEditorConfirmPrompt(GraphicsEditor *editor, u32 *but
 {
     Text text;
 
-    if (FinishGraphicsToolStep_021f4ea4(editor) != 0)
+    if (FinishGraphicsToolStep(editor) != 0)
         return;
     ShowButtonStateAndPlaySound(editor, button, editor->flag1CDCF, 1, 0);
     ApplyGraphicsSelection(editor);
-    FinishGraphicsToolStep_021f4ea4(editor);
+    FinishGraphicsToolStep(editor);
     editor->toolStep = 0;
     if (gEditLock == 1) {
         EnableGraphicsEditorLayerFlags(editor);

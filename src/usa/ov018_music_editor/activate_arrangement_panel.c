@@ -7,7 +7,7 @@ typedef unsigned char u8;
 extern MusicCallback gArrangementCallbacks[]; /* the scene's callback table */
 void UpdateSoundPatternHighlights(ArrangementScene *);
 
-/* Button handler: as StartTransitionAndSetCursor_021ef888 with table
+/* Button handler: as StartTransitionAndSetCursor with table
  * handler 66 in callbackEC (restarts the animation of the base at 0x38,
  * sets bit 7 of flags58, clears bit 0 of object0C84's motion flags), then
  * refreshes the pattern highlights. */

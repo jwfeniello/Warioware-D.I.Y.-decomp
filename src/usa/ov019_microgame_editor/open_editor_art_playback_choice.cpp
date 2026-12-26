@@ -8,12 +8,12 @@ extern "C" {
 /* data_021cad24 + 0xB2C is the game being edited (CurrentGame). */
 extern u8 gSaveManagerHigh[];
 int ReadRuleBits(const void *bits, int start, int width);
-void ShowSlidingEditorControl_022032e4(MicrogameEditor *, EditorPanel *, int reverse, int horizontal),
+void SlideEditorPanelIn(MicrogameEditor *, EditorPanel *, int reverse, int horizontal),
     ShowEditorQuestionButtons(MicrogameEditor *);
 /* Byte 0x15 of the art's entry: its speed. */
 int GetObjectArtRate(u8 *game, int object, int art);
 void ShowFramePreviewPage(MicrogameEditor *), DrawObjectAnimationName(MicrogameEditor *, int object, int art),
-    DrawArtPlaybackLabels(MicrogameEditor *), LoadEditorOptionTilemap_021f80f8(MicrogameEditor *),
+    DrawArtPlaybackLabels(MicrogameEditor *), LoadEditorOptionTilemap(MicrogameEditor *),
     RefreshAnimationFrameControls(MicrogameEditor *);
 }
 /* EditorControl.inputFlags bit 0 (CONTROL_ENABLED) as a bit-field, as
@@ -73,7 +73,7 @@ extern "C" void OpenEditorArtPlaybackChoice(MicrogameEditor *editor, int refresh
           1) == 1)
     editor->chosenArt = editor->previewArt;
   editor->control.flags |= CONTROL_BUSY;
-  ShowSlidingEditorControl_022032e4(editor, &editor->artPlaybackPanel, refresh, 1);
+  SlideEditorPanelIn(editor, &editor->artPlaybackPanel, refresh, 1);
   PlaceDisplayObjectAt(&editor->PLAYBACK_CURSOR, &editor->artPlaybackButtons[editor->option]);
   PlaceDisplayObjectAt(&editor->SPEED_CURSOR,
                   &editor->artPlaybackButtons[editor->artSpeed + SPEED_BUTTONS]);
@@ -86,6 +86,6 @@ extern "C" void OpenEditorArtPlaybackChoice(MicrogameEditor *editor, int refresh
   ShowEditorQuestionButtons(editor);
   DrawObjectAnimationName(editor, editor->chosenObject, editor->chosenArt);
   DrawArtPlaybackLabels(editor);
-  LoadEditorOptionTilemap_021f80f8(editor);
+  LoadEditorOptionTilemap(editor);
   RefreshAnimationFrameControls(editor);
 }

@@ -8,7 +8,7 @@ typedef unsigned char u8;
 
 void SetObjectArtRate();
 void RefreshGraphicsEditorState();
-void DrawObjectSizeChange_021eda54();
+void DrawObjectSizeChange();
 extern GraphicsAppState gSaveManagerHigh;
 extern s32 gGraphicsEditObject; /* object being edited */
 extern s32 gGraphicsEditAnimation; /* its animation */
@@ -22,10 +22,10 @@ void CancelAnimationSpeed(GraphicsEditor *editor) {
     RefreshGraphicsEditorState(editor);
 }
 
-/* Draws the tile cost of adding a frame (DrawObjectSizeChange_021eda54
+/* Draws the tile cost of adding a frame (DrawObjectSizeChange
  * with subtract set). */
 void SetEnabledTrue(GraphicsEditor *editor) {
-    DrawObjectSizeChange_021eda54(editor, 1);
+    DrawObjectSizeChange(editor, 1);
 }
 
 /* Calls RefreshGraphicsEditorState with the arguments this callback
@@ -34,8 +34,8 @@ void CallRefreshGraphicsEditorState(void) {
     RefreshGraphicsEditorState();
 }
 
-/* Draws the tile cost of removing a frame (DrawObjectSizeChange_021eda54
+/* Draws the tile cost of removing a frame (DrawObjectSizeChange
  * with subtract clear). */
 void SetEnabledFalse(GraphicsEditor *editor) {
-    DrawObjectSizeChange_021eda54(editor, 0);
+    DrawObjectSizeChange(editor, 0);
 }

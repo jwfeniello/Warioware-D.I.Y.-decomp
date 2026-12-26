@@ -24,7 +24,7 @@ void SetDefaultMessageBarText(GraphicsEditor *editor, int v);
 void ShowDefaultButtonHint(GraphicsEditor *editor, int a, int b);
 void SetDefaultBarTextFromButton(GraphicsEditor *editor, int a, int b);
 void ApplyGraphicsSelection(GraphicsEditor *editor);
-void FinishGraphicsToolStep_021f4ea4(GraphicsEditor *editor);
+void FinishGraphicsToolStep(GraphicsEditor *editor);
 void SetRomDirectory(void *a);
 void LoadImageResourceToSprite(GraphicsEditor *editor, void *p);
 void UpdateStampToolIcon(GraphicsEditor *editor);
@@ -145,7 +145,7 @@ extern "C" void ApplyGraphicsEditorToolMode(GraphicsEditor *editor)
 
     ApplyGraphicsSelection(editor);
     ApplyGraphicsSelection(editor);
-    FinishGraphicsToolStep_021f4ea4(editor);
+    FinishGraphicsToolStep(editor);
     editor->toolStep = 0;
     SetRomDirectory(str_Menu_GTG_ov017);
 

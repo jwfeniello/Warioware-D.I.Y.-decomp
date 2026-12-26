@@ -12,7 +12,7 @@ typedef short s16;
 extern s32 gMainBg1;
 
 /* Wrapper for ShowSongGeneratorIntro (the panel stays in r0). */
-void CallShowSoundSelectionPrompt_021f8ac0(void) {
+void CallShowSoundSelectionPrompt(void) {
     ShowSongGeneratorIntro();
 }
 

@@ -371,7 +371,7 @@ enum RecordCard {
 /* ---- The scene -------------------------------------------------------- */
 typedef struct RecordPlayer {
     SceneBase base;
-    /* 0x24C8 freed by ShutdownSceneResources_021e009c. */
+    /* 0x24C8 freed by ReleaseRecordRoomResources. */
     SceneSpriteSet spriteFiles;
     unsigned char tiles[0x14];     /* 0x24D8 ReleaseTilemapCells, DestructImageBufferC */
     SceneList buttonList;          /* 0x24EC */

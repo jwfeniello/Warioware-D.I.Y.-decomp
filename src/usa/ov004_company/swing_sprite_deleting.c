@@ -11,13 +11,13 @@ CompanySwingSprite *DeletingDestructSwingSprite(CompanySwingSprite *swing)
     DestructSpriteImage(swing->sprite.image);
     DestructSoundPlayer(swing->sprite.sound);
     DestructMotion(swing->sprite.motion);
-    OperatorDelete_02002878(swing);
+    OperatorDelete(swing);
     return swing;
 }
 
 SceneList *DeletingDestructSwingSpriteList(SceneList *list)
 {
     DestructDisplayContainerBase(list);
-    OperatorDelete_02002878(list);
+    OperatorDelete(list);
     return list;
 }

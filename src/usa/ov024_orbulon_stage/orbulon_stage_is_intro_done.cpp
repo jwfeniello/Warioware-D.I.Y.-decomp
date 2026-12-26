@@ -13,7 +13,7 @@ void QueueObjCharData(void *, int engine, void *, int, int);
 void LoadPaletteFromBuffer(void *, const void *, int);
 void CopyTilemapRectangle(void *, int x, int y, int width, int height, void *source, int sourceX,
                           int sourceY);
-void FillTileRect_02008ec0(void *, int x, int y, int width, int height, int cell);
+void FillTileRect(void *, int x, int y, int width, int height, int cell);
 void SetSpriteAnimationIfChanged(void *, int);
 const char *GetMessageString(void *, int id);
 void BuildTextGlyphs(void *, unsigned int, int, int, int, int, int, int, int, const char *text, int,
@@ -254,7 +254,7 @@ extern "C" int OrbulonStage_IsIntroDone(OrbulonStage *stage, int time) {
       int pixels = stage->logoX >> 12;
       const int tiles = pixels / 8;
       BgLayer *const layer = &gSubBg1;
-      FillTileRect_02008ec0(layer, 0, 0, tiles, 24, 0);
+      FillTileRect(layer, 0, 0, tiles, 24, 0);
       CopyTilemapRectangle(layer, tiles, 0, 32 - tiles, 24, &stage->logoScreen, 0,
                       0);
       STAGE_TOP.scroll[1][SCROLL_Y] = 0;

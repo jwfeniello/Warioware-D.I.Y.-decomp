@@ -18,7 +18,7 @@ extern s32 gSound;
 extern s32 target_021e2a34;
 extern s32 target_021e3200;
 s32 DestructSoundPlayer(void *);
-void OperatorDelete_02002878(void *);
+void OperatorDelete(void *);
 void PlayMusicOnce(void *, s32);
 void StopMusic(void *, s32);
 void LoadTitlePanelMainBg0(void *, s32);
@@ -71,7 +71,7 @@ void * DeleteTitleScene(TitleScreen *title) {
     __cxa_vec_cleanup(title->tilemaps, TITLE_TILEMAPS, sizeof(TitleTilemap), DestructTilemap);
     __cxa_vec_cleanup(title->images, TITLE_IMAGES, sizeof(CanvasSurface), DestructImageBuffer);
     DestructSceneBase(title, &target_021e2a34);
-    OperatorDelete_02002878(title);
+    OperatorDelete(title);
     return title;
 }
 

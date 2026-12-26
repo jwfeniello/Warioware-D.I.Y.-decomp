@@ -31,7 +31,7 @@ void HandleNoteEditorStopButton(Self *self, void *p);
 void SetSpriteAnimationIndex(void *p, s16 v);
 void LoadUpperScoreBackground(Self *self);
 void ClearMotion(void *p);
-void PositionScrollWidget_021e9894(Self *self);
+void PlaceSelectionPanelButton9(Self *self);
 void ToggleSoundSubPanel(Self *self, void *p);
 void HideScoreControlsWhileBusy(Self *self);
 void ResetEditorIdleTimer(Self *self);
@@ -243,7 +243,7 @@ extern "C" void ApplyNoteEditorTool(Self *self)
         self->fl3a18.on = 0;
         self->fl3cf8.on = 0;
         self->fl3b88.on = 0;
-        PositionScrollWidget_021e9894(self);
+        PlaceSelectionPanelButton9(self);
         self->fl168b8.on = 0;
         if (!f->fl.on)
             ToggleSoundSubPanel(self, A(0x4fbc));

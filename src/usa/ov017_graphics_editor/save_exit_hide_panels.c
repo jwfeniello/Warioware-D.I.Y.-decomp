@@ -6,7 +6,7 @@ typedef unsigned char u8;
 #include "wwdiy/decls/main_data.h"
 #include "wwdiy/decls/main_system.h"
 
-void DrawSpriteText_020376c4();
+void DrawColoredSpriteText();
 void RefreshEditorControls();
 extern GraphicsAppState gSaveManagerHigh;
 extern s32 gGraphicsEditObject; /* object being edited */
@@ -44,7 +44,7 @@ void HideGraphicsEditorPanels(GraphicsEditor *editor) {
 
 /* Draws the name of the animation being edited into frame widget 1. */
 void DrawEditedAnimationName(GraphicsEditor *editor) {
-    DrawSpriteText_020376c4(&editor->frameWidgets[FRAME_NAME_LABEL], GetObjectArtName(gSaveManagerHigh.game, gGraphicsEditObject, gGraphicsEditAnimation), 0xE);
+    DrawColoredSpriteText(&editor->frameWidgets[FRAME_NAME_LABEL], GetObjectArtName(gSaveManagerHigh.game, gGraphicsEditObject, gGraphicsEditAnimation), 0xE);
 }
 
 /* Like HideGraphicsEditorPanels with group 0x5D20 in place of 0x5950, and

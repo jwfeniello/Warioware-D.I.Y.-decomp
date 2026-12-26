@@ -1,7 +1,7 @@
 typedef unsigned char u8;
 #include "wwdiy/microgame_editor.h"
 
- DrawSelectedObjectName_021f16f0();
+ DrawEditorObjectName();
 
 /* Clears CONTROL_ENABLED on the first two top-bar buttons. The loop keeps
  * the generated shape (pointer to the button, then the counter step between
@@ -27,7 +27,7 @@ void ShowEditorModeButtons(MicrogameEditor *editor) {
     u8 flags;
     int i;
 
-    DrawSelectedObjectName_021f16f0();
+    DrawEditorObjectName();
     i = 0;
     do {
         button = editor->topBarButtons + i;

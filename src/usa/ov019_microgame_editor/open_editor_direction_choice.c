@@ -17,7 +17,7 @@ void SetDisplaySpriteStartArt(EditorSprite *, s32 game, s32 object);
 void DrawPromptTextLayer(MicrogameEditor *, u8 *image, s32 text);
 void RestoreEditorBackgroundLayers(void *);
 void ShowEditorQuestionButtons(MicrogameEditor *);
-void ShowSlidingEditorControl_022032e4(void *, EditorPanel *, s32 reverse, int horizontal);
+void SlideEditorPanelIn(void *, EditorPanel *, s32 reverse, int horizontal);
 void ShowRulePreviewPage(MicrogameEditor *);
 
 #define EDITED_GAME (*(s32 *)(gSaveManagerHigh + 0xb2c))
@@ -42,7 +42,7 @@ void OpenEditorDirectionChoice(MicrogameEditor *editor, s32 refresh) {
 read_from_action:
         editor->angle = ClampRuleValue(ReadRuleBits(&editor->editingRule.actions[editor->actionIndex], ACTION_DIRECTION), 0U, 7U);
     }
-    ShowSlidingEditorControl_022032e4(editor, &editor->directionPanel, refresh, 1);
+    SlideEditorPanelIn(editor, &editor->directionPanel, refresh, 1);
     SetDisplaySpriteStartArt(&editor->sprite1F860, EDITED_GAME, (s32) editor->object);
     PlaceDisplayObjectAt(&editor->DIRECTION_CURSOR, &editor->directionButtons[editor->angle]);
     ShowRulePreviewPage(editor);

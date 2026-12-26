@@ -3,7 +3,7 @@ DestructFactoryScene kind:function(arm,size=0x1bc) addr:0x021de6f4
 DeleteFactoryScene kind:function(arm,size=0x1c4) addr:0x021de8b0
 StartFactoryScene kind:function(arm,size=0x30) addr:0x021dea74
 UpdateFactoryScene kind:function(arm,size=0x74) addr:0x021deaa4
-DrawSceneControls_021deb18 kind:function(arm,size=0x14) addr:0x021deb18
+DrawFactoryControls kind:function(arm,size=0x14) addr:0x021deb18
 CallReleaseFactoryResources kind:function(arm,size=0xc) addr:0x021deb2c
 ResumeFactoryScene kind:function(arm,size=0x74) addr:0x021deb38
 InitFactoryDisplay kind:function(arm,size=0x828) addr:0x021debac
@@ -34,7 +34,7 @@ CloseFactoryPrompt kind:function(arm,size=0xc) addr:0x021e0ab4
 ShowEraseResult kind:function(arm,size=0xb0) addr:0x021e0ac0
 EraseAllSaveData kind:function(arm,size=0xec) addr:0x021e0b70
 FinishEraseAllData kind:function(arm,size=0x88) addr:0x021e0c5c
-LeaveFactoryForMode32 kind:function(arm,size=0x68) addr:0x021e0ce4
+LeaveFactoryForStaffRoll kind:function(arm,size=0x68) addr:0x021e0ce4
 LeaveFactoryScene kind:function(arm,size=0x68) addr:0x021e0d4c
 EndFactoryScene kind:function(arm,size=0x10) addr:0x021e0db4
 SetSpriteFieldA4Zero kind:function(arm,size=0x14) addr:0x021e0dc4
@@ -43,15 +43,15 @@ SelectFactoryMenuItem kind:function(arm,size=0x124) addr:0x021e0e64
 SelectSoundMode kind:function(arm,size=0xe8) addr:0x021e0f88
 ShowFactoryKeyboard kind:function(arm,size=0xa0) addr:0x021e1070
 DrawBrandLabels kind:function(arm,size=0x5c) addr:0x021e1110
-DrawSpriteLabel_021e116c kind:function(arm,size=0x10c) addr:0x021e116c
+DrawSpriteLabel kind:function(arm,size=0x10c) addr:0x021e116c
 LoadFactorySettings kind:function(arm,size=0x84) addr:0x021e1278
 Thunk_DeleteFactoryScene kind:function(arm,size=0x10) addr:0x021e12fc
-Thunk_DrawSceneControls_021e130c kind:function(arm,size=0x10) addr:0x021e130c
+Thunk_DrawFactoryControls kind:function(arm,size=0x10) addr:0x021e130c
 Thunk_UpdateFactoryScene kind:function(arm,size=0x10) addr:0x021e131c
 Thunk_StartFactoryScene kind:function(arm,size=0x10) addr:0x021e132c
 Thunk_DestructFactoryScene kind:function(arm,size=0x10) addr:0x021e133c
-Thunk_DeletingSceneDestructor_021e134c kind:function(arm,size=0x10) addr:0x021e134c
-Thunk_SceneDestructor_021e135c kind:function(arm,size=0x10) addr:0x021e135c
+ControlThunk_DeleteFactoryScene kind:function(arm,size=0x10) addr:0x021e134c
+ControlThunk_DestructFactoryScene kind:function(arm,size=0x10) addr:0x021e135c
 InitFactoryDisplay_data_021e136c kind:data(any) addr:0x021e136c
 InitFactoryDisplay_data_021e13ac kind:data(any) addr:0x021e13ac
 InitFactoryDisplay_data_021e146c kind:data(any) addr:0x021e146c

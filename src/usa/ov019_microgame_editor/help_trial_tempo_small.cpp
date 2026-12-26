@@ -11,11 +11,11 @@ void RefreshEditorObjectToolbar(MicrogameEditor *editor, int, int, int);
 void ResetEditorIdleTimer(MicrogameEditor *editor);
 int IsRuleItemLocked(MicrogameEditor *editor, int object, int rule, int item);
 void RefreshEditorFrameButtons(MicrogameEditor *editor, int);
-void LoadEditorOptionTilemap_021f80f8(MicrogameEditor *editor);
+void LoadEditorOptionTilemap(MicrogameEditor *editor);
 void RefreshArtSpeedButtons(MicrogameEditor *editor);
 void SetEditorWideMaps(MicrogameEditor *editor);
 void LoadRuleCornerIcon(MicrogameEditor *editor);
-void LoadEditorPanelTiles3480(MicrogameEditor *editor);
+void ShowEditorSlotIcon21(MicrogameEditor *editor);
 void AdvanceStepSequence(EditorStateMachine *state, int);
 void OpenEditorArtChoice(MicrogameEditor *editor, int);
 void ShowEditorModeButtons(MicrogameEditor *editor);
@@ -35,7 +35,7 @@ int target_021f0d64(MicrogameEditor *editor);
 #define FRAME_CHANGE_MARKER 5       /* controlsFF00 */
 
 /* Scene virtual slot 12; this scene needs nothing done there. */
-extern "C" void DoNothing_021e06c8(void) {
+extern "C" void SuspendMicrogameEditor(void) {
 }
 
 /* Scene virtual slots 16 and 17, a pair: the first sends the message bar
@@ -82,7 +82,7 @@ extern "C" void SelectArtPlaybackStyle(MicrogameEditor *editor, EditorControl *b
     editor->option = button->id;
     MoveDisplayObjectToObject(&editor->artPlaybackButtons[PLAYBACK_CURSOR], button, 8, 4);
     RefreshEditorFrameButtons(editor, 0);
-    LoadEditorOptionTilemap_021f80f8(editor);
+    LoadEditorOptionTilemap(editor);
     RefreshArtSpeedButtons(editor);
     PlaySoundEffect(editor->soundEffects, SOUND_SELECT);
     ResetEditorIdleTimer(editor);
@@ -106,7 +106,7 @@ extern "C" void SelectArtPlaybackSpeed(MicrogameEditor *editor, EditorControl *b
 extern "C" void BeginEditorStartSetup(MicrogameEditor *editor) {
   SetEditorWideMaps(editor);
   LoadRuleCornerIcon(editor);
-  LoadEditorPanelTiles3480(editor);
+  ShowEditorSlotIcon21(editor);
   editor->state.next = EDITOR_START_ART;
   AdvanceStepSequence(&editor->state, 0);
   OpenEditorArtChoice(editor, 0);
@@ -124,7 +124,7 @@ extern "C" void DeclineEditorStartSetup(MicrogameEditor *editor) {
 }
 
 /* Keeps a coordinate within low and high. */
-extern "C" void ClampS16_021eb858(short *value, int low, int high) {
+extern "C" void ClampS16(short *value, int low, int high) {
   if (*value < low)
     *value = low;
   if (*value > high)

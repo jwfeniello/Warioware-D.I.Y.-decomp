@@ -12,11 +12,11 @@ int ReadRuleBits(const void *bits, int start, int width),
     ClampRuleValue(int, int, int),
     ReadSignedRuleBits(const void *bits, int start, int width),
     target_02206510(MicrogameEditor *, int object, int rule, int item);
-void ShowSlidingEditorControl_022032e4(MicrogameEditor *, EditorPanel *, int reverse, int horizontal),
+void SlideEditorPanelIn(MicrogameEditor *, EditorPanel *, int reverse, int horizontal),
     ShowEditorQuestionButtons(MicrogameEditor *);
 void RestartMicrogameRuntime(MicrogameRuntime *), ShowSetupStagePreview(MicrogameEditor *),
     QueueTileLayerUpload(u8 *tileGraphic),
-    LoadEditorRegionTilemap_021f81ac(MicrogameEditor *, int);
+    LoadEditorRegionTilemap(MicrogameEditor *, int);
 void SetDisplaySpriteFrame(EditorSprite *, u8 *game, int object, int art, int),
     SetDisplaySpriteStartArt(EditorSprite *, u8 *game, int object),
     SetEditorObjectPositionClamped(MicrogameEditor *, int x, int y, int sound);
@@ -125,7 +125,7 @@ extern "C" void LoadEditorObjectPosition(MicrogameEditor *editor, int refresh) {
     }
   }
   editor->pad2B828 = 0;
-  ShowSlidingEditorControl_022032e4(editor, &editor->positionPanel, refresh, 1);
+  SlideEditorPanelIn(editor, &editor->positionPanel, refresh, 1);
   EditorSprite *sprite = &editor->positionSprite;
   short x = editor->areaLeft + AREA_ORIGIN,
         y = editor->areaTop + AREA_ORIGIN;
@@ -206,7 +206,7 @@ extern "C" void LoadEditorObjectPosition(MicrogameEditor *editor, int refresh) {
   JumpMotionToEnd(editor->TOOLBAR(10).animation);
   JumpMotionToEnd(editor->TOOLBAR(12).animation);
   QueueTileLayerUpload(editor->tileGraphics[0]);
-  LoadEditorRegionTilemap_021f81ac(editor, !((VisibleBit *)&editor->referenceSprite.flags)->visible);
+  LoadEditorRegionTilemap(editor, !((VisibleBit *)&editor->referenceSprite.flags)->visible);
   {
     int locked = target_02206510(editor, editor->object, editor->rule, editor->item);
     editor->positionSprite.flags = (editor->positionSprite.flags & ~CONTROL_BUSY) | ((locked & 1) << 7);

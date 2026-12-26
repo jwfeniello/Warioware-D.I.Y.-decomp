@@ -16,7 +16,7 @@ void PopulateObjectAnimationSelector(GraphicsObjectMenu *, int, int),
     SetFrameEditorAnimation(GraphicsObjectMenu *, int, int),
     SetFrameEditorPanelCallback(GraphicsObjectMenu *, int, int, int),
     UpdateAnimationCostDisplay(GraphicsObjectMenu *, int, int, int, int),
-    SetObjectCapacitySprite_021ff348(GraphicsObjectMenu *, int),
+    SetObjectCapacitySprite(GraphicsObjectMenu *, int),
     SlideObjectNameLabel(GraphicsObjectMenu *, int),
     JumpObjectMotionToForwardEnd(void *),
     MoveDisplayObjectTo(GraphicsWidgetList *, int, int, int, int),
@@ -47,7 +47,7 @@ extern "C" void OpenObjectFrameEditor(GraphicsObjectMenu *menu) {
   SetFrameEditorAnimation(menu, 1, 0);
   SetFrameEditorPanelCallback(menu, 0, 1, 1);
   UpdateAnimationCostDisplay(menu, 0, 1, 1, 0);
-  SetObjectCapacitySprite_021ff348(menu, GetFreeObjectTileCount(*game));
+  SetObjectCapacitySprite(menu, GetFreeObjectTileCount(*game));
   SlideObjectNameLabel(menu, 0);
   JumpObjectMotionToForwardEnd(menu->controlC84);
   MoveDisplayObjectTo(&menu->digitList, 0, 0, 8, 4);

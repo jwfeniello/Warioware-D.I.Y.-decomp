@@ -4,7 +4,7 @@ typedef unsigned int u32;
 #include "wwdiy/decls/main_graphics.h"
 
 extern int IsEditedPatternLocked();
-extern void SetMusicSettingSpriteFrame107();
+extern void ShowTrackVolumeFrame();
 extern void SetMusicSettingSpriteFrame10C();
 
 /* If the edited pattern is locked (IsEditedPatternLocked, which takes the
@@ -21,7 +21,7 @@ void  HideScoreControlsWhileBusy(NoteEditor *editor)
     SetControlVisibility(&editor->widgets314C[6], 0);
     SetControlVisibility(&editor->widgets314C[7], 0);
     SetEntryAnimation(&editor->widgets314C[3], 0, 1);
-    SetMusicSettingSpriteFrame107(editor, 1);
+    ShowTrackVolumeFrame(editor, 1);
     SetMusicSettingSpriteFrame10C(editor, 1);
     editor->widgets314C[3].imageF4 = 0;
     editor->widgets314C[4].imageF4 = 0;

@@ -54,7 +54,7 @@ void OpenTechniqueGame(CompanyScene *scene) {
 }
 
 /* The same as SetBgScrollFromControlPos for main BG2. */
-void SetBgScrollFromControlPosAlt(CompanyScene *scene, s32 control) {
+void ScrollMainBg2ToControl(CompanyScene *scene, s32 control) {
     gScreens[SCREEN_MAIN].bgScroll[2][0] = (s32) (0 - GetDisplayObjectX((void *) control));
     gScreens[SCREEN_MAIN].bgScroll[2][1] = (s32) (0 - GetDisplayObjectY((void *) control));
 }

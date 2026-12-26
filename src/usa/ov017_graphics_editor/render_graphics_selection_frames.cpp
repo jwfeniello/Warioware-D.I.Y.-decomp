@@ -9,7 +9,7 @@ extern struct GraphicsContext {
 extern int gGraphicsEditObject, gGraphicsEditAnimation, gGraphicsEditFrame; /* object, animation, frame being edited */
 int GetObjectArtFrameCount(u8 *, int, int), GetObjectSize(u8 *, int),
     GetSpriteTileNumber(unsigned char *);
-u8 *AllocWithFlags(int, int), *GetObjectFrameTiles_02031498(u8 *, int, int, int);
+u8 *AllocWithFlags(int, int), *GetObjectFrameTiles(u8 *, int, int, int);
 void ConstructImageBuffer(GraphicsSurface *), InitObjectFrameCanvas(GraphicsSurface *, int),
     DestructImageBuffer(GraphicsSurface *), ReadPackedTileRegion(GraphicsCanvas *, u8 *),
     WritePackedTileRegion(GraphicsSurface *, u8 *), FreeHeapLocked(u8 *),
@@ -57,7 +57,7 @@ extern "C" void RenderGraphicsSelectionFrames(GraphicsEditor *editor) {
       WritePackedTileRegion(&preview, data);
       FreeHeapLocked(data);
     } else
-      WritePackedTileRegion(&preview, GetObjectFrameTiles_02031498(*(u8 **)ctx, gGraphicsEditObject,
+      WritePackedTileRegion(&preview, GetObjectFrameTiles(*(u8 **)ctx, gGraphicsEditObject,
                                                 editor->pickerAnimation, i));
     CopyToVram(GRAPHICS_MAIN_ENGINE | GRAPHICS_OBJ, preview.pixels, tile * 128, preview.size);
   }

@@ -13,7 +13,7 @@ s32 IsEditedGameComplete();
 s32 CheckEditorLessonObjectives();
 
 /* Goes to the company (scene mode 6), into its hint room. */
-void ChangeSceneMode2(MicrogameEditor *editor) {
+void GoToCompanyHintRoom(MicrogameEditor *editor) {
     gCompanyEntryMode = COMPANY_ENTRY_HINT;
     RequestSceneMode(editor->sceneManager, 6);
 }
@@ -24,7 +24,7 @@ void SetStageWidgetActive(MicrogameEditor *editor) {
 }
 
 /* Goes to the company (scene mode 6), into its problem room. */
-void ChangeSceneMode1(MicrogameEditor *editor) {
+void GoToCompanyProblemRoom(MicrogameEditor *editor) {
     gCompanyEntryMode = COMPANY_ENTRY_PROBLEM;
     RequestSceneMode(editor->sceneManager, 6);
 }

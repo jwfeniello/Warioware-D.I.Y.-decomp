@@ -42,7 +42,7 @@ void StartDisplayFade(SceneFade *, int, int frames, int, int);
 void SizeMenuScrollBar(MessageBoard *);
 void DrawThreadTitle(MessageBoard *, int thread);
 int GetTilemapCellByIndex(void *map, int index);
-void FillTileRect_02008ec0(void *map, int x, int y, int width, int height, int cell);
+void FillTileRect(void *map, int x, int y, int width, int height, int cell);
 void CopyTilemapRectangle(void *map, int x, int y, int width, int height, void *from, int fromX, int fromY);
 void AdvanceStepSequence(BoardSequence *, int time);
 void UpdateSpriteImageMatrix(void *image);
@@ -217,21 +217,21 @@ extern "C" void SetUpMessageBoard(MessageBoard *board) {
   void *map = &gMainBg1;
   int blank = GetTilemapCellByIndex(map, 0);
   if (board->threadCount == 0) {
-    FillTileRect_02008ec0(map, 2, 0, 27, 19, blank);
-    FillTileRect_02008ec0(map, 2, 0, 27, 1, blank);
-    FillTileRect_02008ec0(map, 2, 0, 27, 1, blank);
-    FillTileRect_02008ec0(map, 1, 46, 28, 18, blank);
+    FillTileRect(map, 2, 0, 27, 19, blank);
+    FillTileRect(map, 2, 0, 27, 1, blank);
+    FillTileRect(map, 2, 0, 27, 1, blank);
+    FillTileRect(map, 1, 46, 28, 18, blank);
   } else if (last < BOARD_PAGE_ROWS) {
-    FillTileRect_02008ec0(map, 2, SetUpMessageBoard_data_021e0f60[last], 27,
+    FillTileRect(map, 2, SetUpMessageBoard_data_021e0f60[last], 27,
                           SetUpMessageBoard_data_021e0f7c[last], blank);
-    FillTileRect_02008ec0(map, 2, 0, 27, 1, blank);
-    FillTileRect_02008ec0(map, 2, 0, 27, 1, blank);
-    FillTileRect_02008ec0(map, 1, 46, 28, 18, blank);
+    FillTileRect(map, 2, 0, 27, 1, blank);
+    FillTileRect(map, 2, 0, 27, 1, blank);
+    FillTileRect(map, 1, 46, 28, 18, blank);
   } else {
     CopyTilemapRectangle(map, 0, 19, 28, 19, map, 0, 0);
     CopyTilemapRectangle(map, 0, 38, 28, 19, map, 0, 0);
-    FillTileRect_02008ec0(map, 2, 0, 27, 1, blank);
-    FillTileRect_02008ec0(map, 1, 46, 28, 18, blank);
+    FillTileRect(map, 2, 0, 27, 1, blank);
+    FillTileRect(map, 1, 46, 28, 18, blank);
   }
 
   board->sequence.next = BOARD_STEP_START;

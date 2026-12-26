@@ -4,7 +4,7 @@ typedef unsigned int u32;
 extern signed char * GetMessageString();
 extern void SetControlVisibility();
 extern void SetHelpText();
-extern void ShowFramePromptText_021fdbf4();
+extern void ShowObjectNamePrompt();
 extern void LoadObjectNameScreen();
 extern void SetFrameEditorAnimation();
 extern void SetFrameEditorPanelCallback();
@@ -23,7 +23,7 @@ void ShowObjectNameScreen(GraphicsObjectMenu *menu)
 {
   char *message;
 
-  ShowFramePromptText_021fdbf4(menu);
+  ShowObjectNamePrompt(menu);
   LoadObjectNameScreen(menu);
   SetFrameEditorAnimation(menu, 1, 0);
   SetFrameEditorPanelCallback(menu, 0, 1, 0);

@@ -12,7 +12,7 @@ extern int gTilemapVtable;                /* vtable of Tilemap */
 u32 *LoadFile(const char *path, int flags);
 u32 *AllocWithFlags(unsigned int size, int flags);
 void FreeHeapLocked(void *block);
-void OperatorDelete_02002878(void *object);
+void OperatorDelete(void *object);
 void DestructPalette(void *palette);
 void MIi_CpuCopyFast(const void *source, void *destination, unsigned int size);
 void MI_UncompressLZ8(const void *source, void *destination);
@@ -53,7 +53,7 @@ CanvasSurface *DeleteImageBuffer(CanvasSurface *surface) {
         FreeHeapLocked(surface->pixels);
         surface->pixels = 0;
     }
-    OperatorDelete_02002878(surface);
+    OperatorDelete(surface);
     return surface;
 }
 
@@ -69,10 +69,10 @@ CanvasSurface *DestructImageBufferB(CanvasSurface *surface) {
 
 /* Empty. The first is the constructor of the static object gEmptyObject,
  * which has no state; nothing calls the second. */
-void ConstructEmptyObject_021a0ac0(void) {
+void ConstructEmptyObject(void) {
 }
 
-void DoNothing_02008150(void) {
+void UnusedAfterEmptyObject(void) {
 }
 
 /* Queues the characters of an NCGR file that is already in memory for byte
@@ -124,7 +124,7 @@ Tilemap *DeleteTilemap(Tilemap *map) {
         FreeHeapLocked(map->cells);
         map->cells = 0;
     }
-    OperatorDelete_02002878(map);
+    OperatorDelete(map);
     return map;
 }
 

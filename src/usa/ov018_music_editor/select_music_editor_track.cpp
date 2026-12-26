@@ -3,7 +3,7 @@ typedef unsigned char u8;
 #include "wwdiy/decls/main_data.h"
 #include "wwdiy/decls/main_lib_nitro.h"
 extern "C" {
-void SetMusicSettingSpriteFrame107(NoteEditor *, int), SetMusicSettingSpriteFrame10C(NoteEditor *, int);
+void ShowTrackVolumeFrame(NoteEditor *, int), SetMusicSettingSpriteFrame10C(NoteEditor *, int);
 int GetMessageString(u8 *, int);
 }
 /* A flags byte as bit fields: bit 0 and bit 7 are written through this
@@ -19,7 +19,7 @@ void UpdateTrackSelectorSprite(NoteEditor *),
     PasteSelectedNotes(NoteEditor *), RefreshScoreNoteSprites(NoteEditor *),
     RefreshReferenceNoteSprites(NoteEditor *),
     RefreshPatternOverview(NoteEditor *), PositionOverviewFrame(NoteEditor *),
-    UpdateNoteSelectionHighlight_021eaf3c(NoteEditor *),
+    UpdateNoteSelectionHighlight(NoteEditor *),
     UpdateTrackIndicatorSprite(NoteEditor *),
     HideScoreControlsWhileBusy(NoteEditor *), SetControlVisibility(void *, int),
     ShowTimedBarText(NoteEditor *, int, int),
@@ -90,10 +90,10 @@ extern "C" void SelectMusicEditorTrack(NoteEditor *editor, int track) {
   RefreshScoreNoteSprites(editor);
   RefreshReferenceNoteSprites(editor);
   RefreshPatternOverview(editor);
-  SetMusicSettingSpriteFrame107(editor, 0);
+  ShowTrackVolumeFrame(editor, 0);
   SetMusicSettingSpriteFrame10C(editor, 0);
   PositionOverviewFrame(editor);
-  UpdateNoteSelectionHighlight_021eaf3c(editor);
+  UpdateNoteSelectionHighlight(editor);
   UpdateTrackIndicatorSprite(editor);
   HideScoreControlsWhileBusy(editor);
   PlaySoundEffect(&editor->soundEffects, SOUND_TRACK);

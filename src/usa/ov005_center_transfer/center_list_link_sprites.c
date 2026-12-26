@@ -142,10 +142,10 @@ void CancelWiiSearch(CenterScene *scene)
 }
 
 /* Steps with nothing to do: the page waits for a button. */
-void DoNothing_021e51ec(void)
+void CenterStep237_Wait(void)
 {
 }
 
-void DoNothing_021e552c(void)
+void CenterStep55_Wait(void)
 {
 }

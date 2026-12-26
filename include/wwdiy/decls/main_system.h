@@ -32,7 +32,7 @@ void CreateSceneForMode(...); /* 0x02002620 */
 void *AllocWithFlags(unsigned int size, int flags); /* 0x02002730 */
 void FreeHeapLocked(void *block); /* 0x0200274c */
 void *OperatorNew(unsigned int size); /* 0x02002840 */
-void OperatorDelete_02002878(void *object); /* 0x02002878 */
+void OperatorDelete(void *object); /* 0x02002878 */
 /* DMA fill of `size` bytes at `dest` with a 32-bit value; flushes the cache
  * first when `flush` is set. */
 int FlushAndDmaFill32(int queue, int dest, int value, int size, signed char flush); /* 0x02002ac0 */

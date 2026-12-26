@@ -10,7 +10,7 @@ extern u8 *gCenterCrateHeaders;
 int StopStepAndLock(CenterScene *),
     ShowPendingWifiError(CenterScene *, SceneCallback offline, SceneCallback retry);
 void StartCenterFadeOut(CenterScene *, SceneCallback done, int fast, int top, int bottom);
-void MI_CpuCopy8(void *, void *, int), DoNothing_02027bb4(),
+void MI_CpuCopy8(void *, void *, int), UnusedTransferHook(),
     SlideToPage(CenterScene *, int button, SceneCallback page, int first);
 }
 
@@ -31,7 +31,7 @@ extern "C" void FinishCrateCheck(CenterScene *scene) {
         StartCenterFadeOut(scene, gCenterStepOpenCratePage_2, 1, 0, 1);
         SetCenterStep(scene, 0, gNoCallback);
     } else {
-        DoNothing_02027bb4();
+        UnusedTransferHook();
         SlideToPage(scene, 0, gCenterStepShowCrateFriendPage_2, 1);
     }
 }

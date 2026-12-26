@@ -9,7 +9,7 @@ extern "C" {
 u32 strlen(const char *text);
 char *strcpy(char *to, const char *from);
 void *OperatorNew(u32 size);
-void OperatorDelete_02002878(void *memory);
+void OperatorDelete(void *memory);
 void *memcpy(void *to, const void *from, u32 size);
 void *memmove(void *to, const void *from, u32 size);
 }

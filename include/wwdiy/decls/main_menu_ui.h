@@ -33,10 +33,10 @@ void IncrementCounter(...); /* 0x02039d4c */
 int IsSaveFlag2ClearOrEditLocked(void); /* 0x02039dbc */
 s32 IsSaveFlag2Clear(void); /* 0x02039df4 */
 int DestructSavingWindow(void *window); /* 0x0203a420 */
-void PickRandomMessageFromBank29(); /* 0x0203a4c8 */
+void PickRandomGameTitle(); /* 0x0203a4c8 */
 void PickRandomComicTitle(unsigned char *destination); /* 0x0203a648 */
-void PickRandomMessageFromBank54(); /* 0x0203a708 */
-void PickRandomMessageFromBank55(); /* 0x0203a7c8 */
+void PickRandomPlayerName(); /* 0x0203a708 */
+void PickRandomBrandName(); /* 0x0203a7c8 */
 void *DestructKeyboard(void *keyboard); /* 0x0203aa6c */
 /* (keyboard, sprite, clear, pressed face, image, font, &text, queue): draws
  * the next character of `text` into the sprite's characters. */

@@ -14,7 +14,7 @@ extern "C" {
 int IsChildWidgetTouchable(DisplayContainer *container, int handled, int blocked);
 void ChildVectorRBegin(DisplayReverseIterator *it, DisplayChildVector *children);
 void GetChildrenREnd(DisplayReverseIterator *it, DisplayChildVector *children);
-int IteratorNotEqual_0200ffa0(DisplayReverseIterator *a, DisplayReverseIterator *b);
+int DisplayIteratorsDiffer(DisplayReverseIterator *a, DisplayReverseIterator *b);
 DisplayObject **DereferenceChildReverseIterator(DisplayReverseIterator *it);
 void ChildReverseIteratorPostIncrement(DisplayReverseIterator *previous, DisplayReverseIterator *it, int postfix);
 void GetChildVectorEnd(DisplayIterator *end, DisplayChildVector *children);
@@ -55,7 +55,7 @@ extern "C" int ProcessContainerTouch(DisplayContainer *container, int handled, i
 
     ChildVectorRBegin(&frame.it1, &container->children);
     while (GetChildrenREnd(&frame.end1, &container->children),
-           IteratorNotEqual_0200ffa0(&frame.it1, &frame.end1)) {
+           DisplayIteratorsDiffer(&frame.it1, &frame.end1)) {
         child = CURRENT(&frame.it1);
         child->flags21.touchPending = 1;
         ChildReverseIteratorPostIncrement(&frame.previous1, &frame.it1, 0);
@@ -72,7 +72,7 @@ extern "C" int ProcessContainerTouch(DisplayContainer *container, int handled, i
 
     ChildVectorRBegin(&frame.it2, &container->children);
     while (GetChildrenREnd(&end2, &container->children),
-           IteratorNotEqual_0200ffa0(&frame.it2, &end2)) {
+           DisplayIteratorsDiffer(&frame.it2, &end2)) {
         if (container->object.flags.locked || container->object.motionFlags.locked)
             break;
         if (CURRENT(&frame.it2)->flags.visible && CURRENT(&frame.it2)->motionFlags.shown) {

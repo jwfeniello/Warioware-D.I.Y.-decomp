@@ -475,7 +475,7 @@ MAKER_CHECK(sizeof(MakerTiming) == 0x1C);
 #define ART_BUTTONS 35
 /* capacityDigits: the free art capacity, three digits. The digit sprites
  * are animation 0x93 + digit (ShowArtCapacityDigits) or 0xA7 + digit
- * (ShowArtCapacityDigitsAlt). */
+ * (ShowPreviewCapacityDigits). */
 #define CAPACITY_ONES 1
 #define CAPACITY_TENS 2
 #define CAPACITY_HUNDREDS 3

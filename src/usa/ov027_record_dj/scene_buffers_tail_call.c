@@ -12,6 +12,6 @@ void CallDestroySceneBuffers(RecordDj *dj) {
 
 /* A virtual method of the scene: runs the setup (func_ov027_021dece0),
  * which loads the graphics, builds the widgets and resets the playback. */
-void TailCallLocalFunc_021decd4(RecordDj *dj) {
+void ResumeRecordDj(RecordDj *dj) {
     SetUpRecordDj(dj);
 }

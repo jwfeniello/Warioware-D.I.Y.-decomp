@@ -34,8 +34,8 @@ Thunk_DrawMessageBoard kind:function(arm,size=0x10) addr:0x021e0f00
 Thunk_UpdateMessageBoard kind:function(arm,size=0x10) addr:0x021e0f10
 Thunk_StartMessageBoard kind:function(arm,size=0x10) addr:0x021e0f20
 Thunk_DestructMessageBoard kind:function(arm,size=0x10) addr:0x021e0f30
-Thunk_DeletingSceneDestructor_021e0f40 kind:function(arm,size=0x10) addr:0x021e0f40
-Thunk_DestructScene_ov009_021e0f50 kind:function(arm,size=0x10) addr:0x021e0f50
+ControlThunk_DeleteMessageBoard kind:function(arm,size=0x10) addr:0x021e0f40
+ControlThunk_DestructMessageBoard kind:function(arm,size=0x10) addr:0x021e0f50
 SetUpMessageBoard_data_021e0f60 kind:data(any) addr:0x021e0f60
 SetUpMessageBoard_data_021e0f7c kind:data(any) addr:0x021e0f7c
 SetUpMessageBoard_data_021e0f98 kind:data(any) addr:0x021e0f98

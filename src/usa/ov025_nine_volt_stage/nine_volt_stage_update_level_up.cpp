@@ -12,7 +12,7 @@ void QueueObjCharData(OamSystem *system, int target, unsigned char *chars, int o
 int WasTouchPressed(unsigned char *touch);
 void PlaySoundEffect(unsigned char *handle, int sound);
 void PlaySoundIfEnabled(unsigned char *player, int sound);
-int RandomRangeInclusive_01ff80b4(RandomState *random, int low, int high);
+int RandomRangeInclusiveCopy(RandomState *random, int low, int high);
 void SetStageSpritePosition_ov025(StageSprite *sprite, int x, int y);
 int GetPaletteIndexForTarget(int target);
 void LoadPaletteFromBuffer(PaletteBuffer *palette, unsigned char *data, int);
@@ -65,7 +65,7 @@ void NineVoltStage_UpdateLevelUp(NineVoltStage *stage, int time) {
             for (i = 0; i < NINE_VOLT_FIREWORKS; i++)
                 order[i] = i;
             for (i = 0; i < NINE_VOLT_FIREWORKS; i++) {
-                int other = RandomRangeInclusive_01ff80b4(&gRandom, 0, NINE_VOLT_FIREWORKS - 1);
+                int other = RandomRangeInclusiveCopy(&gRandom, 0, NINE_VOLT_FIREWORKS - 1);
                 int swapped = order[i];
                 order[i] = order[other];
                 order[other] = swapped;

@@ -28,11 +28,11 @@ u8 *target_021de508(u8 *);
 u8 *ConstructShopScene(u8 *);
 u8 *ConstructCompanyScene(u8 *);
 u8 *ConstructCenterScene(u8 *);
-u8 *ConstructSoundEditorScene_021e039c(u8 *);
+u8 *ConstructSoundEditorScene(u8 *);
 u8 *target_021e8080(u8 *);
 u8 *ConstructOrbulonStage(u8 *);
 u8 *ConstructSongArrangementScene(u8 *);
-u8 *ConstructGraphicsEditorScene_021f669c(u8 *);
+u8 *ConstructGraphicsEditorScene(u8 *);
 }
 
 /* Slot 0 of the scene factory (CGameSceneFactory): builds the scene of a
@@ -133,7 +133,7 @@ extern "C" u8 *CreateScene(struct SceneFactory *factory, unsigned mode) {
   case SCENE_MODE_GAME_MUSIC:
     object = OperatorNew(SCENE_SIZE_GAME_MUSIC);
     if (object)
-      object = ConstructSoundEditorScene_021e039c(object);
+      object = ConstructSoundEditorScene(object);
     break;
   case SCENE_MODE_MICROGAME_EDITOR: /* ov019 */
     object = OperatorNew(SCENE_SIZE_MICROGAME_EDITOR);
@@ -143,7 +143,7 @@ extern "C" u8 *CreateScene(struct SceneFactory *factory, unsigned mode) {
   case SCENE_MODE_OBJECT_EDITOR:
     object = OperatorNew(SCENE_SIZE_OBJECT_EDITOR);
     if (object)
-      object = ConstructGraphicsEditorScene_021f669c(object);
+      object = ConstructGraphicsEditorScene(object);
     break;
   case SCENE_MODE_JOB_EDITOR: /* ov015 CGTBeit */
     object = OperatorNew(SCENE_SIZE_JOB_EDITOR);

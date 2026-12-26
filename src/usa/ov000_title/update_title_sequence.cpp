@@ -30,7 +30,7 @@ extern u8 gRandom[], gSound[], gTouchInput[], str_TitleO_NCLR[], str_TitleO_NCGR
 extern s32 UpdateTitleSequence_data_021e1e68[];
 extern SceneCallback gTitleCallbacks[];
 unsigned NextMicrogameRandomValue(u8 *random);
-int RandomRangeInclusive_01ff80b4(u8 *random, int low, int high);
+int RandomRangeInclusiveCopy(u8 *random, int low, int high);
 void AdvanceStepSequence(TitleSequence *, int frameTime);
 void SetTitleBrightnessDark(TitleScreen *, int layers, int level);
 void SetTitleBrightnessLight(TitleScreen *, int layers, int level);
@@ -185,12 +185,12 @@ extern "C" void UpdateTitleSequence(TitleScreen *title) {
     LoadTitlePanelMainBg1(title, 3);
     SetControlVisibility(&title->actors[0], 1);
     for (int i = 0; i < 32; i++) {
-      title->sparks[i].x = RandomRangeInclusive_01ff80b4(gRandom, 160, 224);
+      title->sparks[i].x = RandomRangeInclusiveCopy(gRandom, 160, 224);
       title->sparks[i].x <<= 12;
-      title->sparks[i].y = RandomRangeInclusive_01ff80b4(gRandom, 30, 80);
+      title->sparks[i].y = RandomRangeInclusiveCopy(gRandom, 30, 80);
       title->sparks[i].y <<= 12;
-      title->sparks[i].speedX = RandomRangeInclusive_01ff80b4(gRandom, -0x6000, -0x2000);
-      title->sparks[i].speedY = RandomRangeInclusive_01ff80b4(gRandom, 0, 0x4000);
+      title->sparks[i].speedX = RandomRangeInclusiveCopy(gRandom, -0x6000, -0x2000);
+      title->sparks[i].speedY = RandomRangeInclusiveCopy(gRandom, 0, 0x4000);
       title->sparks[i].scale = 0x200;
       title->sparks[i].delay = i * 4;
       SceneSprite *s = &title->particles[i];

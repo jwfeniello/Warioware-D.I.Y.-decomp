@@ -4,7 +4,7 @@
 extern "C" {
 void SetSpriteAnimationIndex(SpriteImage *image, short animation);
 void SetControlVisibility(StageSprite *sprite, int visible);
-int IsSceneVariantSoundEnabled(TvStage *stage);
+int IsPlayedGameLosable(TvStage *stage);
 void SetTvSpriteTempo(TvStage *stage, SpriteImage *image);
 void ShowTvSet(TvStage *stage);
 }
@@ -20,7 +20,7 @@ extern "C" void TvStage_OnWon(TvStage *stage) {
   gScreens[SCREEN_MAIN].layers |= STAGE_LAYER_BG1;
   LoadPaletteFile(&gPalettes[GetPaletteIndexForTarget(STAGE_MAIN_BG)], gTvPaletteFile, 0);
   LoadPaletteFile(&gPalettes[GetPaletteIndexForTarget(STAGE_SUB_BG)], gTvPaletteFile, 0);
-  if (IsSceneVariantSoundEnabled(stage) == 0) {
+  if (IsPlayedGameLosable(stage) == 0) {
     for (i = 0; i < TV_DIALS; i++) {
       StageSprite *dial = &stage->dials[i];
       SetTvSpriteTempo(stage, dial->image);

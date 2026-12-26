@@ -47,10 +47,10 @@ void SelectGraphicsFontSet(GraphicsEditor *editor, GraphicsWidget *button);
 void target_021f0d50(GraphicsEditor *editor, int targets);
 void ApplyGraphicsSelection(GraphicsEditor *editor);
 void RenderTextStampGlyphs(GraphicsEditor *editor);
-void DrawGraphicsEditorBrushPanel_021f33b0(GraphicsEditor *editor);
+void DrawGraphicsEditorBrushPanel(GraphicsEditor *editor);
 void PlaceGlyphMark(GraphicsEditor *editor);
 void UpdatePlayButtonIcon(GraphicsEditor *editor, int pressed);
-void FinishGraphicsToolStep_021f4ea4(GraphicsEditor *editor);
+void FinishGraphicsToolStep(GraphicsEditor *editor);
 
 /* Moves a widget to (x, y). */
 void MoveGraphicsWidget(GraphicsWidget *widget, int x, int y)
@@ -127,7 +127,7 @@ void SwapCoordinates(int *a, int *b)
 void OnTextOptionSelected(GraphicsEditor *editor)
 {
     ApplyGraphicsSelection(editor);
-    FinishGraphicsToolStep_021f4ea4(editor);
+    FinishGraphicsToolStep(editor);
     editor->toolStep = 0;
     ShowDefaultButtonHint(editor, GetDisplayChild(&editor->textOptionGroup, editor->textOptionGroup.selected), 0);
     editor->textItem = 0;
@@ -175,7 +175,7 @@ void PrepareEditorPrompt(GraphicsEditor *editor)
     SetGraphicsEditorControlsFlag(editor, 1);
     editor->brushPanelSetting = editor->brushPanelShown;
     editor->brushPanelShown = 0;
-    DrawGraphicsEditorBrushPanel_021f33b0(editor);
+    DrawGraphicsEditorBrushPanel(editor);
 }
 
 /* The steps that run when one of these prompts has closed: each says what

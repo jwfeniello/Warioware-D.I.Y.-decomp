@@ -33,9 +33,10 @@ s32 IsArrangementModeAtMost2(void) {
     return 0;
 }
 
-/* Calls ReplaceSceneMode(scene manager, 4) and sets several scene
- * globals. */
-void ExitMusicEditorToSceneMode4_Style3(ArrangementScene *scene) {
+/* Goes to the shop (scene mode 4) at its games booth, with message 0x5000B
+ * "Select the product you want to import a phrase from." The shop replaces
+ * this screen on the scene stack. */
+void GoImportPhraseFromGames(ArrangementScene *scene) {
     ReplaceSceneMode(scene->sceneManager, 4);
     gShopEntryBooth = 0;
     gShopEntryMessage = 3;
@@ -55,8 +56,9 @@ s32 GetShownSongOption(ArrangementScene *scene) {
     return (u8)gMusicSong->option;
 }
 
-/* Requests scene mode 4 and sets several scene globals. */
-void ExitMusicEditorToSceneMode4_Style5_Flag1(ArrangementScene *scene) {
+/* As GoImportPhraseFromRecords, but the shop starts from its default place
+ * (gShopFreshEntry). */
+void GoImportPhraseFromRecordsFresh(ArrangementScene *scene) {
     RequestSceneMode(scene->sceneManager, 4);
     gShopEntryBooth = 1;
     gShopEntryMessage = 5;
@@ -100,8 +102,9 @@ s32 IsSoundOptionFlag3Clear(void) {
     return 0;
 }
 
-/* Requests scene mode 4 and sets several scene globals. */
-void ExitMusicEditorToSceneMode4_Style5(ArrangementScene *scene) {
+/* Goes to the shop (scene mode 4) at its records booth, with message 0x5000D
+ * "Select the product you want to import a phrase from." */
+void GoImportPhraseFromRecords(ArrangementScene *scene) {
     RequestSceneMode(scene->sceneManager, 4);
     gShopEntryBooth = 1;
     gShopEntryMessage = 5;

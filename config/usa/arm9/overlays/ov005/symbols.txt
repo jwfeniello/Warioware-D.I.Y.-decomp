@@ -78,7 +78,7 @@ FinishWiiSearch kind:function(arm,size=0x60) addr:0x021e4fd8
 CancelWiiSearch kind:function(arm,size=0x34) addr:0x021e5038
 ResumeConnectMenu kind:function(arm,size=0x64) addr:0x021e506c
 ShowWiiFound kind:function(arm,size=0x11c) addr:0x021e50d0
-DoNothing_021e51ec kind:function(arm,size=0x4) addr:0x021e51ec
+CenterStep237_Wait kind:function(arm,size=0x4) addr:0x021e51ec
 OpenWiiMenu kind:function(arm,size=0x6c) addr:0x021e51f0
 ReturnToConnectMenu kind:function(arm,size=0x20) addr:0x021e525c
 ShowPartnerList kind:function(arm,size=0x164) addr:0x021e527c
@@ -87,7 +87,7 @@ StartCatalogSwap kind:function(arm,size=0x18) addr:0x021e5400
 SwapGameCatalogs kind:function(arm,size=0x54) addr:0x021e5418
 SwapRecordCatalogs kind:function(arm,size=0x60) addr:0x021e546c
 SwapComicCatalogs kind:function(arm,size=0x60) addr:0x021e54cc
-DoNothing_021e552c kind:function(arm,size=0x4) addr:0x021e552c
+CenterStep55_Wait kind:function(arm,size=0x4) addr:0x021e552c
 FinishCatalogSwap kind:function(arm,size=0x40) addr:0x021e5530
 CompleteCatalogSwap kind:function(arm,size=0x7c) addr:0x021e5570
 OpenBoxChoiceAfterSwap kind:function(arm,size=0x44) addr:0x021e55ec
@@ -150,7 +150,7 @@ ReceiveRequestedKind kind:function(arm,size=0x6c) addr:0x021e7570
 LoadRequestedProduct kind:function(arm,size=0xa8) addr:0x021e75dc
 WaitForRequestedProduct kind:function(arm,size=0x4c) addr:0x021e7684
 ShowRequestedProduct kind:function(arm,size=0x3c) addr:0x021e76d0
-DoNothing_021e770c kind:function(arm,size=0x4) addr:0x021e770c
+CenterStep511_Wait kind:function(arm,size=0x4) addr:0x021e770c
 StartRequestQuestion kind:function(arm,size=0x18) addr:0x021e7710
 AskToGiveProduct kind:function(arm,size=0x1fc) addr:0x021e7728
 GiveProduct kind:function(arm,size=0xb4) addr:0x021e7924
@@ -166,7 +166,7 @@ CheckReceivedProduct kind:function(arm,size=0x94) addr:0x021e7c58
 WaitForDelivery kind:function(arm,size=0x34) addr:0x021e7cec
 OpenStockingShelf kind:function(arm,size=0x48) addr:0x021e7d20
 ShowStockingShelf kind:function(arm,size=0x134) addr:0x021e7d68
-DoNothing_021e7e9c kind:function(arm,size=0x4) addr:0x021e7e9c
+CenterStep474_Wait kind:function(arm,size=0x4) addr:0x021e7e9c
 ConfirmStocking kind:function(arm,size=0x1b4) addr:0x021e7ea0
 AcceptStocking kind:function(arm,size=0x68) addr:0x021e8054
 SaveStocking kind:function(arm,size=0x44) addr:0x021e80bc
@@ -247,7 +247,7 @@ WaitForWiiCatalog kind:function(arm,size=0x40) addr:0x021ea0e8
 FinishWiiShipping kind:function(arm,size=0x2c) addr:0x021ea128
 WaitForShippingEnd kind:function(arm,size=0x3c) addr:0x021ea154
 ReturnToWiiShipShelf kind:function(arm,size=0x5c) addr:0x021ea190
-EnableInterrupts_021ea1ec kind:function(arm,size=0x18) addr:0x021ea1ec
+EnableCenterInterrupts kind:function(arm,size=0x18) addr:0x021ea1ec
 OpenWfcMenuAfterSettings kind:function(arm,size=0xb4) addr:0x021ea204
 ShowWfcMenu kind:function(arm,size=0x214) addr:0x021ea2b8
 ReturnToConnectMenuFromWfc kind:function(arm,size=0x20) addr:0x021ea4cc
@@ -593,9 +593,9 @@ IsInWarehouse kind:function(arm,size=0x30) addr:0x021fa288
 StartStockProduct kind:function(arm,size=0x4c) addr:0x021fa2b8
 StockProduct kind:function(arm,size=0x68) addr:0x021fa304
 FinishStockProduct kind:function(arm,size=0x74) addr:0x021fa36c
-FadeOutThenRunThen2570 kind:function(arm,size=0x48) addr:0x021fa3e0
-RunShelfThen2570 kind:function(arm,size=0x7c) addr:0x021fa428
-RunShelfThen2578 kind:function(arm,size=0x7c) addr:0x021fa4a4
+FadeOutThenRunSecond kind:function(arm,size=0x48) addr:0x021fa3e0
+FinishShelfThenRunSecond kind:function(arm,size=0x7c) addr:0x021fa428
+FinishShelfThenRunThird kind:function(arm,size=0x7c) addr:0x021fa4a4
 ShowTopNoticeSprites kind:function(arm,size=0x34) addr:0x021fa520
 CopyScreenToLayer kind:function(arm,size=0x5c) addr:0x021fa554
 SetTopScreen kind:function(arm,size=0x1d4) addr:0x021fa5b0
@@ -646,7 +646,7 @@ StopStepAndLock kind:function(arm,size=0x58) addr:0x021fc6c4
 ShowHint kind:function(arm,size=0x4c) addr:0x021fc71c
 DrawCenteredBoardText kind:function(arm,size=0xd8) addr:0x021fc768
 DrawCatalogOwner kind:function(arm,size=0xa8) addr:0x021fc840
-DoNothing_021fc8e8 kind:function(arm,size=0x4) addr:0x021fc8e8
+CenterStep582_Wait kind:function(arm,size=0x4) addr:0x021fc8e8
 ShowCarriers kind:function(arm,size=0x240) addr:0x021fc8ec
 ShowWindowText kind:function(arm,size=0xa0) addr:0x021fcb2c
 PlaceWindowFigure kind:function(arm,size=0x28) addr:0x021fcbcc
@@ -656,7 +656,7 @@ SelectKindTab kind:function(arm,size=0xd0) addr:0x021fce78
 UpdateShelfButtons kind:function(arm,size=0x1ac) addr:0x021fcf48
 OnShelfLoadStart kind:function(arm,size=0xac) addr:0x021fd0f4
 OnShelfLoaded kind:function(arm,size=0x3c) addr:0x021fd1a0
-DoNothing_021fd1dc kind:function(arm,size=0x4) addr:0x021fd1dc
+CenterStep186_Wait kind:function(arm,size=0x4) addr:0x021fd1dc
 TurnCase kind:function(arm,size=0x68) addr:0x021fd1e0
 ShowCaseSide kind:function(arm,size=0xc0) addr:0x021fd248
 OnCaseTurned kind:function(arm,size=0x30) addr:0x021fd308
@@ -829,8 +829,8 @@ Thunk_DrawCenterScene kind:function(arm,size=0x10) addr:0x02203850
 Thunk_UpdateCenterScene kind:function(arm,size=0x10) addr:0x02203860
 Thunk_StartCenterScene kind:function(arm,size=0x10) addr:0x02203870
 Thunk_DestructCenterScene kind:function(arm,size=0x10) addr:0x02203880
-Thunk_DeletingDestructTransferScene_02203890 kind:function(arm,size=0x10) addr:0x02203890
-Thunk_DestructTransferScene_022038a0 kind:function(arm,size=0x10) addr:0x022038a0
+ControlThunk_DeletingDestructCenterScene kind:function(arm,size=0x10) addr:0x02203890
+ControlThunk_DestructCenterScene kind:function(arm,size=0x10) addr:0x022038a0
 Thunk_DeletingDestructWfcSettingsScene kind:function(arm,size=0x10) addr:0x022038b0
 Thunk_RunWfcSettings kind:function(arm,size=0x10) addr:0x022038c0
 Thunk_DestructWfcSettingsScene kind:function(arm,size=0x10) addr:0x022038d0
@@ -958,9 +958,9 @@ gCenterStepOpenTransferRecordDialog kind:data(any) addr:0x022057b8
 gCenterStepOpenCrateShipShelf kind:data(any) addr:0x022057d0
 StartFriendExchange_data_022057d8 kind:data(any) addr:0x022057d8
 gCenterStepShowCratePage kind:data(any) addr:0x02205840
-RunShelfThen2578_data_02205848 kind:data(any) addr:0x02205848
+FinishShelfThenRunThird_data_02205848 kind:data(any) addr:0x02205848
 gCenterStepShowCratePlacement kind:data(any) addr:0x02205870
-FadeOutThenRunThen2570_data_02205878 kind:data(any) addr:0x02205878
+FadeOutThenRunSecond_data_02205878 kind:data(any) addr:0x02205878
 StockProduct_data_02205888 kind:data(any) addr:0x02205888
 gCenterStepRequestCrateDownload kind:data(any) addr:0x022058c8
 ShowWifiDialogueError_data_022058e0 kind:data(any) addr:0x022058e0
@@ -1068,7 +1068,7 @@ gCenterStepRequestCrateSlotRecord kind:data(any) addr:0x02206330
 gCenterStepOpenStorePlacement kind:data(any) addr:0x02206338
 gCenterStepStartCrateDoorAnimation_2 kind:data(any) addr:0x02206340
 gCenterStepReceiveWiiProduct kind:data(any) addr:0x02206350
-RunShelfThen2570_data_02206388 kind:data(any) addr:0x02206388
+FinishShelfThenRunSecond_data_02206388 kind:data(any) addr:0x02206388
 gCenterStepShowStorePlacement kind:data(any) addr:0x022063a0
 gCenterStepShowWiiStockingShelfPage kind:data(any) addr:0x022063b0
 gCenterStepOpenCratePlacement kind:data(any) addr:0x022063d0

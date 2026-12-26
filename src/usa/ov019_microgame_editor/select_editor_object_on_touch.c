@@ -10,7 +10,7 @@ extern u8 gTouchInput[];               /* touch input state */
 void ResetEditorIdleTimer();
 void RefreshEditorObjectToolbar();
 void ShowObjectInfoPanel();
-void PositionEditorPanel_02204278();
+void SlidePreviewPanelOut();
 
 /* The touch area of the stage: x 32-223, y 32-159. */
 #define STAGE_LEFT 0x20
@@ -41,7 +41,7 @@ void SelectEditorObjectOnTouch(MicrogameEditor *editor, EditorControl *control) 
             ShowObjectInfoPanel(editor);
             callback = gMicrogameEditorCallbacks[102];
             callback.words[1] -= 0x70;
-            PositionEditorPanel_02204278(editor, callback);
+            SlidePreviewPanelOut(editor, callback);
             ReturnMessageBar(editor);
             RefreshEditorObjectToolbar(editor, 0, 0, 0);
             PlaySoundEffect(editor->soundEffects, 0xE);

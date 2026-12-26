@@ -48,7 +48,7 @@ void RestoreEditedRuleAction(MicrogameEditor *, int, int, int), RestoreEditedRul
     RestoreEditedWinConditions(MicrogameEditor *), RestoreEditedObjectOrder(MicrogameEditor *);
 void CopyMicrogameObjectData(void *objectEditor, int);
 void LoadSaveRecordSlot(void *maker, int object), target_021ea080(void *maker), CopyWorkGameRules(void *maker),
-    LoadMicrogameArchiveEntry_021ea0c0(void *maker, int, int), target_021ea0ec(void *maker);
+    LoadMicrogameArchiveEntry(void *maker, int, int), target_021ea0ec(void *maker);
 int GetItemStatus(void *save, int kind, int item);
 void SetItemStatus(void *save, int kind, int item, int status);
 void SetItemObtainedDay(void *save, int kind, int item, int day);
@@ -174,9 +174,9 @@ extern "C" int ScriptCmdFinishWork(EventProc *proc)
         screen = CAST(proc->list.parent, gTypeInfoCGTHome);
         if (screen) {
             LoadSaveRecordSlot(screen, 2);
-            LoadMicrogameArchiveEntry_021ea0c0(screen, 0, 1);
-            LoadMicrogameArchiveEntry_021ea0c0(screen, 2, 0);
-            LoadMicrogameArchiveEntry_021ea0c0(screen, 2, 1);
+            LoadMicrogameArchiveEntry(screen, 0, 1);
+            LoadMicrogameArchiveEntry(screen, 2, 0);
+            LoadMicrogameArchiveEntry(screen, 2, 1);
             target_021ea0ec(screen);
         }
         break;

@@ -10,7 +10,7 @@ extern Callback gNoCallback; /* the empty callback */
 int GetCanvasClearColor(GraphicsEditor *); /* the blank colour of the canvas */
 void DrawCanvasLine(GraphicsCanvas *, int, int, int, int, int),
     ApplyGraphicsSelection(GraphicsEditor *),
-    FinishGraphicsToolStep_021f4ea4(GraphicsEditor *);
+    FinishGraphicsToolStep(GraphicsEditor *);
 }
 
 /* Per-frame step of the sweeping canvas clear (the scene's callback, set by
@@ -26,7 +26,7 @@ extern "C" void ClearCanvasSweepRow(GraphicsEditor *editor) {
                   0, row, 192, row, blank);
   if (row <= -96) {
     ApplyGraphicsSelection(editor);
-    FinishGraphicsToolStep_021f4ea4(editor);
+    FinishGraphicsToolStep(editor);
     editor->toolStep = 0;
     *(Callback *)&editor->sweepWidgets[1].updateCallback = gNoCallback;
     SetControlVisibility(&editor->sweepWidgets[0], 0);

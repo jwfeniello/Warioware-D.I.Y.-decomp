@@ -3,7 +3,7 @@ extern "C" {
 extern int gCenterEntry;
 extern unsigned char *gCenterWork, *gCenterCrateHeaders, *gCenterNetworkHeapMemory, *target_021a2b9c, gGameApp[],
     gLid[];
-void OperatorDelete_02002878(unsigned char *), FreeHeapLocked(unsigned char *),
+void OperatorDelete(unsigned char *), FreeHeapLocked(unsigned char *),
     NNS_FndDestroyExpHeap(unsigned char *), DeleteTransferWorker(), DeleteGlobalMpMgr();
 }
 
@@ -12,11 +12,11 @@ void OperatorDelete_02002878(unsigned char *), FreeHeapLocked(unsigned char *),
 extern "C" void ReleaseCenterNetwork() {
     gCenterEntry = CENTER_ENTRY_START;
     if (gCenterWork) {
-        OperatorDelete_02002878(gCenterWork);
+        OperatorDelete(gCenterWork);
         gCenterWork = 0;
     }
     if (gCenterCrateHeaders) {
-        OperatorDelete_02002878(gCenterCrateHeaders);
+        OperatorDelete(gCenterCrateHeaders);
         gCenterCrateHeaders = 0;
     }
     if (gCenterNetworkHeapMemory) {                     /* the network libraries' heap */

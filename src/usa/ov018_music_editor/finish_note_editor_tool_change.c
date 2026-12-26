@@ -1,0 +1,20 @@
+typedef unsigned char u8;
+#include "wwdiy/music_editor.h"
+#include "wwdiy/decls/main_graphics.h"
+
+/* 64-byte records per tool (enum NoteTool order, plus a fifth); only the
+ * first halfword is used here. Its values 42, 44, 46, 48 for the four
+ * tools are sprite animations. */
+typedef struct NoteToolInfo {
+  short animation;
+  unsigned char rest[0x40 - 2];
+} NoteToolInfo;
+extern NoteToolInfo FinishNoteEditorToolChange_data_021fb3a0[];
+
+/* Hides `control` and shows the selected tool's animation from the tool
+ * table on overview[52]. */
+void FinishNoteEditorToolChange(NoteEditor *editor, MusicWidget *control)
+{
+  SetControlVisibility(control, 0);
+  SetSpriteAnimationIndex(editor->overview[52].image, FinishNoteEditorToolChange_data_021fb3a0[editor->toolGroup.selected].animation);
+}

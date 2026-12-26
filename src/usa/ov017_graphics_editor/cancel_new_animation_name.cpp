@@ -16,11 +16,11 @@ void DeleteObjectAnimation(u8 *, int, int),
 
 /* Entries of the callback table. */
 #define CALLBACK_OPEN_OBJECT_SCREEN 33 /* OpenObjectFrameEditor */
-#define CALLBACK_OPEN_SIZE_PICKER 34   /* ClearFlagAndRefresh_021fc49c */
+#define CALLBACK_OPEN_SIZE_PICKER 34   /* ClearFlagAndRefresh */
 
 /* Cancel callback of the new animation's name editor (table entry 36):
  * deletes the new animation and closes the editor. For a new object its
- * animation ends in ClearFlagAndRefresh_021fc49c, back to the object size
+ * animation ends in ClearFlagAndRefresh, back to the object size
  * picker; for an object that existed before it ends in
  * OpenObjectFrameEditor, back to the object screen, after turning off the
  * editor's buttons[0] and restarting the create button. Clears the

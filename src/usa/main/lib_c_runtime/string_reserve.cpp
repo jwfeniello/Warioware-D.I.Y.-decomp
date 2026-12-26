@@ -46,7 +46,7 @@ extern "C" void StringReserve(String *self, u32 capacity) {
     memmove(text, oldText, size);
     text[size] = 0;
     if (isLong)
-        OperatorDelete_02002878(oldText);
+        OperatorDelete(oldText);
     self->l.isLong = becomesLong;
     if (!becomesLong) {
         self->s.size = size;

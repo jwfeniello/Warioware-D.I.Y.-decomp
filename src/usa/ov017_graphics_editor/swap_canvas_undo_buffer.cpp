@@ -4,7 +4,7 @@
 #include "wwdiy/decls/main_data.h"
 #include "wwdiy/decls/main_system.h"
 
-/* Entry 124 of the callback table: ResetAnimationAndClearSceneFlag_021eec68. */
+/* Entry 124 of the callback table: FinishGraphicsButtonMotion. */
 #define CALLBACK_RESET_BUTTON 124
 
 /* ov017_graphics_tool.h declares ShowTimedButtonHint with u8 *
@@ -17,7 +17,7 @@ void CopyCanvasLayerBuffer(GraphicsCanvas *, GraphicsCanvas *),
 /* Probably undo and redo: switches canvasBuffer, so every frame shows the
  * surface that SaveCanvasUndoSnapshot kept from before the last action.
  * Shows prompt 1 or 2 by undoDone and sets the button's callbackA4 to
- * ResetAnimationAndClearSceneFlag_021eec68. For an object, copies every
+ * FinishGraphicsButtonMotion. For an object, copies every
  * frame to the sub engine canvases and refreshes their layers. Plays sound
  * 15 or 16 by undoDone. */
 extern "C" void SwapCanvasUndoBuffer(GraphicsEditor *editor,

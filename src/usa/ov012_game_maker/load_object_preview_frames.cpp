@@ -6,7 +6,7 @@ extern "C" {
 u8 GetObjectSize(u8 *game, int object);
 extern u8 gSaveManagerHigh[];
 int IsObjectSlotUsed(u8 *game, int object), GetObjectArtFrameCount(u8 *game, int object, int animation);
-u8 *GetObjectFrameTiles_02031498(u8 *game, int object, int animation, int frame);
+u8 *GetObjectFrameTiles(u8 *game, int object, int animation, int frame);
 void InitObjectFrameCanvas(CanvasSurface *canvas, int size),
     WritePackedTileRegion(CanvasSurface *canvas, u8 *tiles);
 }
@@ -41,7 +41,7 @@ extern "C" void LoadObjectPreviewFrames(MicrogameMaker *scene) {
        * array elements the registers are allocated differently. */
       int offset = picture * sizeof(CanvasSurface);
       WritePackedTileRegion((CanvasSurface *)((u8 *)scene + FRAMES + offset),
-                            GetObjectFrameTiles_02031498(*game, gMakerObject, animation, 0));
+                            GetObjectFrameTiles(*game, gMakerObject, animation, 0));
       UploadSpriteTilesToVram(GRAPHICS_SUB_ENGINE | GRAPHICS_OBJ,
                               *(u8 **)(((u8 *)scene + picture * sizeof(CanvasSurface)) + FRAMES + 4),
                               (unsigned short)GetSpriteTileNumber(IMAGE_OF(&scene->animationPreviews[animation])) << 7,

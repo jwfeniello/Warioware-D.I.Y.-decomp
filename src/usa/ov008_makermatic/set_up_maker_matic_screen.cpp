@@ -11,7 +11,7 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 
 extern "C" {
-void ReleaseSceneResources_021dfc30(MakerMatic *);
+void ReleaseMakerMaticResources(MakerMatic *);
 void InitializeScenePromptControls(MakerMatic *);
 void LoadMessageBank(u8 *, s32);
 void SetRomDirectory(char *);
@@ -83,7 +83,7 @@ struct Base0_{u8 b[0x38];};struct Base1_{u8 c;};struct Derived_:Base0_,Base1_{};
  * screen. */
 extern "C" void SetUpMakerMaticScreen(MakerMatic *scene)
 {
-    ReleaseSceneResources_021dfc30(scene);
+    ReleaseMakerMaticResources(scene);
     InitializeScenePromptControls(scene);
     LoadMessageBank(gMessageBank, MAKERMATIC_MESSAGE_BANK);
     LoadMessageBank(gMessageBank, MAKERMATIC_HELP_BANK);

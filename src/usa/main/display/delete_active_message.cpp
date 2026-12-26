@@ -14,6 +14,6 @@ extern "C" DisplayContainer *DeleteActiveMessage(DisplayContainer *container)
   container->object.methods = gActiveMessageVtable;
   DISPLAY_VIRTUAL(container)->RemoveAll();
   DestructDisplayContainerBase(container);
-  OperatorDelete_02002878(container);
+  OperatorDelete(container);
   return container;
 }

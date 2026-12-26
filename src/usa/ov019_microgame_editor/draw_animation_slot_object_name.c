@@ -6,7 +6,7 @@ typedef unsigned char u8;
  * symbol name is misleading. */
 const char *GetObjectName(u8 *game, int object);
 extern u8 gSaveWriteRecord[];  /* CurrentGame: pointer to the game being edited */
-void DrawSpriteText_020376c4(EditorControl *, const char *, int);
+void DrawColoredSpriteText(EditorControl *, const char *, int);
 
 /* If the object picked for an argument (chosenObject) exists, draws its
  * name on objectInfoControls[4] (third argument 14). */
@@ -18,5 +18,5 @@ void DrawAnimationSlotObjectName(MicrogameEditor *editor)
   {
     return;
   }
-  DrawSpriteText_020376c4(&editor->objectInfoControls[4], GetObjectName(*game, editor->chosenObject), 0xe);
+  DrawColoredSpriteText(&editor->objectInfoControls[4], GetObjectName(*game, editor->chosenObject), 0xe);
 }

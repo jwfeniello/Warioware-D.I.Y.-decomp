@@ -3,15 +3,15 @@ typedef signed char s8;
 #include "wwdiy/graphics_editor.h"
 #include "wwdiy/decls/main_display.h"
 
-/* Entry 117 of the callback table: OpenEditorObjectGridPanel_021ebf90. */
+/* Entry 117 of the callback table: OpenEditorObjectGridPanel. */
 #define CALLBACK_OPEN_OBJECT_GRID 117
 
 extern GraphicsCallback gPaintScreenCallbacks[]; /* the callback table */
 
-/* Starts the grid control animation with OpenEditorObjectGridPanel_021ebf90
+/* Starts the grid control animation with OpenEditorObjectGridPanel
  * (which opens the frame picker through OpenEditorGridPanel) as its end
  * callback. Entry 45 of the callback table, the first action of the prompt
- * of ConfigureSelectionPrompt_021eae30. */
+ * of PressCelImportButton. */
 void InitEditorControlAnimAndPosition(GraphicsEditor *editor) {
     StartDisplayFade(editor->fadeControl, 2, 0x10, 0x10, 1);
     {

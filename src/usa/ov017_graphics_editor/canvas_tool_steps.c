@@ -8,7 +8,7 @@ typedef unsigned char u8;
 
 void DrawEditorGlyphWithSprite(GraphicsEditor *, s32);
 void ApplyGraphicsSelection(GraphicsEditor *);
-void FinishGraphicsToolStep_021f4ea4(GraphicsEditor *);
+void FinishGraphicsToolStep(GraphicsEditor *);
 
 /* The ITCM canvas tool steps: each draws one step into the canvas and
  * returns nonzero when the operation is complete. */
@@ -36,7 +36,7 @@ void ApplyCanvasToolStep_BrushLine(GraphicsEditor *editor) {
         return;
     }
     ApplyGraphicsSelection(editor);
-    FinishGraphicsToolStep_021f4ea4(editor);
+    FinishGraphicsToolStep(editor);
     editor->toolStep = 0;
 }
 
@@ -46,7 +46,7 @@ void ApplyCanvasBrushOutlineStep(GraphicsEditor *editor) {
         return;
     }
     ApplyGraphicsSelection(editor);
-    FinishGraphicsToolStep_021f4ea4(editor);
+    FinishGraphicsToolStep(editor);
     editor->toolStep = 0;
 }
 
@@ -56,7 +56,7 @@ void ApplyCanvasToolStep_PatternLine(GraphicsEditor *editor) {
         return;
     }
     ApplyGraphicsSelection(editor);
-    FinishGraphicsToolStep_021f4ea4(editor);
+    FinishGraphicsToolStep(editor);
     editor->toolStep = 0;
 }
 
@@ -66,7 +66,7 @@ void ApplyCanvasToolStep_LineFill(GraphicsEditor *editor) {
         return;
     }
     ApplyGraphicsSelection(editor);
-    FinishGraphicsToolStep_021f4ea4(editor);
+    FinishGraphicsToolStep(editor);
     editor->toolStep = 0;
 }
 
@@ -76,7 +76,7 @@ void ApplyCanvasBrushEllipseStep(GraphicsEditor *editor) {
         return;
     }
     ApplyGraphicsSelection(editor);
-    FinishGraphicsToolStep_021f4ea4(editor);
+    FinishGraphicsToolStep(editor);
     editor->toolStep = 0;
 }
 
@@ -86,7 +86,7 @@ void ApplyCanvasInsetEllipseStep(GraphicsEditor *editor) {
         return;
     }
     ApplyGraphicsSelection(editor);
-    FinishGraphicsToolStep_021f4ea4(editor);
+    FinishGraphicsToolStep(editor);
     editor->toolStep = 0;
 }
 
@@ -96,7 +96,7 @@ void ApplyCanvasFilledEllipseStep(GraphicsEditor *editor) {
         return;
     }
     ApplyGraphicsSelection(editor);
-    FinishGraphicsToolStep_021f4ea4(editor);
+    FinishGraphicsToolStep(editor);
     editor->toolStep = 0;
 }
 
@@ -106,7 +106,7 @@ void ApplyCanvasFloodFillStep(GraphicsEditor *editor) {
         return;
     }
     ApplyGraphicsSelection(editor);
-    FinishGraphicsToolStep_021f4ea4(editor);
+    FinishGraphicsToolStep(editor);
     editor->toolStep = 0;
 }
 
@@ -116,7 +116,7 @@ void ApplyCanvasToolStep_ResizeBuffer(GraphicsEditor *editor) {
         return;
     }
     ApplyGraphicsSelection(editor);
-    FinishGraphicsToolStep_021f4ea4(editor);
+    FinishGraphicsToolStep(editor);
     editor->toolStep = 0;
 }
 
@@ -126,7 +126,7 @@ void ApplyCanvasToolStep_FreeBuffer(GraphicsEditor *editor) {
         return;
     }
     ApplyGraphicsSelection(editor);
-    FinishGraphicsToolStep_021f4ea4(editor);
+    FinishGraphicsToolStep(editor);
     editor->toolStep = 0;
 }
 
@@ -136,7 +136,7 @@ void ApplyCanvasToolStep_BurstParticle(GraphicsEditor *editor) {
         return;
     }
     ApplyGraphicsSelection(editor);
-    FinishGraphicsToolStep_021f4ea4(editor);
+    FinishGraphicsToolStep(editor);
     editor->toolStep = 0;
 }
 

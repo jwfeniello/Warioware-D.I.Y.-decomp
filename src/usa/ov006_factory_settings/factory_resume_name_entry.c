@@ -67,7 +67,7 @@ void OpenNameEntry(FactoryScene *scene) {
     SetMessageWindowText(scene->base.messageWindow, (int) GetMessageString(gMessageBank, FACTORY_MSG_NAME_HELP));
     ShowFactoryKeyboard(scene);
     SetKeyboardText(&scene->keyboard, scene->name);
-    scene->keyboard.randomText = PickRandomMessageFromBank54;
+    scene->keyboard.randomText = PickRandomPlayerName;
     StartDisplayFade(&scene->fade, FACTORY_FADE_IN, FACTORY_FADE_COLOR, 1, 1U);
     scene->fade.done = gNoCallback;
 }

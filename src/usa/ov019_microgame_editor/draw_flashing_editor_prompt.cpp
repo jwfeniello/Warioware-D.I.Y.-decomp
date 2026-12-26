@@ -4,7 +4,7 @@ typedef unsigned char u8;
 extern "C" {
 extern u8 gScreens[];  /* background layer settings */
 void CopyTilemapRectangle(u8 *, int, int, int, int, u8 *, int, int),
-    LoadEditorPromptTilemap_021f7b18(MicrogameEditor *, int),
+    LoadEditorPromptTilemap(MicrogameEditor *, int),
     /* probably starts the example animation (021f9724, nonmatching) */
     StartEditorExample(MicrogameEditor *);
 }
@@ -22,7 +22,7 @@ extern "C" void DrawFlashingEditorPrompt(MicrogameEditor *editor, EditorPanel *p
   CopyTilemapRectangle(gSubBg3, 4, 7, 24, 13,
                        phase ? editor->tilemaps[0] : editor->tilemaps[1], 0, 0);
   if (panel->time >= 0x14000) {
-    LoadEditorPromptTilemap_021f7b18(editor, 1);
+    LoadEditorPromptTilemap(editor, 1);
     StartEditorExample(editor);
   }
 }

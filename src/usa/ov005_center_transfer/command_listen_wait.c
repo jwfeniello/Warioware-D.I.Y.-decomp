@@ -34,7 +34,7 @@ void FinishDeliveryProgress(CenterScene *scene)
 }
 
 /* An empty step. */
-void DoNothing_021e770c(void)
+void CenterStep511_Wait(void)
 {
 }
 
@@ -47,7 +47,7 @@ void WaitForRefusalSent(CenterScene *scene)
 }
 
 /* An empty step. */
-void DoNothing_021e7e9c(void)
+void CenterStep474_Wait(void)
 {
 }
 
@@ -93,7 +93,7 @@ void WaitForWiiCatalog(CenterScene *scene)
 }
 
 /* Enables interrupts and returns whether they were on. */
-int EnableInterrupts_021ea1ec(void)
+int EnableCenterInterrupts(void)
 {
     int old = REG_IME;
 

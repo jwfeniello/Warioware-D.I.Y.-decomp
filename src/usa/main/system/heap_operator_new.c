@@ -69,6 +69,6 @@ void AllocWithFlags(unsigned int size, int clear) {
 }
 
 /* operator delete. */
-void OperatorDelete_02002878(void) {
+void OperatorDelete(void) {
     FreeHeapLocked();
 }

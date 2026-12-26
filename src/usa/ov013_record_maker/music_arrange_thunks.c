@@ -11,14 +11,14 @@ extern u32 DestructMusicArrangeScene(void *object, u32 arg1, u32 arg2, u32 arg3)
 extern u32 DestructMusicArrangeSceneDeleting(void *object, u32 arg1, u32 arg2, u32 arg3);
 extern u32 EnterRecordHome(void *object, u32 arg1, u32 arg2, u32 arg3);
 extern u32 UpdateMusicArrangementPlayback(void *object, u32 arg1, u32 arg2, u32 arg3);
-extern u32 DrawSceneControls_021df020(void *object, u32 arg1, u32 arg2, u32 arg3);
+extern u32 DrawRecordHomeControls(void *object, u32 arg1, u32 arg2, u32 arg3);
 
 u32 Thunk_DestructMusicArrangeSceneDeleting(void *object, u32 arg1, u32 arg2, u32 arg3) {
     return DestructMusicArrangeSceneDeleting(ADJUSTED(object, -3), arg1, arg2, arg3);
 }
 
-u32 Thunk_DrawSceneControls_021e20fc(void *object, u32 arg1, u32 arg2, u32 arg3) {
-    return DrawSceneControls_021df020(ADJUSTED(object, -8), arg1, arg2, arg3);
+u32 Thunk_DrawRecordHomeControls(void *object, u32 arg1, u32 arg2, u32 arg3) {
+    return DrawRecordHomeControls(ADJUSTED(object, -8), arg1, arg2, arg3);
 }
 
 u32 Thunk_UpdateMusicArrangementPlayback(void *object, u32 arg1, u32 arg2, u32 arg3) {

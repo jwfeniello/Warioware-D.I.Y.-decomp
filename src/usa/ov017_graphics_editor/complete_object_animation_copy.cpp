@@ -10,7 +10,7 @@ extern "C" {
 extern u8 *gSaveWriteRecord; /* the current game: GraphicsAppState.game of 021cad24 */
 /* The object screen's callback table and the empty callback. */
 extern MemberCallbackRecord gObjectMenuCallbacks[], gNoCallback;
-void SetFrameCopySprite_021ff414(GraphicsObjectMenu *, int),
+void SetFrameCopySprite(GraphicsObjectMenu *, int),
     PlayMotionWithCallback(void *, int, MemberCallbackRecord),
     UpdateObjectMenuButtons(GraphicsObjectMenu *);
 }
@@ -38,7 +38,7 @@ extern "C" void CompleteObjectAnimationCopy(GraphicsObjectMenu *menu) {
     PlaySoundEffect(&menu->soundEffects, SOUND_COUNT);
   if (counted > cost)
     counted = cost;
-  SetFrameCopySprite_021ff414(menu, GetFreeObjectTileCount(*game) - counted);
+  SetFrameCopySprite(menu, GetFreeObjectTileCount(*game) - counted);
   if (menu->controlTimer >= (cost + FRAMES_AFTER_COUNT) * 4096) {
     *(MemberCallbackRecord *)&menu->updateCallback = gNoCallback;
     CopyObjectAnimation(*game, gGraphicsSelectorObject, gGraphicsSelectorObject,

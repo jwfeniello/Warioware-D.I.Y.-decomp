@@ -15,7 +15,7 @@ void ShowButtonStateAndPlaySound(MicrogameEditor *, void *, int, int, int),
     StartMotionDelay(EditorPanel *, int),
     MoveDisplayObjectToObject(EditorControl *, void *, int, int),
     CopyRuleEntries(u8 *, u8 *, int),
-    PositionEditorPanel_02204278(MicrogameEditor *, MemberCallbackRecord);
+    SlidePreviewPanelOut(MicrogameEditor *, MemberCallbackRecord);
 int GetMessageString(void *, int);
 }
 
@@ -68,7 +68,7 @@ extern "C" void DuplicateSelectedRule(MicrogameEditor *editor,
     {
       MemberCallbackRecord c = gMicrogameEditorCallbacks[240];
       c.encodedThisAdjustment -= CONTROL_THIS_ADJUSTMENT;
-      PositionEditorPanel_02204278(editor, c);
+      SlidePreviewPanelOut(editor, c);
     }
     return;
   case EDITOR_WIN_GROUP:
@@ -89,7 +89,7 @@ extern "C" void DuplicateSelectedRule(MicrogameEditor *editor,
     {
       MemberCallbackRecord c = gMicrogameEditorCallbacks[110];
       c.encodedThisAdjustment -= CONTROL_THIS_ADJUSTMENT;
-      PositionEditorPanel_02204278(editor, c);
+      SlidePreviewPanelOut(editor, c);
     }
     return;
   }

@@ -36,7 +36,7 @@ s8 GetObjectInOrder(u8 *game, int place);
 int IsObjectRuleSlotUsed(u8 *game, int object, int rule);
 char *GetObjectName(u8 *game, int object);
 void ShowObjectInfoPanel(MicrogameEditor *);
-void PositionEditorPanel_02204278(MicrogameEditor *, ControlStep onFinish);
+void SlidePreviewPanelOut(MicrogameEditor *, ControlStep onFinish);
 void PlaceDisplayObject(EditorControl *, short x, short y);
 void PlaceDisplayObjectAt(EditorControl *, EditorControl *other);
 void SetSpriteAnimationIndex(u8 *image, short animation);
@@ -139,7 +139,7 @@ extern "C" void OpenEditorObjectOrder(MicrogameEditor *editor, EditorControl *bu
     if (editor->object == -1 || !IsObjectRuleSlotUsed(EDITED_GAME, editor->object, 0)) {
         editor->chosenObject = editor->object = editor->objectOrder[0];
         ShowObjectInfoPanel(editor);
-        PositionEditorPanel_02204278(editor, EDITOR_CALLBACK(EDITOR_CB_SHOW_ITEM_LIST));
+        SlidePreviewPanelOut(editor, EDITOR_CALLBACK(EDITOR_CB_SHOW_ITEM_LIST));
     }
     /* pad18[0]: the card's place in the order, EDITOR_OBJECTS without one. */
     for (int i = 0; i < EDITOR_OBJECTS; i++)

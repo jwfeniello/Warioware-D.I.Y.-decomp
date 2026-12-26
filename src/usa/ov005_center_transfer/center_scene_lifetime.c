@@ -61,7 +61,7 @@ void *ConstructCenterLink(CenterLink *link) {
     link = scene->link;                                                          \
     if (link != 0) {                                                             \
         DestructCenterLink(link);                                     \
-        OperatorDelete_02002878(link);                                           \
+        OperatorDelete(link);                                           \
     }                                                                            \
     FreeTextStringBuffer(&scene->textBuffer);                                    \
     DestructImageBuffer(&scene->text28C78);                                      \
@@ -175,6 +175,6 @@ void *DeletingDestructCenterScene(CenterScene *scene) {
     CenterLink *link;
 
     DESTRUCT_CENTER_SCENE(scene)
-    OperatorDelete_02002878(scene);
+    OperatorDelete(scene);
     return scene;
 }

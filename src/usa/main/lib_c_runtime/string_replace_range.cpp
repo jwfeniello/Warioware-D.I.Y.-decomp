@@ -67,7 +67,7 @@ extern "C" String *StringReplaceRange(String *self, u32 position, u32 count, con
             memcpy(newData + position + added, data + position + removed, tail);
         Assign(newData[newSize], char());
         if (isLong)
-            OperatorDelete_02002878(data);
+            OperatorDelete(data);
         else
             self->l.isLong = true;
         self->l.text = newData;

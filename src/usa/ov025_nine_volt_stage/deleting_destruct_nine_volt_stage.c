@@ -7,7 +7,7 @@ extern void *DestructImageBuffer();
 extern void *DestructTilemap();
 extern void FreeHeapLocked();
 extern void __cxa_vec_cleanup();
-extern void OperatorDelete_02002878(void *);
+extern void OperatorDelete(void *);
 
 #define FREE_FILE(file) \
     if ((file) != 0) { \
@@ -71,6 +71,6 @@ NineVoltStage *DeletingDestructNineVoltStage(NineVoltStage *stage)
     __cxa_vec_cleanup(stage->introMain, 5, sizeof(BgLayer), DestructTilemap);
     DestructImageBuffer(&stage->blankTile);
     DestructMicrogameRuntimeSceneBase(stage, gNineVoltConstructionTables);
-    OperatorDelete_02002878(stage);
+    OperatorDelete(stage);
     return stage;
 }

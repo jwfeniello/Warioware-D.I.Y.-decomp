@@ -30,7 +30,7 @@ void PlaySoundEffect(GraphicsSound *, int), ShowButtonHint(GraphicsEditor *, Gra
     SetControlVisibility(GraphicsWidget *, int);
 u8 *G2_GetBG1CharPtr();
 const char *GetMessageString(u8 *, int);
-int RandomRangeInclusive_01ff80b4(u8 *, int, int);
+int RandomRangeInclusiveCopy(u8 *, int, int);
 }
 /* The widget's vtable; slot 3 restarts it. */
 struct Control {
@@ -65,7 +65,7 @@ extern "C" void SelectGraphicsFontSet(GraphicsEditor *editor, GraphicsWidget *bu
   NNS_G2dCharCanvasInitForBG(&canvas, G2_GetBG1CharPtr() + 0x6000, 22, 2, 4);
   canvas.methods->method[1]((HintCanvasMethods *)&canvas, 14);
   editor->hintText = GetMessageString(
-      gMessageBank, RandomRangeInclusive_01ff80b4(gRandom, 0, 9) + HINT_MESSAGE);
+      gMessageBank, RandomRangeInclusiveCopy(gRandom, 0, 9) + HINT_MESSAGE);
   editor->hintTextX = 0;
   RewindMotion(editor->fontWidgets[FONT_HINT_TEXT].motion);
   MemberCallbackRecord cb = gPaintScreenCallbacks[CALLBACK_DRAW_HINT];

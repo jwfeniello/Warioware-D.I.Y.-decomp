@@ -2,7 +2,7 @@
 #include "wwdiy/decls/main_graphics.h"
 
 extern "C" {
-int IsSceneVariantSoundEnabled();
+int IsPlayedGameLosable();
 void SetTvPicture(TvStage *stage, int picture);
 void UpdateTvSignalIcon(TvStage *stage);
 int GetTvTimelinePicture(TvStage *stage, int tick, TvTimelineStep *steps, int count, int loopFrom);
@@ -12,7 +12,7 @@ int GetTvTimelinePicture(TvStage *stage, int tick, TvTimelineStep *steps, int co
  * and the set cheers: emblem bouncing, moustache and speakers up, dials
  * idling. A sample whose result does not count just shows Wario's face. */
 extern "C" void TvStage_UpdateWonOutro(TvStage *stage, int time) {
-  if (!IsSceneVariantSoundEnabled()) {
+  if (!IsPlayedGameLosable()) {
     SetTvPicture(stage, TV_PICTURE_FACE);
     if ((time >> 12) > 30) {
       for (int i = 0; i < stage->play.lives; i++)

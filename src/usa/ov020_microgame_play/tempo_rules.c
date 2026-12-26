@@ -15,7 +15,7 @@
  * - any other game from cycle 2 on: +4.
  * The tempo stays within 120..240. The goto keeps the retail branch
  * layout. */
-void ApplyTempoRule48C(PlayRoundList *list, unsigned round, int count, unsigned index, unsigned cycle) {
+void ApplySet4TempoRule(PlayRoundList *list, unsigned round, int count, unsigned index, unsigned cycle) {
     if ((round != 0) && (index == 0)) {
         if (cycle == 1) {
             gPlayTempo += 10;
@@ -42,8 +42,8 @@ last:
     ClampInt(&gPlayTempo, MIN_TEMPO, MAX_TEMPO);
 }
 
-/* The same rule as ApplyTempoRule48C. */
-void ApplyTempoRule48A(PlayRoundList *list, unsigned round, int count, unsigned index, unsigned cycle) {
+/* The same rule as ApplySet4TempoRule. */
+void ApplySet2TempoRule(PlayRoundList *list, unsigned round, int count, unsigned index, unsigned cycle) {
     if ((round != 0) && (index == 0)) {
         if (cycle == 1) {
             gPlayTempo += 10;
@@ -90,8 +90,8 @@ void ApplyTempoRulePerCycle(PlayRoundList *list, unsigned round, int count, unsi
     ClampInt(&gPlayTempo, MIN_TEMPO, MAX_TEMPO);
 }
 
-/* The same rule as ApplyTempoRule48C. */
-void ApplyTempoRule48B(PlayRoundList *list, unsigned round, int count, unsigned index, unsigned cycle) {
+/* The same rule as ApplySet4TempoRule. */
+void ApplySet3TempoRule(PlayRoundList *list, unsigned round, int count, unsigned index, unsigned cycle) {
     if ((round != 0) && (index == 0)) {
         if (cycle == 1) {
             gPlayTempo += 10;
@@ -118,8 +118,8 @@ last:
     ClampInt(&gPlayTempo, MIN_TEMPO, MAX_TEMPO);
 }
 
-/* The rule of ApplyTempoRule48C with the speed-ups at games 4 and 7. */
-void ApplyTempoRule47(PlayRoundList *list, unsigned round, int count, unsigned index, unsigned cycle) {
+/* The rule of ApplySet4TempoRule with the speed-ups at games 4 and 7. */
+void ApplySet0TempoRule(PlayRoundList *list, unsigned round, int count, unsigned index, unsigned cycle) {
     if ((round != 0) && (index == 0)) {
         if (cycle == 1) {
             gPlayTempo += 10;

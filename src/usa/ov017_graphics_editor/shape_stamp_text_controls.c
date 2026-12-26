@@ -19,7 +19,7 @@ void PlaceColorMark(GraphicsEditor *);
 void PlaceStampMark(GraphicsEditor *);
 void PlaceGlyphMark(GraphicsEditor *);
 extern GraphicsAppState gSaveManagerHigh;
-extern u8 PositionScrollWidget_021f34d0_data_02204784[]; /* layout table; s16 x, y of buttons[25] at 0x42 */
+extern u8 PlaceGraphicsButton25_data_02204784[]; /* layout table; s16 x, y of buttons[25] at 0x42 */
 extern s32 gGraphicsEditObject; /* object being edited */
 extern s32 gGraphicsEditAnimation; /* animation being edited */
 s32 GetObjectArtFrameCount(u8 *, s32, s32); /* frame count of an animation */
@@ -170,8 +170,8 @@ void RenderPreviousFrameOnionSkin(GraphicsEditor *editor) {
 
 /* Puts main button 25 at its position from the layout table 02204784,
  * shifted 32 px right, and deactivates it. */
-void PositionScrollWidget_021f34d0(GraphicsEditor *editor) {
-    PlaceDisplayObject(&editor->buttons[25], *(s16 *)(PositionScrollWidget_021f34d0_data_02204784 + 0x42), *(s16 *)(PositionScrollWidget_021f34d0_data_02204784 + 0x44));
+void PlaceGraphicsButton25(GraphicsEditor *editor) {
+    PlaceDisplayObject(&editor->buttons[25], *(s16 *)(PlaceGraphicsButton25_data_02204784 + 0x42), *(s16 *)(PlaceGraphicsButton25_data_02204784 + 0x44));
     SetSlideOutRight(&editor->buttons[25], 0x20);
     editor->buttons[25].active = 0;
 }

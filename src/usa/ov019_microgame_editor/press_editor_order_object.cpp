@@ -29,7 +29,7 @@ void PlaceDisplayObjectAt(EditorControl *, EditorControl *other);
 void MoveMotionIntoPosition(EditorControl *);
 void SetSpriteAnimationIndex(u8 *image, short animation);
 void ShowObjectInfoPanel(MicrogameEditor *);
-void PositionEditorPanel_02204278(MicrogameEditor *, ControlStep onFinish);
+void SlidePreviewPanelOut(MicrogameEditor *, ControlStep onFinish);
 int CountActiveMicrogameObjects(u8 *game);
 char *GetObjectName(u8 *game, int object);
 void DrawObjectLabelText(MicrogameEditor *, int object, EditorControl *label, const char *text, int color);
@@ -138,7 +138,7 @@ extern "C" void PressEditorOrderObject(MicrogameEditor *editor, EditorControl *c
         editor->object = object;
         editor->chosenObject = object;
         ShowObjectInfoPanel(editor);
-        PositionEditorPanel_02204278(editor, EDITOR_CALLBACK(EDITOR_CB_PANEL_IN_PLACE));
+        SlidePreviewPanelOut(editor, EDITOR_CALLBACK(EDITOR_CB_PANEL_IN_PLACE));
     }
     MoveMotionIntoPosition(&editor->controls21828[editor->object]);
     LayOutObjectList(editor);

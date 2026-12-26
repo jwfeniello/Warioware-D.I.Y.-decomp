@@ -5,7 +5,7 @@ extern "C" {
 void SetSpriteAnimationIndex(SpriteImage *image, short animation);
 void SetControlVisibility(StageSprite *sprite, int visible);
 void SetRomDirectory(char *folder);
-int IsSceneVariantSoundEnabled(TvStage *stage);
+int IsPlayedGameLosable(TvStage *stage);
 void SetTvSpriteTempo(TvStage *stage, SpriteImage *image);
 void ShowTvSet(TvStage *stage);
 }
@@ -22,7 +22,7 @@ extern "C" void TvStage_OnLost(TvStage *stage) {
   SetRomDirectory(gTvFolder);
   LoadPaletteFile(&gPalettes[GetPaletteIndexForTarget(STAGE_MAIN_BG)], gTvPaletteFile, 0);
   LoadPaletteFile(&gPalettes[GetPaletteIndexForTarget(STAGE_SUB_BG)], gTvPaletteFile, 0);
-  if (IsSceneVariantSoundEnabled(stage) == 0) {
+  if (IsPlayedGameLosable(stage) == 0) {
     for (i = 0; i < TV_DIALS; i++) {
       StageSprite *dial = &stage->dials[i];
       SetTvSpriteTempo(stage, dial->image);

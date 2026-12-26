@@ -1,0 +1,41 @@
+
+#include "generated/ov017_graphics_tool.h"
+#include "wwdiy/graphics_editor.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_graphics.h"
+
+/* ov017_graphics_tool.h declares the tool helpers with u8 * parameters,
+ * hence the casts at their calls. */
+extern "C" {
+extern MemberCallbackRecord gNoCallback; /* the empty callback */
+void SizePromptToText(GraphicsEditor *, GraphicsImageC *, int, int, int, int, int, int),
+    ShowPromptChoice2(GraphicsEditor *, int, MemberCallbackRecord, MemberCallbackRecord,
+                    MemberCallbackRecord, MemberCallbackRecord,
+                    MemberCallbackRecord);
+void PrepareEditorPrompt(GraphicsEditor *);
+}
+
+/* Press handler that asks with message 0xE0002 (a prompt sized to its
+ * text) whose two actions are InitEditorControlAnimAndPosition (entry 45,
+ * which opens the frame picker) and CallRefreshGraphicsEditorState (44),
+ * then hides both sweep widgets. The message is "Delete this cel and import
+ * another?". Does nothing while a tool step is running. */
+extern "C" void PressCelImportButton(GraphicsEditor *editor,
+                                                            GraphicsWidget *control) {
+  if (FinishGraphicsToolStep((u8 *)editor))
+    return;
+  ShowButtonStateAndPlaySound((u8 *)editor, (u8 *)control, 0, 1, 0);
+  SizePromptToText(editor, &editor->tilemaps[9],
+                  GetMessageString(gMessageBank, 0xe0002), 512, 1, 11, 12,
+                  20);
+  MemberCallbackRecord initGrid, refresh;
+  refresh = gPaintScreenCallbacks[44];
+  refresh.encodedThisAdjustment -= 112;
+  initGrid = gPaintScreenCallbacks[45];
+  initGrid.encodedThisAdjustment -= 112;
+  ShowPromptChoice2(editor, 0, initGrid, refresh, gNoCallback, gNoCallback,
+                  gNoCallback);
+  PrepareEditorPrompt(editor);
+  for (int i = 0; i < 2; i++)
+    SetControlVisibility(&editor->sweepWidgets[i], 0);
+}

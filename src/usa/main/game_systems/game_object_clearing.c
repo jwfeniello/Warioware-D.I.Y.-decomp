@@ -186,7 +186,7 @@ u8 *GetGameBackground(u8 *game)
 
 /* The pixels of one frame of an object's art, its first art block; null when
  * there is no such frame. The second function is a copy of the first. */
-u8 *GetObjectFrameTiles_02031498(u8 *game, int object, int art, int frame)
+u8 *GetObjectFrameTiles(u8 *game, int object, int art, int frame)
 {
     int block = GetObjectFrameTile(game, object, art, frame);
 
@@ -196,7 +196,7 @@ u8 *GetObjectFrameTiles_02031498(u8 *game, int object, int art, int frame)
     return game + GAME_ART_BLOCKS + block * GAME_ART_BLOCK_SIZE;
 }
 
-u8 *GetObjectFrameTiles_020314c0(u8 *game, int object, int art, int frame)
+u8 *GetObjectFrameTilesCopy(u8 *game, int object, int art, int frame)
 {
     int block = GetObjectFrameTile(game, object, art, frame);
 

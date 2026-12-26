@@ -12,7 +12,7 @@ void *DestructImageBuffer();
 void *DestructTilemap();
 void FreeHeapLocked();
 void __cxa_vec_cleanup();
-void OperatorDelete_02002878(void *);
+void OperatorDelete(void *);
 
 #define FREE_FILE(file) \
     if ((file) != 0) { \
@@ -83,6 +83,6 @@ OrbulonStage *DeletingDestructOrbulonStage(OrbulonStage *stage)
     __cxa_vec_cleanup(stage->mainScreens, ORBULON_MAIN_SCREENS, sizeof(BgLayer), DestructTilemap);
     DestructImageBuffer(&stage->blankTile);
     DestructMicrogameRuntimeSceneBase(stage, target_021f05ac);
-    OperatorDelete_02002878(stage);
+    OperatorDelete(stage);
     return stage;
 }

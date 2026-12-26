@@ -17,8 +17,8 @@ extern MemberCallbackRecord gNoCallback;    /* the empty callback */
 void SetMicrogameObjectsVisible(EditorDisplay *, int visible);
 void LoadEditorPanelTiles_Surface25A0(MicrogameEditor *, int, int, int row, int rows);
 void LoadEditorPanelTiles_Surface25C8(MicrogameEditor *, int, int, int row, int rows);
-void LoadEditorPanelTilemap_021f7c94(MicrogameEditor *);
-void LoadEditorListTilemap_021f7bf8(MicrogameEditor *);
+void LoadEditorPanelTilemap(MicrogameEditor *);
+void LoadEditorListTilemap(MicrogameEditor *);
 void MovePositionIntoMotion(EditorPanel *);
 }
 /* A callback taken from the table is made a member of the scene control
@@ -45,8 +45,8 @@ extern "C" void ResetEditorPanel(MicrogameEditor *editor) {
   SetControlVisibility(&editor->panel117F0, 1);
   LoadEditorPanelTiles_Surface25A0(editor, 23, 1, editor->listScroll + 18, 21);
   LoadEditorPanelTiles_Surface25C8(editor, 39, 1, editor->listScroll, 18);
-  LoadEditorPanelTilemap_021f7c94(editor);
-  LoadEditorListTilemap_021f7bf8(editor);
+  LoadEditorPanelTilemap(editor);
+  LoadEditorListTilemap(editor);
   MovePositionIntoMotion(&editor->previewPanel);
   PushShownMotionKeyframe(editor->previewPanel.animation, 0, -1, -12, 147, 4);
   PushShownMotionKeyframe(editor->previewPanel.animation, 8, -1, -12, 0, 0);

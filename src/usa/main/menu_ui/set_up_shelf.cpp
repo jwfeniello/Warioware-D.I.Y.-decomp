@@ -43,7 +43,7 @@ short GetShelfSlotX(Shelf *, int slot, int page);
 void SetMotionOffset(void *, short x, short y);
 int IsCreationFromThisSave(SaveRecord *, CreationHeader *, int ownOnly);
 void SetShelfMediaLook(ShelfMedia *, CreationHeader *, int kind);
-void OperatorDelete_02002878(void *);
+void OperatorDelete(void *);
 void ClearGameSlotTables(SaveRecord *, int kind, int slot);
 void FillTilemapRange(BgLayer *, int);
 void SetTilemapCell(BgLayer *, int x, int y, int value);
@@ -297,7 +297,7 @@ extern "C" void SetUpShelf(Shelf *shelf, int source, int selected, int page, BgL
     }
   }
   if (own != 0)
-    OperatorDelete_02002878(own);
+    OperatorDelete(own);
 
   /* The extra slot. */
   if (shelf->extraSlotEnabled) {

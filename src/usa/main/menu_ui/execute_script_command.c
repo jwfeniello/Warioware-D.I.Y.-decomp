@@ -65,7 +65,7 @@ u8 ScriptCmdRefreshInstruments();
 u8 ScriptCmdPreviewRandom();
 u8 ScriptCmdLockBars();
 u8 ScriptCmdEditorFlag();
-u8 ScriptCmdHideControl9208();
+u8 ScriptCmdHideStampControl();
 u8 ScriptCmdWindowMessage();
 u8 ScriptCmdShopSpeaker();
 u8 ScriptCmdEnterName();
@@ -292,7 +292,7 @@ u8 ExecuteScriptCommand(EventProc *proc, unsigned int operation) {
         result = ScriptCmdEditorFlag(proc);
         break;
     case SCRIPT_OP_HIDE_CONTROL_9208:
-        result = ScriptCmdHideControl9208(proc);
+        result = ScriptCmdHideStampControl(proc);
         break;
     case SCRIPT_OP_WINDOW_MESSAGE:
         result = ScriptCmdWindowMessage(proc);

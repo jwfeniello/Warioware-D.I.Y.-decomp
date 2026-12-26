@@ -8,15 +8,15 @@
  * address is then loaded once and kept; read as a plain pointer variable
  * it is loaded twice. */
 extern RecordFile *gSaveWriteRecord[];
-extern void DrawSpriteText_0203753c(void *, void *);
+extern void DrawSubSpriteText(void *, void *);
 
 /* Draws the record's title (cut to 24 bytes) on the title page
  * (titleSprites[0], with gFont) and on topSprites[HOME_TOP_TITLE]. */
 void DrawRecordTitle(RecordHome *home) {
     RecordFile *record = *(RecordFile **)((unsigned int)gSaveWriteRecord);
     record->title[TITLE_END] = 0;
-    DrawSpriteText_0203779c(&home->titleSprites[0], record->title, gFont, 0x12, 2, 3);
+    DrawSpacedSpriteText(&home->titleSprites[0], record->title, gFont, 0x12, 2, 3);
     record = *(RecordFile **)((unsigned int)gSaveWriteRecord);
     record->title[TITLE_END] = 0;
-    DrawSpriteText_0203753c(&home->topSprites[HOME_TOP_TITLE], record->title);
+    DrawSubSpriteText(&home->topSprites[HOME_TOP_TITLE], record->title);
 }

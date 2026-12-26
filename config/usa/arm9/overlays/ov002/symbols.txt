@@ -10,7 +10,7 @@ DeletingDestructShopScene kind:function(arm,size=0x498) addr:0x021df304
 StartShopScene kind:function(arm,size=0x674) addr:0x021df79c
 SetSaveFlag kind:function(arm,size=0x20) addr:0x021dfe10
 UpdateShopFrame kind:function(arm,size=0x140) addr:0x021dfe30
-DrawSceneControls_021dff70 kind:function(arm,size=0x14) addr:0x021dff70
+DrawShopControls kind:function(arm,size=0x14) addr:0x021dff70
 SaveSceneStateAndRelease kind:function(arm,size=0x44) addr:0x021dff84
 ResumeShopScene kind:function(arm,size=0xb4) addr:0x021dffc8
 ScrollPanelUp kind:function(arm,size=0x28) addr:0x021e007c
@@ -20,7 +20,7 @@ ShowShopMessage kind:function(arm,size=0x2c) addr:0x021e00f8
 SetUpShopScene kind:function(arm,size=0x1828) addr:0x021e0124
 MoveShopSprite kind:function(arm,size=0xc) addr:0x021e194c
 SetShopSpriteTouchArea kind:function(arm,size=0xc) addr:0x021e1958
-ReleaseSceneResources_021e1964 kind:function(arm,size=0x1f4) addr:0x021e1964
+ReleaseShopResources kind:function(arm,size=0x1f4) addr:0x021e1964
 ActivateMenuCursorSelection kind:function(arm,size=0xd0) addr:0x021e1b58
 UpdateMenuCursorSelection kind:function(arm,size=0x84) addr:0x021e1c28
 ShowNoticeThenRunCursor kind:function(arm,size=0x54) addr:0x021e1cac
@@ -214,12 +214,12 @@ StartNameKeyboard kind:function(arm,size=0x74) addr:0x021ed10c
 RefreshShopAfterScript kind:function(arm,size=0x2c) addr:0x021ed180
 DeletingDestructStagePlate kind:function(arm,size=0x30) addr:0x021ed1ac
 Thunk_DeletingDestructShopScene kind:function(arm,size=0x10) addr:0x021ed1dc
-Thunk_DrawSceneControls_021ed1ec kind:function(arm,size=0x10) addr:0x021ed1ec
+Thunk_DrawShopControls kind:function(arm,size=0x10) addr:0x021ed1ec
 Thunk_UpdateShopFrame kind:function(arm,size=0x10) addr:0x021ed1fc
 Thunk_StartShopScene kind:function(arm,size=0x10) addr:0x021ed20c
 Thunk_DestructShopScene kind:function(arm,size=0x10) addr:0x021ed21c
-Thunk_DeletingDestructMenuScene_021ed22c kind:function(arm,size=0x10) addr:0x021ed22c
-Thunk_DestructMenuScene_021ed23c kind:function(arm,size=0x10) addr:0x021ed23c
+ControlThunk_DeletingDestructShopScene kind:function(arm,size=0x10) addr:0x021ed22c
+ControlThunk_DestructShopScene kind:function(arm,size=0x10) addr:0x021ed23c
 data_ov002_021ed24c kind:data(any) addr:0x021ed24c
 gShopStatRowY kind:data(any) addr:0x021ed268
 gShopBoothOptionMessages kind:data(any) addr:0x021ed2a0

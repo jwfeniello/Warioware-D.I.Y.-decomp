@@ -29,7 +29,7 @@ void HideInactiveEditorPanel(MicrogameEditor *);
 void LoadEditorBackgrounds(MicrogameEditor *, s32);
 void UpdateObjectSelectorButtons(MicrogameEditor *, s32, s32, s32, s32, s32, s32);
 void ShowEditorQuestionButtons(MicrogameEditor *);
-void ShowSlidingEditorControl_022032e4(void *, EditorPanel *, s32 reverse, int horizontal);
+void SlideEditorPanelIn(void *, EditorPanel *, s32 reverse, int horizontal);
 void ShowObjectInfoPanel(MicrogameEditor *);
 
 /* Opens the object choice of a set-up state on the object panel. When
@@ -79,7 +79,7 @@ read_from_item:
             break;
         }
     }
-    ShowSlidingEditorControl_022032e4(editor, &editor->objectPanel, refresh, 1);
+    SlideEditorPanelIn(editor, &editor->objectPanel, refresh, 1);
     SetControlVisibility(&editor->objectButtons[0], 0);
     switch (editor->state.current) {
     case EDITOR_START_ATTACH_OBJECT:

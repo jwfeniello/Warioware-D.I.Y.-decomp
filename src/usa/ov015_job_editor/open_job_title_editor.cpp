@@ -27,7 +27,7 @@ extern "C" void OpenJobTitleEditor(JobEditor *editor) {
   ResetKeyboardResult(&editor->titleEditor);
   LoadKeyboard(&editor->titleEditor, 880, 12, 104, 52);
   ShowKeyboardRandomButton(&editor->titleEditor, 1);
-  editor->titleEditor.pickHint = PickRandomMessageFromBank29;
+  editor->titleEditor.pickHint = PickRandomGameTitle;
   u8 *game = (u8 *)gSaveManagerHigh.writeRecord;
   game[JOB_TITLE_END] = 0;
   SetKeyboardText(&editor->titleEditor, game + JOB_TITLE);

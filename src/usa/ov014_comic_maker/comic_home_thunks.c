@@ -11,14 +11,14 @@ extern u32 DestructComicHome(void *object, u32 arg1, u32 arg2, u32 arg3);
 extern u32 DestructComicHomeDeleting(void *object, u32 arg1, u32 arg2, u32 arg3);
 extern u32 InitializeComicHome(void *object, u32 arg1, u32 arg2, u32 arg3);
 extern u32 UpdateComicHome(void *object, u32 arg1, u32 arg2, u32 arg3);
-extern u32 DrawSceneControls_021dedfc(void *object, u32 arg1, u32 arg2, u32 arg3);
+extern u32 DrawComicHomeControls(void *object, u32 arg1, u32 arg2, u32 arg3);
 
 u32 Thunk_DestructComicHomeDeleting(void *object, u32 arg1, u32 arg2, u32 arg3) {
     return DestructComicHomeDeleting(ADJUSTED(object, -3), arg1, arg2, arg3);
 }
 
-u32 Thunk_DrawSceneControls_021e26dc(void *object, u32 arg1, u32 arg2, u32 arg3) {
-    return DrawSceneControls_021dedfc(ADJUSTED(object, -8), arg1, arg2, arg3);
+u32 Thunk_DrawComicHomeControls(void *object, u32 arg1, u32 arg2, u32 arg3) {
+    return DrawComicHomeControls(ADJUSTED(object, -8), arg1, arg2, arg3);
 }
 
 u32 Thunk_UpdateComicHome(void *object, u32 arg1, u32 arg2, u32 arg3) {

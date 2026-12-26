@@ -9,7 +9,7 @@ extern u8 *gSaveWriteRecord;  /* CurrentGame: the game being edited */
 int ReadRuleBits(const void *bits, int start, int width),
     IsObjectRuleSlotUsed(u8 *game, int object, int rule),
     CountActiveMicrogameObjects(u8 *game);
-void ShowSlidingEditorControl_022032e4(MicrogameEditor *, EditorPanel *, int reverse, int horizontal),
+void SlideEditorPanelIn(MicrogameEditor *, EditorPanel *, int reverse, int horizontal),
     ShowRuleTextPage(MicrogameEditor *), ShowExamplePage(MicrogameEditor *),
     ShowSwitchPreviewPage(MicrogameEditor *),
     ShowEditorQuestionButtons(MicrogameEditor *),
@@ -251,7 +251,7 @@ extern "C" void OpenEditorRowChoice(MicrogameEditor *editor, int refresh) {
   }
   }
   PlaceDisplayObjectAt(&editor->ROW_CURSOR, &editor->rowButtons[editor->pickedValue]);
-  ShowSlidingEditorControl_022032e4(editor, &editor->rowPanel, refresh, 1);
+  SlideEditorPanelIn(editor, &editor->rowPanel, refresh, 1);
   switch (editor->state.current) {
   case EDITOR_START_PLACE_KIND:
   case EDITOR_START_POINT_OR_AREA:

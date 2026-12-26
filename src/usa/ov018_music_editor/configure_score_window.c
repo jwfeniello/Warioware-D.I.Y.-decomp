@@ -20,7 +20,7 @@ typedef struct DisplaySettings {
   u32 outsideLayers;  /* 0x10C */
   u8 outsideEffect;   /* 0x110 */
   u8 pad111[3];
-  u32 windowMask;     /* 0x114 probably the enabled windows; the other screen's is 0x128 bytes on (UpdateNoteSelectionHighlight_021eaf3c) */
+  u32 windowMask;     /* 0x114 probably the enabled windows; the other screen's is 0x128 bytes on (UpdateNoteSelectionHighlight) */
   u32 effectMode;     /* 0x118 */
   u32 effectLayers;   /* 0x11C */
   u32 effectLayers2;  /* 0x120 */

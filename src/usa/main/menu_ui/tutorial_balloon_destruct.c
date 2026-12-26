@@ -56,6 +56,6 @@ TutorialBalloon *DeleteTutorialBalloon(TutorialBalloon *balloon) {
     DestructImageBuffer(&balloon->image);
     DestructImageBuffer(&balloon->blankImage);
     DestructDisplayContainerBase(balloon);
-    OperatorDelete_02002878(balloon);
+    OperatorDelete(balloon);
     return balloon;
 }

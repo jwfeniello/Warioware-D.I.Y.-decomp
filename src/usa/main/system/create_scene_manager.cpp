@@ -4,7 +4,7 @@ typedef unsigned char u8;
 extern "C" {
 extern char vtable_CGameSceneFactory;       /* CGameSceneFactory's vtable */
 void *target_020021d4(void *, struct SceneFactory *, int);
-void *AttachChildToVector_0200189c(void *, void *);
+void *AttachChildToVector(void *, void *);
 }
 
 /* Builds the scene manager of the app: a CGameSceneFactory (4 bytes, only
@@ -19,5 +19,5 @@ extern "C" void CreateSceneManager(GameApp *app, int rootMode) {
       factory->vtable = &vtable_CGameSceneFactory;
     manager = target_020021d4(manager, factory, rootMode);
   }
-  app->manager = (SceneManager *)AttachChildToVector_0200189c(app, manager);
+  app->manager = (SceneManager *)AttachChildToVector(app, manager);
 }

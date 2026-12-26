@@ -6,7 +6,7 @@ extern int DestructSoundPlayer();
 extern int DestructDisplaySprite();
 extern u8 gMicrogameDisplayVtable[];  /* the display's vtable */
 extern void FreeHeapLocked();
-extern void OperatorDelete_02002878();
+extern void OperatorDelete();
 /* (array, count, element size, destructor) */
 extern void __cxa_vec_cleanup();
 
@@ -34,6 +34,6 @@ MicrogameDisplay * DeleteMicrogameDisplay(MicrogameDisplay *display)
   DestructPalette(display->negativePalette);
   DestructPalette(display->normalPalette);
   __cxa_vec_cleanup(display->sprites,MICROGAME_OBJECTS,sizeof(DisplaySprite),DestructDisplaySprite);
-  OperatorDelete_02002878(display);
+  OperatorDelete(display);
   return display;
 }

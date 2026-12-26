@@ -93,7 +93,7 @@ TutorialScript *DeleteTutorialScript(TutorialScript *script)
         FreeHeapLocked(script->commands);
         script->commands = 0;
     }
-    OperatorDelete_02002878(script);
+    OperatorDelete(script);
     return script;
 }
 

@@ -298,6 +298,6 @@ Keyboard *DeleteKeyboard(Keyboard *keyboard) {
     DestructImageBuffer(&keyboard->keyFacePressed);
     DestructImageBuffer(&keyboard->keyFace);
     DestructDisplayContainerBase(keyboard);
-    OperatorDelete_02002878(keyboard);
+    OperatorDelete(keyboard);
     return keyboard;
 }

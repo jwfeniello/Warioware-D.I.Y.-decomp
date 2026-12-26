@@ -13,7 +13,7 @@ extern MemberCallbackRecord gNoCallback;  /* the empty callback */
 int ReadRuleBits(const void *bits, int start, int width),
     CountActiveMicrogameObjects(u8 *game),
     GetEditorToolbarOffset(MicrogameEditor *);
-void ShowSlidingEditorControl_022032e4(MicrogameEditor *, EditorPanel *, int reverse, int horizontal),
+void SlideEditorPanelIn(MicrogameEditor *, EditorPanel *, int reverse, int horizontal),
     ShowRuleTextPage(MicrogameEditor *), ShowExamplePage(MicrogameEditor *),
     ShowEditorQuestionButtons(MicrogameEditor *),
     PlayMotionWithCallback(EditorPanel *, int, MemberCallbackRecord),
@@ -137,7 +137,7 @@ extern "C" void LoadEditorChoiceGrid(MicrogameEditor *editor, int refresh) {
     SetControlVisibility(button, i < count);
   }
   PlaceDisplayObjectAt(&editor->OPTION_CURSOR, &editor->optionButtons[editor->pickedOption]);
-  ShowSlidingEditorControl_022032e4(editor, &editor->optionPanel, refresh, 1);
+  SlideEditorPanelIn(editor, &editor->optionPanel, refresh, 1);
   if (editor->state.current == EDITOR_TRAVEL_TYPE) {
     unsigned char disabled =
         CountActiveMicrogameObjects(*(u8 **)(gSaveManagerHigh + 0xb2c)) <= 1;

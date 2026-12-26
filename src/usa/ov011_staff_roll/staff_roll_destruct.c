@@ -85,6 +85,6 @@ StaffRoll *DestructStaffRollDeleting(StaffRoll *scene) {
     __cxa_vec_cleanup(scene->boardOn, STAFF_COLORS, TILEMAP_SIZE, DestructTilemap);
     __cxa_vec_cleanup(scene->boardOff, STAFF_COLORS, TILEMAP_SIZE, DestructTilemap);
     DestructSceneBase(scene, &target_021e5bd4);
-    OperatorDelete_02002878(scene);
+    OperatorDelete(scene);
     return scene;
 }

@@ -11,14 +11,14 @@ extern u32 DestructRecordDj(void *object, u32 arg1, u32 arg2, u32 arg3);
 extern u32 DeleteRecordDj(void *object, u32 arg1, u32 arg2, u32 arg3);
 extern u32 StartRecordDj(void *object, u32 arg1, u32 arg2, u32 arg3);
 extern u32 UpdateRecordDj(void *object, u32 arg1, u32 arg2, u32 arg3);
-extern u32 DrawSceneControls_021decb4(void *object, u32 arg1, u32 arg2, u32 arg3);
+extern u32 DrawRecordDjControls(void *object, u32 arg1, u32 arg2, u32 arg3);
 
 u32 Thunk_DeleteRecordDj(void *object, u32 arg1, u32 arg2, u32 arg3) {
     return DeleteRecordDj(ADJUSTED(object, -3), arg1, arg2, arg3);
 }
 
-u32 Thunk_DrawSceneControls_021e13f4(void *object, u32 arg1, u32 arg2, u32 arg3) {
-    return DrawSceneControls_021decb4(ADJUSTED(object, -8), arg1, arg2, arg3);
+u32 Thunk_DrawRecordDjControls(void *object, u32 arg1, u32 arg2, u32 arg3) {
+    return DrawRecordDjControls(ADJUSTED(object, -8), arg1, arg2, arg3);
 }
 
 u32 Thunk_UpdateRecordDj(void *object, u32 arg1, u32 arg2, u32 arg3) {

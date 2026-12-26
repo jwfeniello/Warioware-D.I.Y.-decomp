@@ -25,6 +25,6 @@ extern "C" void ClearOptionButtonTiles(MicrogameEditor *editor, int i) {
   left = (x - hw) / 8;
   top = (y - hh) / 8;
   int tile = GetTilemapCell(editor->tilemaps[4], 8, 8);
-  FillTileRect_02008ec0(gBgLayers, left, top, (x + hw + 7) / 8 - left,
+  FillTileRect(gBgLayers, left, top, (x + hw + 7) / 8 - left,
                   (y + hh + 7) / 8 - top, tile);
 }

@@ -11,14 +11,14 @@ extern u32 DestructRecordPlayer(void *object, u32 arg1, u32 arg2, u32 arg3);
 extern u32 DeleteRecordPlayer(void *object, u32 arg1, u32 arg2, u32 arg3);
 extern u32 InitRecordPlayerBanks(void *object, u32 arg1, u32 arg2, u32 arg3);
 extern u32 UpdateRecordPlaybackScene(void *object, u32 arg1, u32 arg2, u32 arg3);
-extern u32 DrawSceneControls_021defc0(void *object, u32 arg1, u32 arg2, u32 arg3);
+extern u32 DrawRecordRoomControls(void *object, u32 arg1, u32 arg2, u32 arg3);
 
 u32 Thunk_DeleteRecordPlayer(void *object, u32 arg1, u32 arg2, u32 arg3) {
     return DeleteRecordPlayer(ADJUSTED(object, -3), arg1, arg2, arg3);
 }
 
-u32 Thunk_DrawSceneControls_021e4118(void *object, u32 arg1, u32 arg2, u32 arg3) {
-    return DrawSceneControls_021defc0(ADJUSTED(object, -8), arg1, arg2, arg3);
+u32 Thunk_DrawRecordRoomControls(void *object, u32 arg1, u32 arg2, u32 arg3) {
+    return DrawRecordRoomControls(ADJUSTED(object, -8), arg1, arg2, arg3);
 }
 
 u32 Thunk_UpdateRecordPlaybackScene(void *object, u32 arg1, u32 arg2, u32 arg3) {

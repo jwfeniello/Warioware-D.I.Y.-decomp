@@ -39,6 +39,6 @@ extern "C" void LoadRecordAnimationFrames(GraphicsEditor *editor,
     GraphicsCanvas *frame = &editor->loadedFrames[i];
     CopyCanvasLayerBuffer(frame, &editor->canvas[0][0] + i);
     WritePackedTileRegion(
-        frame, GetObjectFrameTiles_02031498(editor->loadedRecord, object, animation, i));
+        frame, GetObjectFrameTiles(editor->loadedRecord, object, animation, i));
   }
 }

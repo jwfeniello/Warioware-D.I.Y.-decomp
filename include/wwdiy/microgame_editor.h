@@ -482,7 +482,7 @@ enum EditorToolbarButton {
     TOOLBAR_EXIT = 0,                /* leaves the editor (PressEditorExitButton: 0x140056) */
     TOOLBAR_LESSON_EXIT = 1,         /* the same in a lesson (0x140057 "Submit answer?" once it is complete) */
     TOOLBAR_RULES_BACK = 2,          /* HandleEditorInputModeButton */
-    TOOLBAR_VIEW_BACK = 3,           /* HandleEditorPanelButton_021e3728 */
+    TOOLBAR_VIEW_BACK = 3,           /* HandleEditorPanelButton */
     TOOLBAR_WIN_CONDITIONS = 4,      /* 0x15001E "The game is won when the object's switch does what?" */
     TOOLBAR_LAYER_ORDER = 5,         /* 0x150018 "Decide what order objects are layered in." */
     TOOLBAR_EDIT = 6,                /* 6-8 share one place and handler (PressEditorItemButton) */
@@ -502,7 +502,7 @@ enum EditorToolbarButton {
     TOOLBAR_MOVE_UP = 20,            /* MoveEditorRuleEarlier */
     TOOLBAR_MOVE_DOWN = 21,          /* MoveEditorRuleLater */
     TOOLBAR_COPY = 22,               /* DuplicateSelectedRule: "Made a copy of AI 1!" */
-    TOOLBAR_LESSON_LEAVE = 23,       /* 23-25 only in a lesson: fades out to another scene (ChangeSceneMode1) */
+    TOOLBAR_LESSON_LEAVE = 23,       /* 23-25 only in a lesson: fades out to another scene (GoToCompanyProblemRoom) */
     TOOLBAR_LESSON_HINT_1 = 24,      /* message 0x140015 + lesson */
     TOOLBAR_LESSON_HINT_2 = 25,      /* message 0x140035 + lesson */
     TOOLBAR_TAB_STAGE = 26,          /* 0x150012 "Objects with AI assigned are displayed." (tab 0) */
@@ -594,7 +594,7 @@ typedef struct MicrogameEditor {
     /* 0x2848 Four more CanvasSurface objects. [0] and [1] are released
      * every frame (UpdateMicrogameEditorFrame); [3] holds 16 frames of
      * 0x400 bytes shown on artButtons[16] while the preview is paused.
-     * Messages are drawn on [0] (DrawSceneMessage_021f884c, 24 x 6 tiles
+     * Messages are drawn on [0] (DrawSceneMessage, 24 x 6 tiles
      * to main BG 3) and the example caption on [1]
      * (DrawEditorExampleCaption, 26 x 3 tiles to sub BG 3). */
     unsigned char images2848[4][0x28];
@@ -696,7 +696,7 @@ typedef struct MicrogameEditor {
     EditorPanel panelECD8;
     /* 0xEDB0 [1] shows the kind icon of the condition or action being
      * edited and [2] another icon (ShowConditionKindIcon,
-     * LoadEditorPanelTiles1180). AnimateEditorSlotControlMove places
+     * ShowEditorSlotIcon7). AnimateEditorSlotControlMove places
      * [i] from the layout table at data_02208d3c (EditorButtonLayout). */
     EditorControl controlsEDB0[4];
     /* 0xF370, 0xF7E8 Two preview panels used as timers: their onUpdate
@@ -810,7 +810,7 @@ typedef struct MicrogameEditor {
      * IsObjectInFrontOf(object, other), else 1. Its visibility is read,
      * inverted, as the drawGraphic argument of ResetEditorStageControls
      * (RefreshEditorStageControls, NudgeEditorObjectPositionWithDpad) and of
-     * LoadEditorRegionTilemap_021f81ac: tileGraphics[0] is drawn on a
+     * LoadEditorRegionTilemap: tileGraphics[0] is drawn on a
      * main-screen layer only while it is hidden. */
     EditorSprite referenceSprite;
     /* 0x1F540 The area set-up (was panel1F540; LoadEditorRegionBounds);
@@ -967,7 +967,7 @@ typedef struct MicrogameEditor {
      * scroll is listRows - (listRowOffset + listVisibleRows)
      * (GetEditorMaxScroll). */
     int savedListScroll;
-    signed char pad2B854;                /* 0x2B854 nonzero: closing a panel uses the return transition (HandleEditorPanelButton_021e3728) */
+    signed char pad2B854;                /* 0x2B854 nonzero: closing a panel uses the return transition (HandleEditorPanelButton) */
     unsigned char pad2B855[0x2B858 - 0x2B855];
     int listScroll;                      /* 0x2B858 row shown */
     int listScrollTarget;                /* 0x2B85C row asked for */

@@ -13,7 +13,7 @@ extern "C" void DrawScaledObjectFrame(u8 *game, CanvasSurface *canvas, int objec
                                       int scale) {
   if (!IsObjectSlotUsed(game, object) || !scale)
     return;
-  u8 *tiles = GetObjectFrameTiles_02031498(game, object, art, frame);
+  u8 *tiles = GetObjectFrameTiles(game, object, art, frame);
   if (!tiles)
     return;
   int size = GetObjectSize(game, object);

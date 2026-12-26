@@ -5,7 +5,7 @@ DeleteTitleScene kind:function(arm,size=0x140) addr:0x021de7dc
 EnterTitleScene kind:function(arm,size=0x50) addr:0x021de91c
 UpdateTitleSequence kind:function(arm,size=0x1ec8) addr:0x021de96c
 MoveTitleSprite kind:function(arm,size=0xc) addr:0x021e0834
-DrawSceneControls_021e0840 kind:function(arm,size=0x14) addr:0x021e0840
+DrawTitleControls kind:function(arm,size=0x14) addr:0x021e0840
 CallFreeTitleSceneResources kind:function(arm,size=0xc) addr:0x021e0854
 EnterTitleSceneAtTitle kind:function(arm,size=0x58) addr:0x021e0860
 SetUpTitleScene kind:function(arm,size=0x69c) addr:0x021e08b8
@@ -29,12 +29,12 @@ ShowTitle kind:function(arm,size=0xf4) addr:0x021e1a88
 LayoutIntroScreen kind:function(arm,size=0x200) addr:0x021e1b7c
 LoadTitlePalette kind:function(arm,size=0x7c) addr:0x021e1d7c
 Thunk_DeleteTitleScene kind:function(arm,size=0x10) addr:0x021e1df8
-Thunk_DrawSceneControls_021e1e08 kind:function(arm,size=0x10) addr:0x021e1e08
+Thunk_DrawTitleControls kind:function(arm,size=0x10) addr:0x021e1e08
 Thunk_UpdateTitleSequence kind:function(arm,size=0x10) addr:0x021e1e18
 Thunk_EnterTitleScene kind:function(arm,size=0x10) addr:0x021e1e28
 Thunk_DestructTitleScene kind:function(arm,size=0x10) addr:0x021e1e38
-Thunk_DestructSceneDeleting_ov000_021e1e48 kind:function(arm,size=0x10) addr:0x021e1e48
-Thunk_DestructScene_ov000_021e1e58 kind:function(arm,size=0x10) addr:0x021e1e58
+ControlThunk_DeleteTitleScene kind:function(arm,size=0x10) addr:0x021e1e48
+ControlThunk_DestructTitleScene kind:function(arm,size=0x10) addr:0x021e1e58
 UpdateTitleSequence_data_021e1e68 kind:data(any) addr:0x021e1e68
 SetUpTitleScene_data_021e1ea8 kind:data(any) addr:0x021e1ea8
 data_ov000_021e1ee8 kind:data(any) addr:0x021e1ee8

@@ -322,7 +322,7 @@ typedef struct MenuCharCanvasMethods {
 #define MENU_BAR_WIDGET 2
 #define MENU_BAR_REST_Y 32
 #define MENU_SCENE_STEP_UPDATE_BAR_ALT 22  /* 02037438 UpdateMessageBar */
-/* 02037180 ClosePromptSingleAlt, the copy of SCENE_STEP_CLOSE_SINGLE that
+/* 02037180 CloseCancelledPrompt, the copy of SCENE_STEP_CLOSE_SINGLE that
  * CancelPromptWindow starts. */
 #define MENU_SCENE_STEP_CLOSE_SINGLE_ALT 7
 /* The usual prompt sounds (SceneBase.openSound and closeSound): the
@@ -449,7 +449,7 @@ typedef struct Keyboard {
     SceneCallback onCancel;        /* 0xB638 */
     SceneCallback onChange;        /* 0xB640 */
     /* 0xB648 writes a random text of KEYBOARD_CELLS cells into its argument
-     * (PickRandomMessageFromBank29 and the like); null for none. */
+     * (PickRandomGameTitle and the like); null for none. */
     void (*randomText)(unsigned char *text);
 } Keyboard;
 MENU_UI_FIELD(Keyboard, sprites, 0x00D8);
@@ -632,9 +632,9 @@ enum ShelfButton {
 enum ShelfHandler {
     SHELF_HANDLER_STRIP_STEP = 0,      /* 0203eaec UpdateKeyboardPageScroll: page keys, hover timer */
     SHELF_HANDLER_PAGE_TAB = 2,        /* 0203e504 UpdateKeyboardDragSprite (also 4, 6, 13, 16) */
-    SHELF_HANDLER_SWING = 3,           /* SwingShelfSprite9534 */
+    SHELF_HANDLER_SWING = 3,           /* SwingShelfExtraSlot */
     SHELF_HANDLER_LOAD = 8,            /* 0203efcc LoadSaveRecordForPreview */
-    SHELF_HANDLER_EXTRA_SLOT_STEP = 9, /* 02040598 FollowShelfSprite9534 */
+    SHELF_HANDLER_EXTRA_SLOT_STEP = 9, /* 02040598 FollowShelfExtraSlot */
     SHELF_HANDLER_PREVIOUS_PAGE = 10,  /* 0203e670 UpdateSliderControlDrag (also 18) */
     SHELF_HANDLER_EXTRA_SLOT_STEP_B = 12,  /* the same */
     SHELF_HANDLER_PREVIEW_B = 14,      /* RequestShelfLoad, as 27 */
@@ -718,7 +718,7 @@ typedef struct Shelf {
     MenuList buttonList;
     MenuSprite buttons[SHELF_BUTTONS]; /* 0x89B4 enum ShelfButton (layout table data_020c1dbc) */
     /* 0x9534 a sprite off the strip (animation 147, 16 x 16, order 255):
-     * SwingShelfSprite9534 swings it, MoveShelfSprite9534ToTouch moves it
+     * SwingShelfExtraSlot swings it, MoveShelfSprite9534ToTouch moves it
      * with the touch while extraSlotEnabled. */
     MenuSprite sprite9534;
     /* 0x96A4 a button over the extra slot (animation 148, at (32, 34),
@@ -899,7 +899,7 @@ MENU_UI_FIELD(CreationCase, onScroll, 0x2B4);
  * CreationHeader's day at 0xAC. 2 at construction. */
 #define CASE_DATE_OBTAINED 1
 /* CreationCase.sprites234 and caseDateDigits (the date) are placed per
- * kind by PlaceCaseSprite234 and PlaceCaseDateSprite. */
+ * kind by PlacePackageNumberCharacter and PlaceCaseDateSprite. */
 #define CASE_SPRITES_234 15
 #define CASE_DATE_SPRITES 6
 /* The second layout's bar chart (DrawBarChart), drawn into image138 (18 x

@@ -9,7 +9,7 @@ extern "C" {
 extern u8 gSaveManagerHigh[];
 int ReadRuleBits(const void *bits, int start, int width),
     ReadSignedRuleBits(const void *bits, int start, int width);
-void ShowSlidingEditorControl_022032e4(MicrogameEditor *, EditorPanel *, int reverse, int horizontal),
+void SlideEditorPanelIn(MicrogameEditor *, EditorPanel *, int reverse, int horizontal),
     RefreshEditorRangeControls(MicrogameEditor *),
     ShowRuleTextPage(MicrogameEditor *),
     ShowEditorQuestionButtons(MicrogameEditor *),
@@ -66,7 +66,7 @@ extern "C" void OpenEditorTimeCondition(MicrogameEditor *editor, int refresh) {
     editor->areaLeft = limit;
   if (editor->areaRight > limit)
     editor->areaRight = limit;
-  ShowSlidingEditorControl_022032e4(
+  SlideEditorPanelIn(
       editor,
       ClampRuleValue(
           READ_FIELD(CONDITION(editor), TIME_MODE), 0,

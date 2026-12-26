@@ -23,7 +23,7 @@ void SetEditorWideMaps(MicrogameEditor *),
     RebuildEditorObjectDrawList(MicrogameEditor *),
     ShowObjectInfoPanel(MicrogameEditor *),
     PlayMotionWithCallback(EditorPanel *, int, MemberCallbackRecord),
-    PositionEditorPanel_02204278(MicrogameEditor *, MemberCallbackRecord onFinish),
+    SlidePreviewPanelOut(MicrogameEditor *, MemberCallbackRecord onFinish),
     QueueTileLayerUpload(u8 *tileGraphic),
     LoadEditorTabBackground(MicrogameEditor *, int),
     InitStageDisplaySprites(MicrogameEditor *),
@@ -87,11 +87,11 @@ extern "C" void RefreshEditorObjectToolbar(MicrogameEditor *editor, int reset,
     PlayMotionWithCallback(&editor->objectInfoPanel, 0, gNoCallback);
   }
   if (refresh) {
-    PositionEditorPanel_02204278(editor, cursorCallback(CLOSE_SETUP_CALLBACK));
+    SlidePreviewPanelOut(editor, cursorCallback(CLOSE_SETUP_CALLBACK));
     JumpObjectMotionToForwardEnd(&editor->previewPanel);
   }
   if (!selected)
-    PositionEditorPanel_02204278(editor, gNoCallback);
+    SlidePreviewPanelOut(editor, gNoCallback);
   SetMotionReverse(&editor->TOOLBAR(0), !selected);
   SetMotionReverse(&editor->TOOLBAR(1), !selected);
   SetEntryAnimation(&editor->TOOLBAR(1), IsEditedGameComplete(editor), 0);

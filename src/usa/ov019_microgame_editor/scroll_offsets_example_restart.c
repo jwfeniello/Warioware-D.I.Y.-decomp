@@ -6,16 +6,16 @@ typedef unsigned char u8;
 void target_021f9724();  /* StartEditorExample (proposed) */
 
 /* Scrolls both sub-screen layers so that `anchor` sits at the origin. */
-void SetScrollOffsetsFromNode_021e9f38(MicrogameEditor *editor, EditorControl *anchor) {
+void ScrollSubLayersToControl(MicrogameEditor *editor, EditorControl *anchor) {
     gScreens[SCREEN_SUB].bgScroll[0][0] = (s32) (0 - (anchor->x + anchor->originX));
     gScreens[SCREEN_SUB].bgScroll[0][1] = (s32) (0 - (anchor->y + anchor->originY));
     gScreens[SCREEN_SUB].bgScroll[3][0] = (s32) (0 - (anchor->x + anchor->originX));
     gScreens[SCREEN_SUB].bgScroll[3][1] = (s32) (0 - (anchor->y + anchor->originY));
 }
 
-/* As SetScrollOffsetsFromNode_021e9f38, with the second layer 24 pixels
+/* As ScrollSubLayersToControl, with the second layer 24 pixels
  * higher. */
-void SetScrollOffsetsFromNode(MicrogameEditor *editor, EditorControl *anchor) {
+void ScrollSubLayersToRaisedControl(MicrogameEditor *editor, EditorControl *anchor) {
     gScreens[SCREEN_SUB].bgScroll[0][0] = (s32) (0 - (anchor->x + anchor->originX));
     gScreens[SCREEN_SUB].bgScroll[0][1] = (s32) (0 - (anchor->y + anchor->originY));
     gScreens[SCREEN_SUB].bgScroll[3][0] = (s32) (0 - (anchor->x + anchor->originX));

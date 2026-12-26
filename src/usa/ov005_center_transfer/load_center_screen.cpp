@@ -108,7 +108,7 @@ void SetCaseTitleMark(CreationCase *, MenuSprite *);
 void SetCaseBrandSprite(CreationCase *, MenuSprite *);
 void SetCaseOriginSprite(CreationCase *, MenuSprite *);
 void SetCaseLengthDigits(CreationCase *, MenuSprite *, MenuSprite *, MenuSprite *);
-void SetCaseSprite234(CreationCase *, int index, MenuSprite *);
+void SetPackageNumberCharacter(CreationCase *, int index, MenuSprite *);
 void SetCaseDateSprite(CreationCase *, int index, MenuSprite *);
 void SetCaseBackDigit(CreationCase *, int index, MenuSprite *);
 void SetCaseChartMark(CreationCase *, MenuSprite *);
@@ -387,7 +387,7 @@ extern "C" void LoadCenterScreen(CenterScene *scene) {
   SetCaseLengthDigits(&scene->packageCase, &scene->caseSprites[5], &scene->caseSprites[6],
                       &scene->caseSprites[7]);
   for (int i = 0; i < 15; i++)
-    SetCaseSprite234(&scene->packageCase, i, &scene->caseSprites[i + 8]);
+    SetPackageNumberCharacter(&scene->packageCase, i, &scene->caseSprites[i + 8]);
   for (int i = 0; i < 6; i++)
     SetCaseDateSprite(&scene->packageCase, i, &scene->caseSprites[i + 23]);
   for (int i = 0; i < 6; i++)

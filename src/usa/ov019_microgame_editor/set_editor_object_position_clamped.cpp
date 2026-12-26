@@ -26,7 +26,7 @@ extern "C" {
 /* data_021cad24 + 0xB2C is the game being edited (CurrentGame). */
 extern u8 gSaveManagerHigh[];
 /* The object's size n: its art is (n + 1) * 16 pixels square. */
-void ClampS16_021eb858(s16 *value, s32 low, s32 high);
+void ClampS16(s16 *value, s32 low, s32 high);
 void SetMicrogameObjectPosAndUpdateOthers(MicrogameRuntime *, s32 object, s32 x, s32 y);
 void SubmitMicrogameObjectPosition(MicrogameRuntime *, s32 object, s32 art, s32);
 
@@ -62,8 +62,8 @@ extern "C" void SetEditorObjectPositionClamped(MicrogameEditor *editor, s32 x, s
         highY = 0xc0 - half;
     editor->areaLeft = x;
     editor->areaTop = y;
-    ClampS16_021eb858(&editor->areaLeft, (s16)(lowX - AREA_ORIGIN), (s16)(highX - AREA_ORIGIN));
-    ClampS16_021eb858(&editor->areaTop, (s16)(lowY - AREA_ORIGIN), (s16)(highY - AREA_ORIGIN));
+    ClampS16(&editor->areaLeft, (s16)(lowX - AREA_ORIGIN), (s16)(highX - AREA_ORIGIN));
+    ClampS16(&editor->areaTop, (s16)(lowY - AREA_ORIGIN), (s16)(highY - AREA_ORIGIN));
     spriteX = (s16)(editor->areaLeft + AREA_ORIGIN);
     spriteY = (s16)(editor->areaTop + AREA_ORIGIN);
     if (sound) {

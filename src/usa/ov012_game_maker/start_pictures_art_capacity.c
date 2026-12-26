@@ -16,7 +16,7 @@ s32 DecodeMicrogameRulesAndInitializeObjects();
 s32 DrawMicrogameThumbnail();
 extern s32 gRandom;
 extern SaveManagerHigh gSaveManagerHigh;
-s32 * ConstructMicrogameRuntime_01ff9bc0();
+s32 * ConstructMicrogameRuntime();
 
 #define RUNTIME_SIZE 0x321E4       /* sizeof(MicrogameRuntime), wwdiy/microgame.h */
 
@@ -31,7 +31,7 @@ void DrawGameStartPictures(MicrogameMaker *scene) {
 
     runtime = OperatorNew(RUNTIME_SIZE);
     if (runtime != NULL) {
-        runtime = ConstructMicrogameRuntime_01ff9bc0();
+        runtime = ConstructMicrogameRuntime();
     }
     ResetMicrogameRuntime(runtime, NextMicrogameRandomValue(&gRandom));
     *runtime = gSaveManagerHigh.writeRecord; /* runtime->game */
@@ -48,7 +48,7 @@ void DrawGameStartPictures(MicrogameMaker *scene) {
         return;
     }
     DestructMicrogameRuntime(runtime);
-    OperatorDelete_02002878(runtime);
+    OperatorDelete(runtime);
 }
 
 /* The digits come from the runtime division helper _s32_div_f, which
@@ -87,7 +87,7 @@ void ShowArtCapacityDigits(MicrogameMaker *scene, s32 value) {
 }
 
 /* The same with the second digit set (animations 0xA7 + digit). */
-void ShowArtCapacityDigitsAlt(MicrogameMaker *scene, s32 value) {
+void ShowPreviewCapacityDigits(MicrogameMaker *scene, s32 value) {
     s32 shown;
     s32 shownHundreds;
 

@@ -31,6 +31,6 @@ LoadRecordFrame(GraphicsEditor *editor, u8 *source, int object,
   GetObjectArtFrameCount(editor->loadedRecord, object, animation);
   editor->loadedFrames[0].surface.format = CANVAS_8BPP;
   InitCanvasSurface(&editor->loadedFrames[0], 2, 2);
-  WritePackedTileRegion(&editor->loadedFrames[0], GetObjectFrameTiles_02031498(editor->loadedRecord,
+  WritePackedTileRegion(&editor->loadedFrames[0], GetObjectFrameTiles(editor->loadedRecord,
                                                     object, animation, frame));
 }

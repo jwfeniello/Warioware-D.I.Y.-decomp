@@ -17,7 +17,7 @@ extern u8 gTouchInput[]; /* touch history */
 extern u8 gPaintScreenCallbacks[]; /* member function pointer table */
 
 s32 IsGraphicsEditLocked(GraphicsEditor *editor);
-s32 FinishGraphicsToolStep_021f4ea4(GraphicsEditor *editor);
+s32 FinishGraphicsToolStep(GraphicsEditor *editor);
 void SaveCanvasUndoSnapshot(GraphicsEditor *editor);
 u16 *GetTouchHistoryEntry(void *p, s32 idx);
 s32 GetClampedCanvasX(GraphicsEditor *editor, s32 v);
@@ -32,7 +32,7 @@ void UpdateUndoButton(GraphicsEditor *editor);
 s32 IsCanvasPixelDifferentFromColor(GraphicsEditor *editor, s32 x, s32 y);
 void CommitCanvasRectFill(GraphicsEditor *editor);
 void ApplyGraphicsSelection(GraphicsEditor *editor);
-void PositionScrollWidget_021f34d0(GraphicsEditor *editor);
+void PlaceGraphicsButton25(GraphicsEditor *editor);
 void ResetEditorIdleTimer(GraphicsEditor *editor);
 
 void OnGraphicsCanvasTouchDown(GraphicsEditor *editor, GraphicsCanvasControl *control);
@@ -101,7 +101,7 @@ void OnGraphicsCanvasTouchDown(GraphicsEditor *editor, GraphicsCanvasControl *co
         return;
     if (editor->canvasTouchEnabled == 0)
         return;
-    if (FinishGraphicsToolStep_021f4ea4(editor) != 0)
+    if (FinishGraphicsToolStep(editor) != 0)
         return;
 
     if (editor->touchSeen == 0)
@@ -321,7 +321,7 @@ void OnGraphicsCanvasTouchDown(GraphicsEditor *editor, GraphicsCanvasControl *co
             break;
         default:
             SETUP_RECT();
-            PositionScrollWidget_021f34d0(editor);
+            PlaceGraphicsButton25(editor);
             editor->toolStep = 4;
             editor->selectionLifted = 0;
             SOUND(toolSound, 0x2f);

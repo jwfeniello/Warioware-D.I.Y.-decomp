@@ -10,7 +10,7 @@ extern int gGraphicsSelectorObject; /* object of the animation selector (the cop
 extern MemberCallbackRecord gObjectMenuCallbacks[]; /* the object screen's callback table */
 signed char GetObjectSize(u8 *, int); /* object size 0-3 */
 void SetMotionReverse(GraphicsWidget *, int);
-void ShowFrameResizePromptMsg0D(GraphicsObjectMenu *), ShowFrameResizePromptMsg11(GraphicsObjectMenu *),
+void ShowFrameResizePromptMsg0D(GraphicsObjectMenu *), ShowObjectPlacePrompt(GraphicsObjectMenu *),
     LoadFrameResizeScreen(GraphicsObjectMenu *, int),
     RenderResizedFramePreview(GraphicsObjectMenu *, int),
     SetUpAnimationPlayer(GraphicsObjectMenu *, int),
@@ -45,7 +45,7 @@ extern "C" void OpenFrameResizeScreen(GraphicsObjectMenu *menu) {
   if (dest < source)
     ShowFrameResizePromptMsg0D(menu);
   else
-    ShowFrameResizePromptMsg11(menu);
+    ShowObjectPlacePrompt(menu);
   LoadFrameResizeScreen(menu, large);
   menu->selectorObject = gGraphicsSelectorObject;
   RenderResizedFramePreview(menu, dest);

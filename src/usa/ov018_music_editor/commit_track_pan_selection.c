@@ -8,7 +8,7 @@ typedef unsigned char u8;
 
 extern s32 gMusicEditPatternIndex;
 extern u8 *gMusicEditSong;
-extern void SetSoundEditorPanelFlags_021e6f48();
+extern void SetSoundEditorPanelFlags();
 extern void ConfigureScoreWindow();
 extern void SetMusicSettingSpriteFrame10C();
 
@@ -32,5 +32,5 @@ void CommitTrackPanSelection(NoteEditor *editor)
   ConfigureScoreWindow(editor, trackByte, track, patternBase);
   SetMusicSettingSpriteFrame10C(editor, 0);
   ShowBarTextThenDefault(editor, GetMessageString(gMessageBank, 0x130006));
-  SetSoundEditorPanelFlags_021e6f48(editor, 0);
+  SetSoundEditorPanelFlags(editor, 0);
 }

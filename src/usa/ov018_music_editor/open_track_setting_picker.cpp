@@ -18,7 +18,7 @@ extern "C" {
 char *GetMessageString(u8 *bank, int message);
 void SetPromptLayout(ArrangementScene *, short x, short y, short width, u16 height, short textX, short textY,
                      u16 textWidth, u16 textHeight, void *tilemaps, char *text, u16, int, u8, int, short, short);
-void ShowPromptPairAlt(ArrangementScene *, void *control, ControlStep onFirst, ControlStep onSecond,
+void ShowPromptPairSecondLit(ArrangementScene *, void *control, ControlStep onFirst, ControlStep onSecond,
                        ControlStep onOpen, ControlStep confirm);
 void ShowMessageBarText(ArrangementScene *, char *);
 void ShowTimedBarText(ArrangementScene *, char *, int);
@@ -44,17 +44,17 @@ extern const ArrangementLayout gSongSettingsLayout[], gVolumePickerLayout[], gPa
 /* The entries of gArrangementCallbacks that the three pages install: the two
  * answers, and what runs when the page opens and closes. */
 enum ArrangementCallback {
-    ARRANGE_CB_VOLUME_OPEN = 17,         /* SetVisibleFalse_021f32ec */
+    ARRANGE_CB_VOLUME_OPEN = 17,         /* HideNarrowSlotWidgetsA */
     ARRANGE_CB_VOLUME_NO = 37,           /* ApplyFirstSoundPatternAndPrompt */
     ARRANGE_CB_VOLUME_OK = 38,           /* CloseArrangementVolumePicker */
     ARRANGE_CB_INSTRUMENT_NO = 41,       /* RefreshSoundPatternPrompt */
     ARRANGE_CB_INSTRUMENT_OK = 42,       /* CloseArrangementInstrumentPicker */
-    ARRANGE_CB_PAN_CLOSED = 67,          /* SetVisibleTrue_021f331c */
-    ARRANGE_CB_PAN_OPEN = 69,            /* SetVisibleFalse_021f330c */
+    ARRANGE_CB_PAN_CLOSED = 67,          /* ShowNarrowSlotWidgetsB */
+    ARRANGE_CB_PAN_OPEN = 69,            /* HideNarrowSlotWidgetsB */
     ARRANGE_CB_PAN_NO = 72,              /* ApplySecondSoundPatternAndPrompt */
     ARRANGE_CB_PAN_OK = 74,              /* CloseArrangementPanPicker */
-    ARRANGE_CB_VOLUME_CLOSED = 76,       /* SetVisibleTrue_021f32fc */
-    ARRANGE_CB_INSTRUMENT_CLOSED = 84,   /* CallWithFlagTrue_021f32dc */
+    ARRANGE_CB_VOLUME_CLOSED = 76,       /* ShowNarrowSlotWidgetsA */
+    ARRANGE_CB_INSTRUMENT_CLOSED = 84,   /* ShowWideSlotWidgetsB */
     ARRANGE_CB_INSTRUMENT_OPEN = 85      /* DrawArrangementInstrumentFrame */
 };
 #define ARRANGE_STEP(index) static_cast<ControlStep>(((SongStep *)gArrangementCallbacks)[index])
@@ -129,7 +129,7 @@ extern "C" void OpenTrackSettingPicker(ArrangementScene *scene)
         int extra = !(scene->pickerTrack == MUSIC_RHYTHM_TRACK) ? 4 : 6;
         SetPromptLayout(scene, 1, 0, 30, 21, 7, 1, 18, 2, scene->images, GetMessageString(gMessageBank, title),
                         0x220, extra, 1, 2, 11, 12);
-        ShowPromptPairAlt(scene, picker, ARRANGE_STEP(ARRANGE_CB_INSTRUMENT_OK),
+        ShowPromptPairSecondLit(scene, picker, ARRANGE_STEP(ARRANGE_CB_INSTRUMENT_OK),
                           ARRANGE_STEP(ARRANGE_CB_INSTRUMENT_NO), ARRANGE_STEP(ARRANGE_CB_INSTRUMENT_OPEN),
                           ARRANGE_STEP(ARRANGE_CB_INSTRUMENT_CLOSED));
         u8 instrument = TRACK_SETTING(gMusicSong, pattern, instrument);
@@ -153,7 +153,7 @@ extern "C" void OpenTrackSettingPicker(ArrangementScene *scene)
     case PICKER_VOLUME:
         SetPromptLayout(scene, 6, 4, 20, 16, 8, 6, 16, 2, scene->images,
                         GetMessageString(gMessageBank, MESSAGE_TITLE_VOLUME), 0x220, 0, 1, 2, 11, 12);
-        ShowPromptPairAlt(scene, &scene->volumePickerList, ARRANGE_STEP(ARRANGE_CB_VOLUME_OK),
+        ShowPromptPairSecondLit(scene, &scene->volumePickerList, ARRANGE_STEP(ARRANGE_CB_VOLUME_OK),
                           ARRANGE_STEP(ARRANGE_CB_VOLUME_NO), ARRANGE_STEP(ARRANGE_CB_VOLUME_OPEN),
                           ARRANGE_STEP(ARRANGE_CB_VOLUME_CLOSED));
         scene->pickerVolume = TRACK_SETTING(gMusicSong, pattern, volume);
@@ -176,7 +176,7 @@ extern "C" void OpenTrackSettingPicker(ArrangementScene *scene)
     case PICKER_PAN:
         SetPromptLayout(scene, 6, 4, 20, 16, 8, 6, 16, 2, scene->images,
                         GetMessageString(gMessageBank, MESSAGE_TITLE_BALANCE), 0x220, 0, 1, 2, 11, 12);
-        ShowPromptPairAlt(scene, &scene->panPickerList, ARRANGE_STEP(ARRANGE_CB_PAN_OK),
+        ShowPromptPairSecondLit(scene, &scene->panPickerList, ARRANGE_STEP(ARRANGE_CB_PAN_OK),
                           ARRANGE_STEP(ARRANGE_CB_PAN_NO), ARRANGE_STEP(ARRANGE_CB_PAN_OPEN),
                           ARRANGE_STEP(ARRANGE_CB_PAN_CLOSED));
         scene->pickerPan = TRACK_SETTING(gMusicSong, pattern, pan);

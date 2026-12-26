@@ -200,6 +200,6 @@ void *DestructCompanyScene(CompanyScene *scene) {
 /* The same, then frees the scene. */
 void *DeletingDestructCompanyScene(CompanyScene *scene) {
     DESTROY_MEMBERS(scene);
-    OperatorDelete_02002878(scene);
+    OperatorDelete(scene);
     return scene;
 }

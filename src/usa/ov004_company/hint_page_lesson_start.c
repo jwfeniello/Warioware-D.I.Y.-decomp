@@ -31,7 +31,7 @@ void ShowExplanationPicture(void *, s16, u8);
 /* Shows result screen A: resultTilemaps[1] on sub BG1 and [8] on main
  * BG2, fades in over 8 frames with no callback, and starts screen fade
  * 0x159. */
-void ShowFadeTilemapControl_Fade159(CompanyScene *scene) {
+void ShowCompanyResultFrame1(CompanyScene *scene) {
     CopyWholeTilemap(&gSubBg1, 0, &scene->resultTilemaps[1]);
     CopyWholeTilemap(&gMainBg2, 0, &scene->resultTilemaps[8]);
     StartDisplayFade(&scene->fade, SCENE_FADE_IN, 8, 1, 1U);
@@ -40,7 +40,7 @@ void ShowFadeTilemapControl_Fade159(CompanyScene *scene) {
 }
 
 /* The same with resultTilemaps[2] and [9] and screen fade 0x15A. */
-void ShowFadeTilemapControl_Fade15A(CompanyScene *scene) {
+void ShowCompanyResultFrame2(CompanyScene *scene) {
     CopyWholeTilemap(&gSubBg1, 0, &scene->resultTilemaps[2]);
     CopyWholeTilemap(&gMainBg2, 0, &scene->resultTilemaps[9]);
     StartDisplayFade(&scene->fade, SCENE_FADE_IN, 8, 1, 1U);

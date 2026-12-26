@@ -8,7 +8,7 @@ void SetUpComicPlayer(ComicPlayer *);   /* func_ov028_021de9d8, the display setu
 /* A scene virtual function: sets up the prompt controls and the display,
  * then fades in. StartSceneBase gets the scene in r0
  * from the entry, as the retail code does. */
-void InitSceneFadeAndResetPos_021de8dc(ComicPlayer *scene) {
+void StartComicPlayer(ComicPlayer *scene) {
     StartSceneBase();
     SetUpComicPlayer(scene);
     StartDisplayFade(&scene->fade, COMIC_FADE_IN, COMIC_FADE_COLOR, 1, 1U);
@@ -16,7 +16,7 @@ void InitSceneFadeAndResetPos_021de8dc(ComicPlayer *scene) {
 }
 
 /* A scene virtual function: sets up the display and fades in. */
-void InitSceneFadeAndResetPos_021de988(ComicPlayer *scene) {
+void ResumeComicPlayer(ComicPlayer *scene) {
     SetUpComicPlayer(scene);
     StartDisplayFade(&scene->fade, COMIC_FADE_IN, COMIC_FADE_COLOR, 1, 1U);
     scene->fade.done = gNoCallback;

@@ -4,7 +4,7 @@ typedef unsigned char u8;
 extern "C" {
 extern u8 gMessageBank[];
 u8 *GetMessageString(u8 *, int);
-void DrawSpriteText_020376c4(EditorControl *, u8 *, int);
+void DrawColoredSpriteText(EditorControl *, u8 *, int);
 }
 
 extern "C" {
@@ -25,6 +25,6 @@ extern "C" void RefreshEditorArtNames(MicrogameEditor *editor) {
     u8 *name = GetMessageString(gMessageBank, 36);
     if (HasObjectAnimationFrames(EDITED_GAME, editor->object, i))
       name = GetObjectArtName(EDITED_GAME, editor->object, i);
-    DrawSpriteText_020376c4(&editor->artButtons[i + ART_NAME_LABELS], name, 14);
+    DrawColoredSpriteText(&editor->artButtons[i + ART_NAME_LABELS], name, 14);
   }
 }

@@ -7,10 +7,10 @@ extern "C" {
 extern MemberCallbackRecord gMicrogameEditorCallbacks[];  /* the editor's member callbacks */
 extern MemberCallbackRecord gNoCallback;    /* the empty callback */
 void SetMicrogameObjectsVisible(EditorDisplay *, int visible),
-    PositionEditorPanel_02204164(MicrogameEditor *, MemberCallbackRecord onFinish);
+    SlidePreviewPanelToTop(MicrogameEditor *, MemberCallbackRecord onFinish);
 void FillCanvas(CanvasSurface *, int);
 void DrawEditorExampleCaption(MicrogameEditor *, int count);
-void LoadEditorPromptTilemap_021f7b18(MicrogameEditor *, int);
+void LoadEditorPromptTilemap(MicrogameEditor *, int);
 void StartEditorExample(MicrogameEditor *);
 }
 /* A callback taken from the table is made a member of the scene control
@@ -32,7 +32,7 @@ extern "C" void ShowExamplePage(MicrogameEditor *editor) {
   SetControlVisibility(&editor->panelFE28, 0);
   SetControlVisibility(&editor->examplePanel, 1);
   SetControlVisibility(&editor->panel117F0, 0);
-  PositionEditorPanel_02204164(editor, gNoCallback);
+  SlidePreviewPanelToTop(editor, gNoCallback);
   {
     MemberCallbackRecord p = {
         gMicrogameEditorCallbacks[EXAMPLE_UPDATE_CALLBACK].functionAddress,
@@ -44,7 +44,7 @@ extern "C" void ShowExamplePage(MicrogameEditor *editor) {
   FillCanvas(EDITOR_IMAGE(editor, EXAMPLE_IMAGE), 1);
   QueueCanvasToVram(EDITOR_IMAGE(editor, EXAMPLE_IMAGE), 39, 32);
   DrawEditorExampleCaption(editor, 0);
-  LoadEditorPromptTilemap_021f7b18(editor, 1);
+  LoadEditorPromptTilemap(editor, 1);
   editor->example = -1;
   StartEditorExample(editor);
 }

@@ -9,9 +9,9 @@ int DestructSavingWindow(void *sprite);
 void *DestructImageBuffer(void *image);
 void *DestructTilemap(void *tilemap);
 void *DestructSceneBase(void *scene, void *vtables);
-void OperatorDelete_02002878(void *block);
+void OperatorDelete(void *block);
 void __cxa_vec_cleanup(void *array, int count, int size, void *destructor);
-void ReleaseSceneResources_021dfc30(MakerMatic *scene);
+void ReleaseMakerMaticResources(MakerMatic *scene);
 
 /* The vtables of the scene class: vtable_CStudio_021e5978 for the scene,
  * _021e59d8 for its control (SceneBase.control, the second base class),
@@ -32,7 +32,7 @@ void *DestructMakerMaticScene(MakerMatic *scene) {
     scene->base.vtable = target_021e5978;
     MAKERMATIC_VIRTUAL_VTABLE(scene) = vtable_CStudio_021e5a48;
     scene->base.control.vtable = vtable_CStudio;
-    ReleaseSceneResources_021dfc30(scene);
+    ReleaseMakerMaticResources(scene);
     DestructKeyboard(&scene->keyboard);
     DestructSoundPlayer(scene->fade.sound);
     DestructMotion(scene->fade.motion);
@@ -74,7 +74,7 @@ void *DestructMakerMaticSceneDeleting(MakerMatic *scene) {
     scene->base.vtable = target_021e5978;
     MAKERMATIC_VIRTUAL_VTABLE(scene) = vtable_CStudio_021e5a48;
     scene->base.control.vtable = vtable_CStudio;
-    ReleaseSceneResources_021dfc30(scene);
+    ReleaseMakerMaticResources(scene);
     DestructKeyboard(&scene->keyboard);
     DestructSoundPlayer(scene->fade.sound);
     DestructMotion(scene->fade.motion);
@@ -108,6 +108,6 @@ void *DestructMakerMaticSceneDeleting(MakerMatic *scene) {
     DestructImageBuffer(&scene->messageImage);
     __cxa_vec_cleanup(scene->thumbnails, MAKERMATIC_SLOTS, sizeof(CanvasSurface), DestructImageBuffer);
     DestructSceneBase(scene, target_021e5710);
-    OperatorDelete_02002878(scene);
+    OperatorDelete(scene);
     return scene;
 }

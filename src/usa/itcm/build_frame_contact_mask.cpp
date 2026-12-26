@@ -1,6 +1,6 @@
 #include "wwdiy/microgame.h"
 
-#define GetObjectFrameTiles GetObjectFrameTiles_020314c0
+#define GetObjectFrameTiles GetObjectFrameTilesCopy
 #define GetObjectAnimationByte GetObjectSize
 extern "C" {
 u8 *GetObjectFrameTiles(u8 *game, int object, int art, int frame);

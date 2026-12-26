@@ -10,7 +10,7 @@ void InitObjectFrameCanvas(GraphicsSurface *, int), WritePackedTileRegion(Graphi
 /* The frame count of animation (object, animation) and the size of an object. */
 int GetObjectArtFrameCount(u8 *, int, int);
 u8 GetObjectSize(u8 *, int);
-u8 *GetObjectFrameTiles_02031498(u8 *, int, int, int);
+u8 *GetObjectFrameTiles(u8 *, int, int, int);
 }
 
 /* Draws every frame of the shown animation (selectorObject, animation)
@@ -32,12 +32,12 @@ extern "C" void RenderResizedAnimationFrames(GraphicsObjectMenu *menu, int size,
     InitObjectFrameCanvas(picture, size);
     u8 sourceSize = GetObjectSize(*owner, menu->selectorObject);
     if (size == sourceSize) {
-      WritePackedTileRegion(picture, GetObjectFrameTiles_02031498(*owner, menu->selectorObject,
+      WritePackedTileRegion(picture, GetObjectFrameTiles(*owner, menu->selectorObject,
                                                                   menu->animation, i));
     } else {
       extent = (sourceSize + 1) * 2;
       BlitTiled4bppToCanvas(picture, x, y,
-                            GetObjectFrameTiles_02031498(*owner, menu->selectorObject, menu->animation, i),
+                            GetObjectFrameTiles(*owner, menu->selectorObject, menu->animation, i),
                             extent, extent);
     }
     int tileOffset = tile << 7;

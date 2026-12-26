@@ -49,13 +49,13 @@ void LoadEditorPanelTiles_Surface25C8(MicrogameEditor *editor, s32 target, s32 t
 #define COPY_ICON(editor, icon, control)     QueueCanvasToVramDmaCopy(EDITOR_IMAGE(editor, 2), SUB_OBJ, (icon) * EDITOR_ICON_BYTES,                              GetSpriteTileNumber((control)->image) << 7, EDITOR_ICON_BYTES)
 
 /* Shows icon 7 on control EDB0[2] and sets its CONTROL_ENABLED bit. */
-void LoadEditorPanelTiles1180(MicrogameEditor *editor) {
+void ShowEditorSlotIcon7(MicrogameEditor *editor) {
     COPY_ICON(editor, 7, &editor->controlsEDB0[2]);
     editor->controlsEDB0[2].inputFlags = (u8) ((editor->controlsEDB0[2].inputFlags & ~CONTROL_ENABLED) | CONTROL_ENABLED);
 }
 
 /* Shows icon 8 on control EDB0[2] and sets its CONTROL_ENABLED bit. */
-void LoadEditorPanelTiles1400(MicrogameEditor *editor) {
+void ShowEditorSlotIcon8(MicrogameEditor *editor) {
     COPY_ICON(editor, 8, &editor->controlsEDB0[2]);
     editor->controlsEDB0[2].inputFlags = (u8) ((editor->controlsEDB0[2].inputFlags & ~CONTROL_ENABLED) | CONTROL_ENABLED);
 }
@@ -85,13 +85,13 @@ void ShowActionKindIcon(MicrogameEditor *editor) {
 }
 
 /* Shows icon 21 on control EDB0[2] and sets its CONTROL_ENABLED bit. */
-void LoadEditorPanelTiles3480(MicrogameEditor *editor) {
+void ShowEditorSlotIcon21(MicrogameEditor *editor) {
     COPY_ICON(editor, 21, &editor->controlsEDB0[2]);
     editor->controlsEDB0[2].inputFlags = (u8) ((editor->controlsEDB0[2].inputFlags & ~CONTROL_ENABLED) | CONTROL_ENABLED);
 }
 
 /* Shows icon 22 on control EDB0[1] and sets its CONTROL_ENABLED bit. */
-void LoadEditorPanelTiles3700(MicrogameEditor *editor) {
+void ShowEditorSlotIcon22(MicrogameEditor *editor) {
     COPY_ICON(editor, 22, &editor->controlsEDB0[1]);
     editor->controlsEDB0[1].inputFlags = (u8) ((editor->controlsEDB0[1].inputFlags & ~CONTROL_ENABLED) | CONTROL_ENABLED);
 }

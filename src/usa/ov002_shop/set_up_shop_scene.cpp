@@ -11,7 +11,7 @@ typedef unsigned char u8;
 typedef void (*VFn2)(void *, void *, u8 *);
 
 extern "C" {
-void ReleaseSceneResources_021e1964(ShopScene *);
+void ReleaseShopResources(ShopScene *);
 void InitializeScenePromptControls(ShopScene *);
 void LoadMessageBank(void *, s32);
 void SetRomDirectory(void *);
@@ -36,7 +36,7 @@ void SetCaseTitleMark(void *, void *);
 void SetCaseBrandSprite(void *, void *);
 void SetCaseOriginSprite(void *, void *);
 void SetCaseLengthDigits(void *, void *, void *, void *);
-void SetCaseSprite234(void *, s32, void *);
+void SetPackageNumberCharacter(void *, s32, void *);
 void SetCaseDateSprite(void *, s32, void *);
 void SetCaseBackDigit(void *, s32, void *);
 void SetControlVisibility(void *, s32);
@@ -191,7 +191,7 @@ extern "C" void SetUpShopScene(ShopScene *scene) {
     u32 saved;
     u8 flag;
 
-    ReleaseSceneResources_021e1964(scene);
+    ReleaseShopResources(scene);
     InitializeScenePromptControls(scene);
     LoadMessageBank(gMessageBank, 5);
     LoadMessageBank(gMessageBank, 6);
@@ -322,7 +322,7 @@ extern "C" void SetUpShopScene(ShopScene *scene) {
     SetCaseLengthDigits(&scene->itemPanel, &scene->itemSprites[5], &scene->itemSprites[6],
                          &scene->itemSprites[7]);
     for (s32 i = 0; i < 0xf; i++)
-        SetCaseSprite234(&scene->itemPanel, i, &scene->itemSprites[i + 8]);
+        SetPackageNumberCharacter(&scene->itemPanel, i, &scene->itemSprites[i + 8]);
     for (s32 i = 0; i < 6; i++)
         SetCaseDateSprite(&scene->itemPanel, i, &scene->itemSprites[i + 0x17]);
     for (s32 i = 0; i < 6; i++)

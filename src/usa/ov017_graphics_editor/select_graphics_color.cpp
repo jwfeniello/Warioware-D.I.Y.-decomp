@@ -8,7 +8,7 @@ typedef unsigned char u8;
 extern "C" {
 extern short SelectGraphicsColor_data_02200d3c[];   /* press sound per colour, every 32nd entry */
 void ApplyGraphicsSelection(GraphicsEditor *),
-    FinishGraphicsToolStep_021f4ea4(GraphicsEditor *),
+    FinishGraphicsToolStep(GraphicsEditor *),
     DrawPatternToolIcon(GraphicsEditor *, int),
     PlaceColorMark(GraphicsEditor *),
     MoveGraphicsToolHighlight(GraphicsEditor *, GraphicsButton *);
@@ -23,7 +23,7 @@ void ApplyGraphicsSelection(GraphicsEditor *),
  * highlight onto the colour button. */
 extern "C" void SelectGraphicsColor(GraphicsEditor *editor) {
   ApplyGraphicsSelection(editor);
-  FinishGraphicsToolStep_021f4ea4(editor);
+  FinishGraphicsToolStep(editor);
   editor->toolStep = 0;
   gGraphicsEditColor = editor->colorGroup.selected;
   gGraphicsColorPage = editor->optionPage;

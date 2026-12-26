@@ -17,7 +17,7 @@ extern "C" void RenderObjectThumbnail(MicrogameMaker *, u8 *game, u8 *image, int
                                       int animation) {
   if (!IsObjectSlotUsed(game, object) || !image)
     return;
-  u8 *pixels = GetObjectFrameTiles_02031498(game, object, animation, 0);
+  u8 *pixels = GetObjectFrameTiles(game, object, animation, 0);
   if (!pixels)
     return;
   FillCanvas(image, 0);

@@ -16,7 +16,7 @@ void SetSpriteAnimationIndex(void *, s16);
 void PushAnimationChangeKeyframe(void *, s32, s32);
 void ClearMotion(void *);
 void ShowTimedButtonHint(GraphicsEditor *, void *, s32, s32);
-void DrawGraphicsEditorBrushPanel_021f33b0(GraphicsEditor *);
+void DrawGraphicsEditorBrushPanel(GraphicsEditor *);
 void SetZoomLevelIcon(GraphicsEditor *);
 
 /* Zoom in button: at zoomMax shows the refusal prompt and sound 3.
@@ -45,7 +45,7 @@ void ZoomInGraphicsCanvas(GraphicsEditor *editor, GraphicsWidget *button) {
     if (editor->zoomScale == (editor->zoom << 0xC)) {
         editor->brushPanelSetting = editor->brushPanelShown;
         editor->brushPanelShown = 0;
-        DrawGraphicsEditorBrushPanel_021f33b0(editor);
+        DrawGraphicsEditorBrushPanel(editor);
     }
     editor->zoomScale = editor->zoom << 0xC;
     editor->zoomStep = (editor->zoom << 0xC) / 8;

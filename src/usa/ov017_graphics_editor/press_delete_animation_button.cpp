@@ -20,7 +20,7 @@ void ShowPromptSingleA(GraphicsObjectMenu *, MemberCallbackRecord, MemberCallbac
 /* Entries of the callback table. */
 #define CALLBACK_DELETE_ANIMATION 72 /* AnimateObjectCapacityRefund */
 #define CALLBACK_REFRESH_PREVIEW 73  /* RefreshObjectFramePreview */
-#define CALLBACK_PLAY_SOUND 74       /* PlaySoundEffect24 */
+#define CALLBACK_PLAY_SOUND 74       /* PlayAnimationDeleteSound */
 #define PROMPT_CONFIRM_DELETE 0x100004
 #define PROMPT_IN_USE 0x100005
 #define SOUND_REFUSE 3
@@ -29,7 +29,7 @@ void ShowPromptSingleA(GraphicsObjectMenu *, MemberCallbackRecord, MemberCallbac
  * When ObjectRulesUseArt is nonzero for the chosen animation
  * (probably: the microgame's rules use it), refuses with sound 3 and
  * prompt 0x100005. Otherwise presses the button and asks with prompt
- * 0x100004; its actions run PlaySoundEffect24, RefreshObjectFramePreview
+ * 0x100004; its actions run PlayAnimationDeleteSound, RefreshObjectFramePreview
  * and AnimateObjectCapacityRefund, which counts the tiles back and clears
  * the animation (DeleteObjectAnimation). */
 extern "C" void PressDeleteAnimationButton(GraphicsObjectMenu *menu,

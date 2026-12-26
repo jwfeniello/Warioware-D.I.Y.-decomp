@@ -7,7 +7,7 @@ extern void *target_021c5d24;    /* gSaveManager + 0x23000 */
 
 /* Copies the rule entries of object `object` (to the same object, with
  * `mode`) between workBuffers[1] and data_021c5d24 (CopyMicrogameRuleEntries). */
-void LoadMicrogameArchiveEntry_021ea0c0(s32 scene, s32 object, s32 mode) {
+void LoadMicrogameArchiveEntry(s32 scene, s32 object, s32 mode) {
     CopyMicrogameRuleEntries(&gWorkCreation, target_021c5d24, object, object, mode);
 }
 

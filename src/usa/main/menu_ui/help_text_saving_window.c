@@ -108,28 +108,28 @@ MenuPromptSprite *ConstructSavingWindow(MenuPromptSprite *prompt) {
 
 /* The scene base's virtual functions 21 down to 14: empty here, probably
  * for scenes to override. */
-void DoNothing_0203a400(void) {
+void SceneBase_EditorSlot21(void) {
 }
 
-void DoNothing_0203a404(void) {
+void SceneBase_EditorSlot20(void) {
 }
 
-void DoNothing_0203a408(void) {
+void SceneBase_EditorSlot19(void) {
 }
 
-void DoNothing_0203a40c(void) {
+void SceneBase_EditorSlot18(void) {
 }
 
-void DoNothing_0203a410(void) {
+void SceneBase_ShowHelp(void) {
 }
 
-void DoNothing_0203a414(void) {
+void SceneBase_HideHelp(void) {
 }
 
-void DoNothing_0203a418(void) {
+void SceneBase_ShowTopBar(void) {
 }
 
-void DoNothing_0203a41c(void) {
+void SceneBase_HideTopBar(void) {
 }
 
 /* Makes the keyboard ready for another answer: it takes touches again and

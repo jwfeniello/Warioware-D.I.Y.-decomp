@@ -3,7 +3,7 @@ typedef unsigned char u8;
 #include "wwdiy/graphics_editor.h"
 
 extern int GetGameBackground();
-extern int GetObjectFrameTiles_02031498();
+extern int GetObjectFrameTiles();
 extern int GetComicPanel();
 extern u32 gGraphicsEditObject; /* object being edited */
 extern u32 gGraphicsEditFrame; /* frame being edited */
@@ -26,7 +26,7 @@ int  GetGraphicsEditTargetData(unsigned int editor, unsigned int target, int fra
       break;
     case GRAPHICS_EDIT_OBJECT:
     case GRAPHICS_EDIT_OBJECT_PART:
-      result = GetObjectFrameTiles_02031498(gSaveManagerHigh.game, gGraphicsEditObject, gGraphicsEditAnimation, frame);
+      result = GetObjectFrameTiles(gSaveManagerHigh.game, gGraphicsEditObject, gGraphicsEditAnimation, frame);
       break;
     case GRAPHICS_EDIT_COMIC_PANEL:
     case GRAPHICS_EDIT_COMIC_PANEL_PART:

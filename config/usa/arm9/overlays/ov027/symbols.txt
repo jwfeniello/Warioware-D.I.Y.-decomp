@@ -3,9 +3,9 @@ DestructRecordDj kind:function(arm,size=0x1e0) addr:0x021de7ac
 DeleteRecordDj kind:function(arm,size=0x1e8) addr:0x021de98c
 StartRecordDj kind:function(arm,size=0x38) addr:0x021deb74
 UpdateRecordDj kind:function(arm,size=0x108) addr:0x021debac
-DrawSceneControls_021decb4 kind:function(arm,size=0x14) addr:0x021decb4
+DrawRecordDjControls kind:function(arm,size=0x14) addr:0x021decb4
 CallDestroySceneBuffers kind:function(arm,size=0xc) addr:0x021decc8
-TailCallLocalFunc_021decd4 kind:function(arm,size=0xc) addr:0x021decd4
+ResumeRecordDj kind:function(arm,size=0xc) addr:0x021decd4
 SetUpRecordDj kind:function(arm,size=0xba0) addr:0x021dece0
 DestroySceneBuffers kind:function(arm,size=0x60) addr:0x021df880
 SelectRecordDjPattern kind:function(arm,size=0x9c) addr:0x021df8e0
@@ -44,12 +44,12 @@ HighlightRecordDjPattern kind:function(arm,size=0x7c) addr:0x021e1204
 UpdateRecordDjLevelMeters kind:function(arm,size=0x90) addr:0x021e1280
 ShowRecordDjPitch kind:function(arm,size=0xd4) addr:0x021e1310
 Thunk_DeleteRecordDj kind:function(arm,size=0x10) addr:0x021e13e4
-Thunk_DrawSceneControls_021e13f4 kind:function(arm,size=0x10) addr:0x021e13f4
+Thunk_DrawRecordDjControls kind:function(arm,size=0x10) addr:0x021e13f4
 Thunk_UpdateRecordDj kind:function(arm,size=0x10) addr:0x021e1404
 Thunk_StartRecordDj kind:function(arm,size=0x10) addr:0x021e1414
 Thunk_DestructRecordDj kind:function(arm,size=0x10) addr:0x021e1424
-Thunk_DeletingSceneDestructor_021e1434 kind:function(arm,size=0x10) addr:0x021e1434
-Thunk_SceneDestructor_021e1444 kind:function(arm,size=0x10) addr:0x021e1444
+ControlThunk_DeleteRecordDj kind:function(arm,size=0x10) addr:0x021e1434
+ControlThunk_DestructRecordDj kind:function(arm,size=0x10) addr:0x021e1444
 gRecordDjVolumeValues kind:data(any) addr:0x021e1454
 gRecordDjPanValues kind:data(any) addr:0x021e145c
 gRecordDjPadSounds kind:data(any) addr:0x021e1464

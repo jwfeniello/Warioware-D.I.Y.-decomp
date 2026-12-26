@@ -1,0 +1,63 @@
+typedef int s32;
+typedef unsigned char u8;
+#include "wwdiy/music_editor.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_graphics.h"
+
+extern s32 IsPatternInUse(MusicSong *, s32);
+extern s32 IsSoundOptionFlag4Clear(ArrangementScene *);
+extern s32 IsArrangementBarEditable(ArrangementScene *, s32);
+extern MusicSong *gMusicSong;
+
+#define ANIM_ENABLED 0
+#define ANIM_DISABLED 2 /* probably the greyed-out frame */
+
+/* Refreshes the controls that depend on the selected slot. While the song
+ * is locked (MUSIC_EDIT_LOCKED): shows the pattern menu usedSlotMenu only if
+ * the slot's pattern is in use (IsPatternInUse returns 1
+ * for every non-blank pattern), sets bit 7 of songSettings[1]'s flags,
+ * greys the tempo knob songSettings[5] and usedSlotButtons[2], and hides
+ * usedSlotButtons[0], [1] and blankSlotButtons[0], [1]. Otherwise it greys the
+ * tempo knob when IsSoundOptionFlag4Clear returns 0, and when the slot's
+ * bar may not be edited hides those four widgets and greys
+ * usedSlotButtons[2]; else gives usedSlotButtons[2] animation 0. */
+void RefreshArrangementBarControls(ArrangementScene *scene)
+{
+  s32 inactive;
+  s32 result; /* a call result, or an animation index */
+
+  if (gEditLock == MUSIC_EDIT_LOCKED) {
+    inactive = IsPatternInUse(gMusicSong, gArrangementSelectedSlot);
+    if (inactive) {
+      SetControlVisibility(&scene->usedSlotMenu, 1);
+    }
+    else {
+      SetControlVisibility(&scene->usedSlotMenu, 0);
+    }
+    scene->songSettings[1].flags |= 0x80;
+    SetEntryAnimation(&scene->songSettings[5], 0, ANIM_DISABLED);
+    SetControlVisibility(&scene->usedSlotButtons[0], 0);
+    SetControlVisibility(&scene->usedSlotButtons[1], 0);
+    if (gEditLock != MUSIC_EDIT_LOCKED) result = ANIM_ENABLED; else result = ANIM_DISABLED;
+    SetEntryAnimation(&scene->usedSlotButtons[2], 0, result);
+    SetControlVisibility(&scene->blankSlotButtons[0], 0);
+    SetControlVisibility(&scene->blankSlotButtons[1], 0);
+    return;
+  }
+  result = IsSoundOptionFlag4Clear(scene);
+  if (result == 0) {
+    SetEntryAnimation(&scene->songSettings[5], 0, ANIM_DISABLED);
+  }
+  result = IsArrangementBarEditable(scene, gArrangementSelectedSlot);
+  if (result == 0) {
+    SetControlVisibility(&scene->usedSlotButtons[0], 0);
+    SetControlVisibility(&scene->usedSlotButtons[1], 0);
+    SetEntryAnimation(&scene->usedSlotButtons[2], 0, ANIM_DISABLED);
+    SetControlVisibility(&scene->blankSlotButtons[0], 0);
+    SetControlVisibility(&scene->blankSlotButtons[1], 0);
+    return;
+  }
+  SetEntryAnimation(&scene->usedSlotButtons[2], 0, ANIM_ENABLED);
+  return;
+}

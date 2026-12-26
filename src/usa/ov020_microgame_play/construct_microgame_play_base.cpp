@@ -13,7 +13,7 @@ int ConstructTilemap(...);
 int ConstructDisplayContainerB(...);
 int ConstructSpriteB(...);
 int ConstructDisplayFade(...);
-int ConstructMicrogameRuntime_01ff9bc0(...);
+int ConstructMicrogameRuntime(...);
 int ConstructMicrogameDisplay(...);
 int ConstructPlayLabel(...);
 int ConstructPlayRoundList(...);
@@ -92,7 +92,7 @@ extern "C" MicrogamePlay *ConstructMicrogamePlayBase(MicrogamePlay *play, u8 *vt
     ConstructPlayLabel(&play->labels[11]);
     ConstructSpriteB(&play->pauseButton);
     ConstructDisplayFade(&play->fade);
-    ConstructMicrogameRuntime_01ff9bc0(&play->runtime);
+    ConstructMicrogameRuntime(&play->runtime);
     ConstructMicrogameDisplay(play->display);
     ConstructPlayRoundList(&play->rounds);
     ConstructSoundPlayer(play->effectSounds);

@@ -6,7 +6,7 @@ void CopySurfacePixelRegion();
 void ReadPackedTileRegion();               /* surface -> packed tiles */
 void WritePackedTileRegion();              /* packed tiles -> surface */
 int GetObjectSize();
-int GetObjectFrameTiles_02031498();        /* the frame's pixels in the game, 0 when there are none */
+int GetObjectFrameTiles();        /* the frame's pixels in the game, 0 when there are none */
 
 /* Both functions change a frame of an object's art in the game data: they
  * unpack its tiles into a canvas of the frame's size ((size + 1) * 2 tiles
@@ -21,7 +21,7 @@ void DrawCanvasIntoObjectFrame(int game, CanvasSurface *source, int object, int 
     int tiles;
 
     tiles = (GetObjectSize(game, object) + 1) * 2;
-    packed = GetObjectFrameTiles_02031498(game, object, art, frame);
+    packed = GetObjectFrameTiles(game, object, art, frame);
     if (packed != 0) {
         ConstructImageBuffer(&canvas);
         InitCanvasSurface(&canvas, tiles, tiles);
@@ -40,7 +40,7 @@ void EraseObjectFrameRect(int game, int object, int art, int frame, int x, int y
     int tiles;
 
     tiles = (GetObjectSize() + 1) * 2;     /* (game, object), still in their registers */
-    packed = GetObjectFrameTiles_02031498(game, object, art, frame);
+    packed = GetObjectFrameTiles(game, object, art, frame);
     if (packed != 0) {
         ConstructImageBuffer(&canvas);
         InitCanvasSurface(&canvas, tiles, tiles);

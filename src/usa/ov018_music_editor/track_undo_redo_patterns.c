@@ -13,7 +13,7 @@ extern MusicSong *gMusicEditSong;
 void InitBlankMusicPattern(void *);
 void MI_CpuCopy8(void *, u32, u32);
 void RefreshScoreNoteSprites(void *);
-void SetMusicSettingSpriteFrame107(void *, s32);
+void ShowTrackVolumeFrame(void *, s32);
 void SetMusicSettingSpriteFrame10C(void *, s32);
 void UpdateTrackIndicatorSprite(void *);
 void ComposeSongWithCurrentSettings(void *, s32, s32);
@@ -27,7 +27,7 @@ void ComposeSongWithCurrentSettings(void *, s32, s32);
 /* Resets the edited pattern (InitBlankMusicPattern), passes it to
  * ComposeSongWithCurrentSettings, sets playState to 1 and
  * redraws the score, track icon and setting sprites. */
-void ComposeAndRefreshMusicTrack_021e794c(NoteEditor *editor) {
+void ComposeAndRefreshMusicTrack(NoteEditor *editor) {
     UpdateTrackIndicatorSprite(editor);
     InitTempoTiming(&editor->timing, 0);
     editor->playState = 1;
@@ -38,7 +38,7 @@ void ComposeAndRefreshMusicTrack_021e794c(NoteEditor *editor) {
     UploadDrumPreviewTiles(&editor->picker);
     RefreshScoreNoteSprites(editor);
     RefreshPatternOverview(editor);
-    SetMusicSettingSpriteFrame107(editor, 0);
+    ShowTrackVolumeFrame(editor, 0);
     SetMusicSettingSpriteFrame10C(editor, 0);
 }
 
@@ -47,7 +47,7 @@ void ComposeAndRefreshMusicTrack_021e794c(NoteEditor *editor) {
  * score, track icon and setting sprites. */
 void RestoreTrackSettingsFromBackup(NoteEditor *editor) {
     editor->settingsOpen = 0;
-    SetSoundEditorPanelFlags_021e6f48(editor, 0);
+    SetSoundEditorPanelFlags(editor, 0);
     SetControlVisibility(&editor->widgets44D4[3], 1);
     MI_CpuCopy8(&editor->backups[2], (u32)EDIT_PATTERN, sizeof(MusicPattern));
     ConfigureScoreWindow(editor);
@@ -56,7 +56,7 @@ void RestoreTrackSettingsFromBackup(NoteEditor *editor) {
     RefreshScoreNoteSprites(editor);
     RefreshPatternOverview(editor);
     UpdateTrackSelectorSprite(editor);
-    SetMusicSettingSpriteFrame107(editor, 0);
+    ShowTrackVolumeFrame(editor, 0);
     SetMusicSettingSpriteFrame10C(editor, 0);
     UpdateTrackIndicatorSprite(editor);
     ReturnMessageBar(editor);

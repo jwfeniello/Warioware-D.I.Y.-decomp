@@ -190,7 +190,7 @@ MpSRHandle *DeleteMpSRHandle(MpSRHandle *handle)
     if (busy != 0) {
         CheckFailed(0x1E5);
     }
-    OperatorDelete_02002878(handle);
+    OperatorDelete(handle);
     return handle;
 }
 

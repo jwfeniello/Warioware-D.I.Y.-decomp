@@ -27,7 +27,7 @@ extern u8 gSound[];
 extern u32 gGraphicsColorPage;
 extern u32 gGraphicsEditTarget;
 s32 IsSaveFlag2ClearOrEditLocked(void);
-s32 FinishGraphicsToolStep_021f4ea4(GraphicsEditor *);
+s32 FinishGraphicsToolStep(GraphicsEditor *);
 s32 GetOwnPiecePixels(GraphicsEditor *, s32 item);
 void SetRomDirectory(const void *);
 void PlayMusicOnce(void *, s32);
@@ -47,7 +47,7 @@ void DrawPatternToolIcon(GraphicsEditor *, s32 vramTarget);
 void ApplyGraphicsSelection(GraphicsEditor *);
 void RenderColorButtonIcons(GraphicsEditor *);
 void LoadImageResourceToSprite(GraphicsEditor *, const void *);
-void DrawGraphicsEditorBrushPanel_021f33b0(GraphicsEditor *);
+void DrawGraphicsEditorBrushPanel(GraphicsEditor *);
 void ClearEditorUndo(GraphicsEditor *);
 void UpdateOptionToolIcon(GraphicsEditor *);
 void WriteCanvasToEditTarget(GraphicsEditor *);
@@ -97,7 +97,7 @@ void EnterGraphicsZoomedEditMode(GraphicsEditor *editor, GraphicsWidget *button)
     }
     editor->subEditLarge = large;
     ApplyGraphicsSelection(editor);
-    FinishGraphicsToolStep_021f4ea4(editor);
+    FinishGraphicsToolStep(editor);
     editor->toolStep = 0;
     if (editor->subEditLarge == 0) {
         editor->savedOptionPage = editor->optionPage;
@@ -177,7 +177,7 @@ void EnterGraphicsZoomedEditMode(GraphicsEditor *editor, GraphicsWidget *button)
     GRAPHICS_WIDGET_ACTIVE_BYTE(&editor->toolPanel[1]) = (GRAPHICS_WIDGET_ACTIVE_BYTE(&editor->toolPanel[1]) & ~1) | 1;
     editor->toolCursors[0].x = 128;
     editor->toolCursors[0].y = 96;
-    DrawGraphicsEditorBrushPanel_021f33b0(editor);
+    DrawGraphicsEditorBrushPanel(editor);
     gScreens[SCREEN_SUB].bgPriority[3] = 1;
     if (IsSaveFlag2ClearOrEditLocked() != 0) {
         StopMusic(gSound, 0x10);

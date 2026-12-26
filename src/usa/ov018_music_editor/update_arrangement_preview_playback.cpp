@@ -12,7 +12,7 @@ int IsArrangementHighlighting(ArrangementScene *), GetShownSongTempo(Arrangement
 void SeekTempoTiming(MusicTiming *, int),
     SelectArrangementSlot(ArrangementScene *, int, int),
     PlayArrangementDrumPreview(ArrangementScene *, int, int, int),
-    PlayChannelPatternPreview_021f41a4(ArrangementScene *, int, int, int, int);
+    PlayChannelPatternPreview(ArrangementScene *, int, int, int, int);
 }
 /* BPM of the song (60 + 10 * tempo index), 120 when the index is -1. */
 static inline int bpm(ArrangementScene *scene) {
@@ -82,7 +82,7 @@ extern "C" void UpdateArrangementPreviewPlayback(ArrangementScene *scene) {
     } else {
       int note = pattern->notes[track][step];
       if (note != MUSIC_NO_NOTE) {
-        PlayChannelPatternPreview_021f41a4(scene, patternIndex, track + PREVIEW_PLAYER_MELODIC, track, note);
+        PlayChannelPatternPreview(scene, patternIndex, track + PREVIEW_PLAYER_MELODIC, track, note);
         played = 1;
       }
     }
@@ -90,7 +90,7 @@ extern "C" void UpdateArrangementPreviewPlayback(ArrangementScene *scene) {
     for (int track = 0; track < MUSIC_MELODIC_TRACKS; ++track) {
       int note = pattern->notes[track][step];
       if (note != MUSIC_NO_NOTE) {
-        PlayChannelPatternPreview_021f41a4(scene, patternIndex, track + PREVIEW_PLAYER_MELODIC, track, note);
+        PlayChannelPatternPreview(scene, patternIndex, track + PREVIEW_PLAYER_MELODIC, track, note);
         played = 1;
       }
     }

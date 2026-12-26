@@ -45,6 +45,6 @@ void *DeleteMenuBase(SceneBase *scene) {
     DestructSoundPlayer(scene->sounds[0]);
     DestructDisplayContainerBase(&scene->control);
     DestructCompositeInPlace(scene, &target_020c1628);
-    OperatorDelete_02002878(scene);
+    OperatorDelete(scene);
     return scene;
 }

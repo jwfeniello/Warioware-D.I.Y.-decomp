@@ -25,7 +25,7 @@ extern Action gMicrogameEditorCallbacks[];   /* the editor's member callbacks */
 int IsWinConditionsLocked(MicrogameEditor *),
     IsRuleItemLocked(MicrogameEditor *, int object, int rule, int item);
 void ShowObjectInfoPanel(MicrogameEditor *),
-    PositionEditorPanel_02204278(MicrogameEditor *, Callback),
+    SlidePreviewPanelOut(MicrogameEditor *, Callback),
     RefreshEditorObjectToolbar(MicrogameEditor *, int, int, int),
     ResetEditorIdleTimer(MicrogameEditor *);
 }
@@ -65,7 +65,7 @@ extern "C" void SelectEditorObjectListEntry(MicrogameEditor *editor,
   ShowObjectInfoPanel(editor);
   if (editor->state.current == EDITOR_TOP) {
     editor->object = editor->chosenObject;
-    PositionEditorPanel_02204278(editor, static_cast<Callback>(gMicrogameEditorCallbacks[219]));
+    SlidePreviewPanelOut(editor, static_cast<Callback>(gMicrogameEditorCallbacks[219]));
     RefreshEditorObjectToolbar(editor, 0, 0, 1);
   }
   PlaySoundEffect(editor->soundEffects, 14);

@@ -13,7 +13,7 @@ extern int target_021dfbbc;
 void DestructSoundPlayer(void *sound);
 void DestructMotion(void *motion);
 void DestructSprite(void *sprite);
-void OperatorDelete_02002878(void *block);
+void OperatorDelete(void *block);
 void ShutdownStudioScene(DiyStudio *studio);
 
 /* The studio scene's destructor: frees what the scene loaded, then its
@@ -48,6 +48,6 @@ void *DeleteStudioScene(DiyStudio *studio) {
     __cxa_vec_cleanup(studio->buttons, STUDIO_BUTTONS, sizeof(SceneSprite), DestructSprite);
     DestructDisplayContainer(&studio->buttonList);
     DestructSceneBase(studio, &target_021dfa6c);
-    OperatorDelete_02002878(studio);
+    OperatorDelete(studio);
     return studio;
 }

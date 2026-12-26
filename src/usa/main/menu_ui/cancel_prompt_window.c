@@ -4,7 +4,7 @@
 
 /* Closes the prompt window without a button choice: hides promptControl
  * and buttons 2, 3, 5, 0, 1 and 6 (not button 4) and starts
- * MENU_SCENE_STEP_CLOSE_SINGLE_ALT (ClosePromptSingleAlt, a copy of the
+ * MENU_SCENE_STEP_CLOSE_SINGLE_ALT (CloseCancelledPrompt, a copy of the
  * single-button close, which then calls onClose) on the prompt list. */
 void CancelPromptWindow(SceneBase *scene) {
     void *control;

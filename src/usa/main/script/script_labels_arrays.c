@@ -69,7 +69,7 @@ void StartNextLesson(EventScene *scene, MenuSprite *control)
 /* Deleting destructor of a stage object. */
 EventObject *DeleteEventObject(EventObject *object)
 {
-  OperatorDelete_02002878(object);
+  OperatorDelete(object);
   return object;
 }
 

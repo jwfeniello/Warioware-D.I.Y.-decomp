@@ -19,7 +19,7 @@ s32 _s32_div_f();
 
 /* Shows value (0-999) with the three digit sprites, digit animations from
  * 0xA9; leading zeros are hidden. */
-void SetObjectCapacitySprite_021ff348(GraphicsObjectMenu *menu, s32 value) {
+void SetObjectCapacitySprite(GraphicsObjectMenu *menu, s32 value) {
     SetSpriteAnimationIndex(menu->digits[1].image, (s16) (REMAINDER(value, 10) + 0xA9));
     SetSpriteAnimationIndex(menu->digits[2].image, (s16) (REMAINDER(_s32_div_f(value, 10), 10) + 0xA9));
     SetSpriteAnimationIndex(menu->digits[3].image, (s16) (REMAINDER(_s32_div_f(value, 100), 10) + 0xA9));
@@ -29,7 +29,7 @@ void SetObjectCapacitySprite_021ff348(GraphicsObjectMenu *menu, s32 value) {
 }
 
 /* The same with the second digit style (animations from 0xB3). */
-void SetFrameCopySprite_021ff414(GraphicsObjectMenu *menu, s32 value) {
+void SetFrameCopySprite(GraphicsObjectMenu *menu, s32 value) {
     SetSpriteAnimationIndex(menu->digits[1].image, (s16) (REMAINDER(value, 10) + 0xB3));
     SetSpriteAnimationIndex(menu->digits[2].image, (s16) (REMAINDER(_s32_div_f(value, 10), 10) + 0xB3));
     SetSpriteAnimationIndex(menu->digits[3].image, (s16) (REMAINDER(_s32_div_f(value, 100), 10) + 0xB3));

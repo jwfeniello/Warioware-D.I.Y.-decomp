@@ -34,8 +34,8 @@ void SelectEditorStageTab(MicrogameEditor *, void *button);
 void ShowConditionKindIcon(MicrogameEditor *);
 void ShowActionKindIcon(MicrogameEditor *);
 void DrawMoveModeIconSprite(MicrogameEditor *);
-void LoadEditorPanelTiles1180(MicrogameEditor *);
-void LoadEditorPanelTiles3480(MicrogameEditor *);
+void ShowEditorSlotIcon7(MicrogameEditor *);
+void ShowEditorSlotIcon21(MicrogameEditor *);
 /* These open a question. `back` is 1 when it is reached by going back. */
 void LoadEditorRecordControls(MicrogameEditor *, int back);
 void LoadEditorChoiceGrid(MicrogameEditor *, int back);
@@ -165,7 +165,7 @@ extern "C" void StepBackEditorRuleWizard(MicrogameEditor *editor, EditorPanel *p
     } else {
       BACK_TO(EDITOR_START_ART, OpenEditorArtChoice);
     }
-    LoadEditorPanelTiles3480(editor);
+    ShowEditorSlotIcon21(editor);
     break;
   case EDITOR_START_POINT_OR_AREA:
     BACK_TO(EDITOR_START_PLACE_KIND, OpenEditorRowChoice);
@@ -309,7 +309,7 @@ extern "C" void StepBackEditorRuleWizard(MicrogameEditor *editor, EditorPanel *p
     } else if (editor->newRule) {
       editor->editingCondition = 1;
       BACK_TO(EDITOR_EDIT_CONDITION, OpenEditorSetupConfirmation);
-      LoadEditorPanelTiles1180(editor);
+      ShowEditorSlotIcon7(editor);
       ShowConditionKindIcon(editor);
       PLAY_MUSIC(MUSIC_CONDITION);
     } else {

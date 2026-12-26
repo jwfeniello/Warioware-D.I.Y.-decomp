@@ -15,7 +15,7 @@ typedef unsigned long long u64;
 extern "C" {
 void ShowButtonStateAndPlaySound(GraphicsEditor *editor, int a, int b, int c, int d);
 void ApplyGraphicsSelection(GraphicsEditor *editor);
-void FinishGraphicsToolStep_021f4ea4(GraphicsEditor *editor);
+void FinishGraphicsToolStep(GraphicsEditor *editor);
 int GetOwnPiecePixels(GraphicsEditor *editor, s32 v);
 void ReadPackedTileRegion(GraphicsCanvas *c, int v);
 void RenderColorButtonIcons(GraphicsEditor *editor);
@@ -34,7 +34,7 @@ void LoadBackgroundBehindObject(GraphicsEditor *editor);
 void ClearEditorUndo(GraphicsEditor *editor);
 void SetCanvasFrameSprites(GraphicsEditor *editor);
 int IsGraphicsEditTargetPart(GraphicsEditor *editor);
-void DrawGraphicsEditorBrushPanel_021f33b0(GraphicsEditor *editor);
+void DrawGraphicsEditorBrushPanel(GraphicsEditor *editor);
 
 extern u32 gNoCallback[];
 extern u8 gMainBg1[];
@@ -68,7 +68,7 @@ extern "C" void ExitGraphicsZoomedEditMode(GraphicsEditor *editor, int button)
 
     ShowButtonStateAndPlaySound(editor, button, 0, 1, 0);
     ApplyGraphicsSelection(editor);
-    FinishGraphicsToolStep_021f4ea4(editor);
+    FinishGraphicsToolStep(editor);
     editor->toolStep = 0;
     {
         int v = GetOwnPiecePixels(editor, editor->subEditItem);
@@ -115,7 +115,7 @@ extern "C" void ExitGraphicsZoomedEditMode(GraphicsEditor *editor, int button)
     editor->toolPanel[1].active = 0;
     SetCanvasFrameSprites(editor);
     if (IsGraphicsEditTargetPart(editor) == 0)
-        DrawGraphicsEditorBrushPanel_021f33b0(editor);
+        DrawGraphicsEditorBrushPanel(editor);
     else
         FillTilemapRange(gMainBg1, 0);
     *(s32 *)(gScreens + SUB_SCREEN_WORD_70) = gGraphicsEditTarget == GRAPHICS_EDIT_OBJECT ? 3 : 1;

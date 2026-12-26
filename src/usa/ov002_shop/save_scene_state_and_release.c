@@ -4,7 +4,7 @@ typedef int s32;
 #include "wwdiy/decls/main_data.h"
 
 /* Declared without a prototype, as the matched code was compiled. */
- ReleaseSceneResources_021e1964();
+ ReleaseShopResources();
 
 /* Vtable slot 12, run when the shop is left: in the shelf view it keeps the
  * shelf's page and slot for the next visit, then frees the scene's
@@ -14,5 +14,5 @@ void SaveSceneStateAndRelease(ShopScene *scene) {
         gShopShelfPage = scene->shelf.page;
         gShopSlot = scene->shelf.selected;
     }
-    ReleaseSceneResources_021e1964(scene);
+    ReleaseShopResources(scene);
 }

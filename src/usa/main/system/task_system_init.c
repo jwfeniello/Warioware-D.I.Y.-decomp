@@ -5,8 +5,8 @@ void OS_Init(void);
 void InitMainHeap(int *heap);
 void *ReadFileIntoBuffer(const char *path, void *data, int *length);
 void FS_ChangeDir(const char *path);
-void DestroyVectorStorage_02001dd4(PointerVector *vector);
-void OperatorDelete_02002878(void *block);
+void FreePointerVectorStorageCopy(PointerVector *vector);
+void OperatorDelete(void *block);
 extern const char gRootDirectory[]; /* "/" */
 extern void *gTaskVtable[];    /* Task's vtable */
 
@@ -138,7 +138,7 @@ void StartCompositeDefault(void)
 /* Task's deleting destructor; there is nothing to destruct. */
 Task *DeleteTask(Task *task)
 {
-  OperatorDelete_02002878(task);
+  OperatorDelete(task);
   return task;
 }
 
@@ -180,7 +180,7 @@ void DrawCompositeDefault(void)
 /* The vector's destructor: frees the storage, not the objects in it. */
 PointerVector *DestructPointerVector(PointerVector *vector)
 {
-  DestroyVectorStorage_02001dd4(vector);
+  FreePointerVectorStorageCopy(vector);
   return vector;
 }
 

@@ -24,7 +24,7 @@ struct Scene : SceneBase, Control {
   void ClosePromptPairFirst();
   void ClosePromptPairSecond();
   void ClosePromptSingle();
-  void ClosePromptSingleAlt();
+  void CloseCancelledPrompt();
   void ConfirmPromptChoiceFirst();
   void ConfirmPromptChoiceSecond();
   void ConfirmPromptChoiceThird();
@@ -111,7 +111,7 @@ static const ControlHandler onShowHeldSpriteNormal_3 = &Control::ShowHeldSpriteN
 static const ControlHandler onShowHeldSpritePressed_5 = &Control::ShowHeldSpritePressed;
 static const SceneHandler onPressPromptChoiceSecond = &Scene::PressPromptChoiceSecond;
 static const ControlHandler onShowHeldSpriteNormal_2 = &Control::ShowHeldSpriteNormal;
-static const SceneHandler onClosePromptSingleAlt = &Scene::ClosePromptSingleAlt;
+static const SceneHandler onCloseCancelledPrompt = &Scene::CloseCancelledPrompt;
 static const ControlHandler onShowHeldSpritePressed_4 = &Control::ShowHeldSpritePressed;
 #pragma force_active reset
 

@@ -11,7 +11,7 @@ void FillTilemapRange(BgLayer *, unsigned short tile),
     MapTileLayerToBg(GraphicsTileLayer *, int, int, int, int, int, int),
     CopyWholeTilemap(BgLayer *, int, GraphicsImageC *),
     DrawTiledWindow(BgLayer *, int x, int y, int width, int height, GraphicsImageC *frame),
-    FillTileRect_02008ec0(BgLayer *, int x, int y, int width, int height, int tile);
+    FillTileRect(BgLayer *, int x, int y, int width, int height, int tile);
 }
 
 /* GraphicsEditor.tilemaps: the screen behind an object shown on its
@@ -59,7 +59,7 @@ extern "C" void ShowEditedImageOnSubScreen(GraphicsEditor *editor) {
             ShowTileLayer(&editor->subLayers[gGraphicsEditFrame], x + 1, y + 1, 1);
             DrawTiledWindow(SUB_LAYER, x, y, columns, rows, &editor->tilemaps[TILEMAP_CANVAS_FRAME]);
             if (gGraphicsEditTarget == GRAPHICS_EDIT_OBJECT_PART)
-                FillTileRect_02008ec0(SUB_LAYER, x + 1, y + 1, columns - 2, rows - 2, 0);
+                FillTileRect(SUB_LAYER, x + 1, y + 1, columns - 2, rows - 2, 0);
         }
     } else {
         if (!editor->backgroundShown)

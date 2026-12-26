@@ -15,7 +15,7 @@ void PopulateObjectAnimationSelector(GraphicsObjectMenu *, int, int),
     SetUpAnimationPlayer(GraphicsObjectMenu *, int), DrawAnimationNameLabel(GraphicsObjectMenu *),
     SetFrameEditorPanelCallback(GraphicsObjectMenu *, int, int, int),
     UpdateAnimationCostDisplay(GraphicsObjectMenu *, int, int, int, int),
-    SetObjectCapacitySprite_021ff348(GraphicsObjectMenu *, int),
+    SetObjectCapacitySprite(GraphicsObjectMenu *, int),
     MoveDisplayObjectTo(GraphicsWidgetList *, int, int, int, int),
     SetHelpText(void *, u8 *);
 void ShowFrameCopyPrompt(GraphicsObjectMenu *), ConfigureObjectFrameGrid(GraphicsObjectMenu *),
@@ -53,7 +53,7 @@ extern "C" void OpenFrameCopyGrid(GraphicsObjectMenu *menu) {
   UpdateFrameCopyOkButton(menu);
   if (CountObjectArts(*game, gGraphicsMenuObject) == 1) {
     int remaining = GetFreeObjectTileCount(*game);
-    SetObjectCapacitySprite_021ff348(menu, remaining + CountArtBlocks(*game, gGraphicsMenuObject,
+    SetObjectCapacitySprite(menu, remaining + CountArtBlocks(*game, gGraphicsMenuObject,
                                                        gGraphicsMenuAnimation));
   }
   if (first) {

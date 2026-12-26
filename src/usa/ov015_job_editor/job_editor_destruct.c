@@ -94,6 +94,6 @@ void * DestructJobEditorDeleting(JobEditor *editor) {
     DestructImageBuffer(&editor->partCanvas);
     DestructImageBuffer(&editor->messageBackground);
     DestructSceneBase(editor, &target_021e316c);
-    OperatorDelete_02002878(editor);
+    OperatorDelete(editor);
     return editor;
 }

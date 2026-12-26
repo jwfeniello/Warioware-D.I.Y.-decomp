@@ -10,7 +10,7 @@ extern unsigned char target_021eee60[];  /* the table for the base class part (V
 
 int DestructSoundPlayer();
 int DestructMicrogameRuntimeSceneBase();
-void OperatorDelete_02002878();
+void OperatorDelete();
 /* Called with the pointer already in r0, from the test before. */
 void FreeHeapLocked();
 
@@ -66,6 +66,6 @@ AshleyStage *DeletingDestructAshleyStage(AshleyStage *stage)
     __cxa_vec_cleanup(stage->demoImages, ASHLEY_DEMO_IMAGES, sizeof(CanvasSurface),
                  DestructImageBuffer);
     DestructMicrogameRuntimeSceneBase(stage, target_021eee60);
-    OperatorDelete_02002878(stage);
+    OperatorDelete(stage);
     return stage;
 }

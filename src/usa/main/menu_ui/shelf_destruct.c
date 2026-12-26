@@ -1,6 +1,6 @@
 #include "wwdiy/menu_ui.h"
 
-void OperatorDelete_02002878();
+void OperatorDelete();
 void DestructSoundPlayer();
 void DestructDisplayContainerBase();
 void DestructSprite();
@@ -44,6 +44,6 @@ Shelf *DestructShelfDeleting(Shelf *shelf) {
     DestructSprite(&shelf->slotCursor);
     __cxa_vec_cleanup(shelf->media, SHELF_ITEMS, sizeof(ShelfMedia), DestructShelfMedia);
     DestructDisplayContainerBase(shelf);
-    OperatorDelete_02002878(shelf);
+    OperatorDelete(shelf);
     return shelf;
 }

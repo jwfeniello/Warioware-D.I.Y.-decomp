@@ -40,13 +40,13 @@ extern "C" void RefreshArrangementBarImages(...);
 extern "C" s32 GetShownSongTempo(...);
 extern "C" s32 _s32_div_f(...);
 extern "C" void SetEntryAnimation(...);
-extern "C" void DrawSpriteText_0203753c(...);
+extern "C" void DrawSubSpriteText(...);
 extern "C" s32 GetShownSongOption(...);
 extern "C" void SetSpriteAnimationIndex(...);
 extern "C" s32 IsPatternInUse(...);
 extern "C" s32 HasBlankPatternSlot(...);
 extern "C" void UpdateSoundPatternHighlights(...);
-extern "C" void RefreshArrangementBarControls_021f3af0(...);
+extern "C" void RefreshArrangementBarControls(...);
 extern "C" s32 IsArrangementModeAtMost2(...);
 extern "C" void InitializePromptTextLayers(...);
 extern "C" void ShowBarTextThenDefault(...);
@@ -316,7 +316,7 @@ extern "C" void InitSongArrangementScene(ArrangementScene *scene)
     SetEntryAnimation(&scene->widgetsCE94[4], 0, n);
     g = target_021a2c20;
     g[0x34] = 0;
-    DrawSpriteText_0203753c(&scene->widgetsCE94[1], g + 0x1c);
+    DrawSubSpriteText(&scene->widgetsCE94[1], g + 0x1c);
 
     if (GetShownSongOption(scene) != 0) {
         SetControlVisibility(&scene->widgetsCE94[8], 0);
@@ -386,7 +386,7 @@ extern "C" void InitSongArrangementScene(ArrangementScene *scene)
             *h = (u16)(*h & ~0xf000);
         }
     }
-    RefreshArrangementBarControls_021f3af0(scene);
+    RefreshArrangementBarControls(scene);
     SetControlVisibility(&scene->widgets[ARRANGE_PLAYHEAD + 1], 0);
     for (i = (u8)gMusicSong->pattern_slots; i < MUSIC_PATTERNS; i++) {
         SetControlVisibility(&scene->widgets[ARRANGE_SLOT_WIDGETS + i], 0);

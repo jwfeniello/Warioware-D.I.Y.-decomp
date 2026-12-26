@@ -53,7 +53,7 @@ of its own (see "The main display").
 
 ### Start
 
-- `ConstructMicrogameRuntime_01ff9bc0`: timing block (bpm 120), 15 objects,
+- `ConstructMicrogameRuntime`: timing block (bpm 120), 15 objects,
   random generator; tempo 120, `beat` and `firstBeat` -1.
 - `ResetMicrogameRuntime(runtime, seed)`: clears the per-play state, resets
   the objects, reseeds the generator.
@@ -530,7 +530,7 @@ puts buttons 2 and 3 40 above it and button 4 one row lower). Choosing a
 button hides the buttons and `promptControl`, redraws the bare window and
 plays sound 8, 6 or 7, then `closeSound`. Closing shrinks the window to
 nothing (max(width, height) / 2 steps), hides `promptList` and calls the
-chosen button's callback. `ClosePromptSingleAlt` is a copy of the
+chosen button's callback. `CloseCancelledPrompt` is a copy of the
 single-button close (table entry 7, `SCENE_STEP_CLOSE_SINGLE_ALT`;
 `HideTransferPromptControls`, `0x020387D4`, starts it). Which button pressed
 calls which handler is set by the button descriptions
@@ -559,7 +559,7 @@ the extended palettes: main BG slot 3 gets rows 1-15 made from row 0, colour
 i of row j being 5/8 colour i + 3/8 colour j (colour 0 counts as grey); the
 sub BG and sub OBJ extended palettes repeat row 0. `DrawSpriteText_*` draw
 text into a 0x170-byte sprite widget's OBJ characters (main or sub OBJ VRAM
-by the widget's `target`); `DrawNumberAlt` draws a number in two-cell-high
+by the widget's `target`); `DrawTwoRowNumber` draws a number in two-cell-high
 digits into a tilemap; `StartWidgetMotionPath` gives a sprite widget
 a path of four keyframes (horizontal, then vertical).
 
@@ -631,7 +631,7 @@ tables of the pause menu (`021E7A94`) and the score panel (`021E790C`).
 | 18 | `QuitPlaySession` | quit: music fade, screen fade (`+0xD564`), then entry 1 |
 | 1, 13 | `LeavePlayScene` | leave the scene: flags the scene manager (`+0x10`, `SetSceneDirtyFlag`), stops the sounds, marks the set's menu entry cleared, writes a dirty save |
 | 12 | `0200FC40` | not seen in use |
-| 22 | `SetAnimation2` | animation 2 on `openingPictures[0]`; not seen in use |
+| 22 | `ShowOpeningPictureAnimation2` | animation 2 on `openingPictures[0]`; not seen in use |
 
 ### Time and speed
 
@@ -693,9 +693,9 @@ random state `data_01FFE200`).
 
 | Set | Selector | Games | Tempo |
 | --- | --- | --- | --- |
-| 0 | `SelectSet0Round` | built-in 0-17, 11 per cycle | "4 and 7" rule (`ApplyTempoRule47`) |
+| 0 | `SelectSet0Round` | built-in 0-17, 11 per cycle | "4 and 7" rule (`ApplySet0TempoRule`) |
 | 1 | `SelectSet1Round` | built-in 18-35, 13 per cycle | per-cycle rule (`ApplyTempoRulePerCycle`) |
-| 2, 3, 4 | `SelectPresetRoundEntry_021E582C` / `_021E5BF8` / `_021E5FC4` | built-in sets 2-4, 12, 12 and 13 per cycle | "4 and 8" rule (`ApplyTempoRule48A/B/C`) |
+| 2, 3, 4 | `SelectPresetRoundEntry_021E582C` / `_021E5BF8` / `_021E5FC4` | built-in sets 2-4, 12, 12 and 13 per cycle | "4 and 8" rule (`ApplySet2TempoRule/B/C`) |
 | 5 | `SelectAllSetsRound` | one group of every set per cycle for three cycles, then all 90 | as "4 and 8" over 13-game cycles; boss game 90 + cycle % 5 |
 | 6 | `SelectPresetRoundEntry_021E6E74` | the 40 ids of `data_ov020_021E76EC` | 160, +5 per game, up to 260 |
 | 9-13 | `SelectSavedSetRound` | the save's game slots (set - 9) * 18 .. + 17 | rule of set `gPlayRoundRule` (0-4) with its boss game 90 + rule, else +10 every 5 games; up to 220 |
@@ -709,8 +709,8 @@ games 0, 4 and 8; 0, 4 and 7 in set 0: `data_ov020_021E765C`-`021E76E2`,
 `gSetNGroupM` in the header) and shuffle all 18 from the second cycle;
 their last game of a cycle is the boss game 90 + set. The tempo rules:
 
-- the "4 and 8" rule (`ApplyTempoRule48A/B/C`; "4 and 7" in
-  `ApplyTempoRule47`): +10 at the start of cycle 1, +24 at later
+- the "4 and 8" rule (`ApplySet2TempoRule/B/C`; "4 and 7" in
+  `ApplySet0TempoRule`): +10 at the start of cycle 1, +24 at later
   cycles; at games 4 and 8 of cycles 0-1 +10 and the speed-up flag; the last
   game of a cycle is the boss game, -20; +4 per game from cycle 2;
 - the per-cycle rule (`ApplyTempoRulePerCycle`): +20 (cycles 1-2) or +30
@@ -1084,7 +1084,7 @@ The ITCM also holds the NitroSDK `OS_IrqHandler` (`01FFDEDC`) and
   entry states for the skip check); what `widget27DC`, `widgets2D04` and
   `openingPictures` show; the meaning of `ScreenSettings` `+0x14`-`+0x6C` and
   of `data_ov020_021E763C` (a byte per `SaveManagerHigh.unknown28b54`
-  tested in mode 8 by `IsSceneVariantSoundEnabled`, whose result decides
+  tested in mode 8 by `IsPlayedGameLosable`, whose result decides
   whether `IsPlayedGameWon` reports `runtime.won`).
 - Save data: what item status 2 means; what the table at `0xAB4`
   was for; what `StartBackupClear` does to the copy

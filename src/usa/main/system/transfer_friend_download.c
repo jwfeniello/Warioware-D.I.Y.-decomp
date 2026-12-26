@@ -183,7 +183,7 @@ Composite *ConstructCompositeInPlace(Composite *object, BaseVtables *vtables)
 
 /* Empty; the Center calls it when it starts a transfer mode and when it opens
  * a received item, for a purpose that is not left in the game. */
-void DoNothing_02027bb4(void)
+void UnusedTransferHook(void)
 {
 }
 

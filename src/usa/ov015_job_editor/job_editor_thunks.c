@@ -11,14 +11,14 @@ extern u32 DestructJobEditor(void *object, u32 arg1, u32 arg2, u32 arg3);
 extern u32 DestructJobEditorDeleting(void *object, u32 arg1, u32 arg2, u32 arg3);
 extern u32 InitializeJobEditor(void *object, u32 arg1, u32 arg2, u32 arg3);
 extern u32 UpdateJobEditor(void *object, u32 arg1, u32 arg2, u32 arg3);
-extern u32 DrawSceneControls_021dedd0(void *object, u32 arg1, u32 arg2, u32 arg3);
+extern u32 DrawJobEditorControls(void *object, u32 arg1, u32 arg2, u32 arg3);
 
 u32 Thunk_DestructJobEditorDeleting(void *object, u32 arg1, u32 arg2, u32 arg3) {
     return DestructJobEditorDeleting(ADJUSTED(object, -3), arg1, arg2, arg3);
 }
 
-u32 Thunk_DrawSceneControls_021e1a80(void *object, u32 arg1, u32 arg2, u32 arg3) {
-    return DrawSceneControls_021dedd0(ADJUSTED(object, -8), arg1, arg2, arg3);
+u32 Thunk_DrawJobEditorControls(void *object, u32 arg1, u32 arg2, u32 arg3) {
+    return DrawJobEditorControls(ADJUSTED(object, -8), arg1, arg2, arg3);
 }
 
 u32 Thunk_UpdateJobEditor(void *object, u32 arg1, u32 arg2, u32 arg3) {

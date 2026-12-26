@@ -13,5 +13,5 @@ void DrawMakerGameTitle(MicrogameMaker *scene)
 
   game = (*(u32 *)(gSaveManagerHigh + MAKER_GAME_OFFSET));
   *(u8 *)((*(u32 *)(gSaveManagerHigh + MAKER_GAME_OFFSET)) + MAKER_TITLE_END) = 0;
-  DrawSpriteText_0203779c(&scene->infoWidgets[INFO_TITLE], (char *)(game + MAKER_TITLE_TEXT), gFont, 18, 2, 3);
+  DrawSpacedSpriteText(&scene->infoWidgets[INFO_TITLE], (char *)(game + MAKER_TITLE_TEXT), gFont, 18, 2, 3);
 }

@@ -81,7 +81,7 @@ void DoNothing_020b1760(void) {
 /* Destructors of the count alone, without the knowledge of what it counts. */
 
 void *DeleteSharedCount(void *count) {
-    OperatorDelete_02002878(count);
+    OperatorDelete(count);
     return count;
 }
 
@@ -114,7 +114,7 @@ void *DestructOwnedCharArray(char **array) {
 }
 
 void *DeleteSharedCharArrayCount(void *count) {
-    OperatorDelete_02002878(count);
+    OperatorDelete(count);
     return count;
 }
 
@@ -141,7 +141,7 @@ LogicError *DestructLogicError(LogicError *error) {
 
 LogicError *DeleteLogicError(LogicError *error) {
     DestructSharedCharArray(&error->text);
-    OperatorDelete_02002878(error);
+    OperatorDelete(error);
     return error;
 }
 
@@ -152,7 +152,7 @@ LogicError *DestructLengthError(LogicError *error) {
 
 LogicError *DeleteLengthError(LogicError *error) {
     DestructSharedCharArray(&error->text);
-    OperatorDelete_02002878(error);
+    OperatorDelete(error);
     return error;
 }
 
@@ -163,6 +163,6 @@ LogicError *DestructOutOfRange(LogicError *error) {
 
 LogicError *DeleteOutOfRange(LogicError *error) {
     DestructSharedCharArray(&error->text);
-    OperatorDelete_02002878(error);
+    OperatorDelete(error);
     return error;
 }

@@ -14,13 +14,13 @@ void DestructImageBuffer(void *);
 void __cxa_vec_cleanup(void *array, int count, int size, void (*destruct)(void *));
 void DestructDisplayContainer(void *);
 void DestructDisplayContainerBase(void *);
-void OperatorDelete_02002878(void *);
+void OperatorDelete(void *);
 void SlideHelpTextIn(void *scene);
 void SlideHelpTextOut(void *scene);
 void ReturnMessageBar(void *scene);
 void CopyTilemapRectangle(BgLayer *to, int x, int y, int width, int height, MusicImage *from, int fromX,
                           int fromY);
-void SetSoundEditorPanelVisibilityWide_021f7428(ArrangementScene *scene, int visible);
+void SetSoundEditorPanelVisibilityWide(ArrangementScene *scene, int visible);
 void SetSongTrackInstrument(ArrangementScene *scene, unsigned char track, int instrument);
 void ShowButtonHint(ArrangementScene *scene, MusicWidget *widget, int index);
 void ClearMotion(void *motion);
@@ -78,7 +78,7 @@ extern "C" MusicInstrumentPicker *DeletingDestructInstrumentPicker(MusicInstrume
   DestructImageBuffer(picker->images[PICKER_INSTRUMENT_ICONS]);
   DestructImageBuffer(picker->images[PICKER_ICON_BUFFER]);
   DestructDisplayContainerBase(picker);
-  OperatorDelete_02002878(picker);
+  OperatorDelete(picker);
   return picker;
 }
 
@@ -110,7 +110,7 @@ extern "C" void UnlockArrangementPicker(ArrangementScene *scene) {
  * hides the bars it covers. */
 extern "C" void DrawArrangementPickerFrame(ArrangementScene *scene) {
   CopyTilemapRectangle(&gMainBg1, 2, 1, 28, 19, &scene->images[3], 0, 0);
-  SetSoundEditorPanelVisibilityWide_021f7428(scene, 0);
+  SetSoundEditorPanelVisibilityWide(scene, 0);
 }
 
 /* Handler 85, the instrument page of that window. The rhythm track has a
@@ -122,7 +122,7 @@ extern "C" void DrawArrangementInstrumentFrame(ArrangementScene *scene) {
   else
     frame = &scene->images[4];
   CopyTilemapRectangle(&gMainBg1, 2, 1, 28, 19, frame, 0, 0);
-  SetSoundEditorPanelVisibilityWide_021f7428(scene, 0);
+  SetSoundEditorPanelVisibilityWide(scene, 0);
 }
 
 /* The picker's onInstrumentSelect: gives the chosen instrument, or drum kit

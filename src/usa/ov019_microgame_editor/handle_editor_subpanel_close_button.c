@@ -9,7 +9,7 @@ void ResetEditorIdleTimer();
 void InvalidateEditorListItems();
 void AnimateEditorSlotControlMove();
 void SetupScrolledPanelSlideB();
-void PositionEditorPanel_0220421c();
+void SlidePreviewPanelToBottom();
 
 /* Close button of the condition, action and win-condition set-up panels:
  * plays the button (animation 1, 4 or 7), starts the panel transition
@@ -38,7 +38,7 @@ void HandleEditorSubpanelCloseButton(MicrogameEditor *editor, EditorControl *but
     SetupScrolledPanelSlideB(editor, &editor->confirmPanel);
     InvalidateEditorListItems(editor);
     StopSoundPlayer(editor->sound29E0, 0);
-    PositionEditorPanel_0220421c(editor, gNoCallback);
+    SlidePreviewPanelToBottom(editor, gNoCallback);
     editor->controlsEDB0[1].inputFlags &= ~CONTROL_ENABLED;
     /* CONTROL_ENABLED of control 0, read as a bit field. */
     if (((u32) (editor->controlsEDB0[0].inputFlags << 31) >> 31) != 0) {

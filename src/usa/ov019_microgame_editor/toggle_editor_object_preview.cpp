@@ -75,7 +75,7 @@ extern "C" void ToggleEditorObjectPreview(MicrogameEditor *editor) {
                        WIN_CONDITION_OBJECT_BIT, 4));
       break;
     }
-    FillTileRect_02008ec0(target_021a0b20, 4, 7, 0x18U, 0x10U, 0);
+    FillTileRect(target_021a0b20, 4, 7, 0x18U, 0x10U, 0);
     if (editor->spriteFD10.switchOn == 0) {
       on = 1;
     } else {

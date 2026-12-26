@@ -222,7 +222,7 @@ sign, so for a given order only one of them does anything; how the lists
 are ordered is not known. A null entry makes both loop forever.
 
 `GetPointerVectorCapacity` is MSL growth (60% of capacity + 1, 50% above a
-third of the maximum 0x3FFFFFFF). `AttachChildToVector_0200189c` is
+third of the maximum 0x3FFFFFFF). `AttachChildToVector` is
 push_back, then sets the child's parent (+8) and calls its slot 2.
 `ErasePointerVectorItem` is erase(). `GetVectorReverseBegin`,
 `MakeReverseIterator`, `DereferenceReverseIterator` and

@@ -49,6 +49,6 @@ void *DeleteEventScene(EventScene *scene) {
     DestructDisplayContainer(&scene->spriteList);
     DestructTilemap(&scene->promptFrame);
     DestructSceneBase(scene, &target_020c295c);
-    OperatorDelete_02002878(scene);
+    OperatorDelete(scene);
     return scene;
 }

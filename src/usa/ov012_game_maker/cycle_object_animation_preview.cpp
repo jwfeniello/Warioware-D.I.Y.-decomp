@@ -47,7 +47,7 @@ extern "C" void CycleObjectAnimationPreview(MicrogameMaker *scene, MakerWidget *
   int animation = preview->id;
   int frame = scene->previewFrame[animation];
   WritePackedTileRegion(&scene->animationFrames[animation],
-                        GetObjectFrameTiles_02031498(*game, gMakerObject, animation, frame));
+                        GetObjectFrameTiles(*game, gMakerObject, animation, frame));
   int offset = ((unsigned short)GetSpriteTileNumber(IMAGE_OF(&scene->animationPreviews[preview->id]))) << 7;
   CanvasSurface *picture = &scene->animationFrames[preview->id];
   UploadSpriteTilesToVram(GRAPHICS_SUB_ENGINE | GRAPHICS_OBJ, picture->pixels, offset, picture->size, 0);

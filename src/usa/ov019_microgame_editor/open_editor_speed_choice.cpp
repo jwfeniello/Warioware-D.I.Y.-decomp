@@ -7,7 +7,7 @@ typedef unsigned char u8;
 extern "C" {
 int ReadRuleBits(const void *bits, int start, int width),
     ReadSignedRuleBits(const void *bits, int start, int width);
-void ShowSlidingEditorControl_022032e4(MicrogameEditor *, EditorPanel *, int reverse, int horizontal),
+void SlideEditorPanelIn(MicrogameEditor *, EditorPanel *, int reverse, int horizontal),
     ShowEditorQuestionButtons(MicrogameEditor *);
 void StartEditorObjectMotionPreview(MicrogameEditor *), ShowSetupStagePreview(MicrogameEditor *);
 void ShowRulePreviewPage(MicrogameEditor *), DrawSpeedButtonLabels(MicrogameEditor *),
@@ -63,7 +63,7 @@ extern "C" void OpenEditorSpeedChoice(MicrogameEditor *editor, int refresh) {
     editor->areaBottom =
         ReadSignedRuleBits(ACTION(editor), 45, 10);
   }
-  ShowSlidingEditorControl_022032e4(editor, &editor->speedPanel, refresh, 1);
+  SlideEditorPanelIn(editor, &editor->speedPanel, refresh, 1);
   PlaceDisplayObjectAt(&editor->SPEED_CURSOR, &editor->speedButtons[editor->chosenSpeed]);
   if (editor->state.current == EDITOR_ROAM_SPEED) {
     editor->runtime.objects[editor->object].motion = 3;

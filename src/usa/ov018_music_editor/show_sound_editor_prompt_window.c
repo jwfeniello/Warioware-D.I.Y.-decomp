@@ -46,7 +46,7 @@ void ShowSoundEditorPromptWindow(NoteEditor *editor, MusicWidget *button) {
         if (editor->toolGroup.selected != NOTE_TOOL_MICROPHONE) {
             LoadUpperScoreBackground(editor);
         }
-        SetSoundEditorPanelFlags_021e6f48(editor, 1);
+        SetSoundEditorPanelFlags(editor, 1);
         SetControlVisibility(&editor->widgets44D4[3], 0);
     }
 }

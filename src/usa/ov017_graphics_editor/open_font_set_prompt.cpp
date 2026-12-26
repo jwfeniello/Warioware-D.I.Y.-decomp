@@ -31,7 +31,7 @@ static inline MemberCallbackRecord panelCallback(int index) {
 extern "C" void OpenFontSetPrompt(GraphicsEditor *editor,
                                                             GraphicsWidget *control) {
   ApplyGraphicsSelection((u8 *)editor);
-  FinishGraphicsToolStep_021f4ea4((u8 *)editor);
+  FinishGraphicsToolStep((u8 *)editor);
   editor->toolStep = 0;
   ShowButtonStateAndPlaySound((u8 *)editor, (u8 *)control, 0, editor->fontSet * 2 + 1, 0);
   ShowButtonHint(editor, &editor->fontWidgets[editor->fontSet],

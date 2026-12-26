@@ -11,7 +11,7 @@ int DestructMotion(void *);
 int DestructSprite(void *);
 void * DestructImageBuffer(void *);
 void * DestructSceneBase(void *, void *);
-void OperatorDelete_02002878(void *);
+void OperatorDelete(void *);
 void __cxa_vec_cleanup(void *, int, int, void *);
 void ReleaseMessageBoardResources(MessageBoard *);
 
@@ -64,6 +64,6 @@ MessageBoard * DeleteMessageBoard(MessageBoard *board) {
     DestructDisplayContainer(&board->backList);
     __cxa_vec_cleanup(board->titleImages, BOARD_THREADS, sizeof(CanvasSurface), DestructImageBuffer);
     DestructSceneBase(board, &target_021e1cec);
-    OperatorDelete_02002878(board);
+    OperatorDelete(board);
     return board;
 }

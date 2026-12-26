@@ -19,7 +19,7 @@ extern "C" void StartLoneTargetMotion(StaffRoll *scene, int i) {
   else if (section < 13)
     scene->lone.motion = STAFF_LONE_BOUNCE;
   else
-    scene->lone.motion = RandomRangeInclusive_01ff80b4(gRandom, STAFF_LONE_BOUNCE, STAFF_LONE_JUMP);
+    scene->lone.motion = RandomRangeInclusiveCopy(gRandom, STAFF_LONE_BOUNCE, STAFF_LONE_JUMP);
   if (target->kind == STAFF_KIND_GUARDED) {
     scene->lone.motion = STAFF_LONE_STILL;
     scene->guardedSection = 1;
@@ -36,7 +36,7 @@ extern "C" void StartLoneTargetMotion(StaffRoll *scene, int i) {
     scene->lone.y = target->y << 12;
     scene->lone.vx = 0;
     scene->lone.vy = 0;
-    switch (RandomRangeInclusive_01ff80b4(gRandom, 0, 3)) {
+    switch (RandomRangeInclusiveCopy(gRandom, 0, 3)) {
     case 0:
       scene->lone.vx = STAFF_LONE_SPEED;
       break;
@@ -54,7 +54,7 @@ extern "C" void StartLoneTargetMotion(StaffRoll *scene, int i) {
   case STAFF_LONE_BOUNCE_ANGLE: {
     scene->lone.x = target->x << 12;
     scene->lone.y = target->y << 12;
-    int angle = RandomRangeInclusive_01ff80b4(gRandom, 0, 0xFFFF);
+    int angle = RandomRangeInclusiveCopy(gRandom, 0, 0xFFFF);
     int index = (angle >> 4) * 2; /* FX_SinCosTable_: sine, cosine pairs */
     scene->lone.vx = FX_SinCosTable_[index + 1] * 3;
     scene->lone.vy = FX_SinCosTable_[index] * 3;
@@ -63,8 +63,8 @@ extern "C" void StartLoneTargetMotion(StaffRoll *scene, int i) {
   case STAFF_LONE_WANDER:
     scene->lone.x = target->x << 12;
     scene->lone.y = target->y << 12;
-    scene->lone.angle = RandomRangeInclusive_01ff80b4(gRandom, 0, 0xFFFF);
-    scene->lone.turn = RandomRangeInclusive_01ff80b4(gRandom, -128, 128);
+    scene->lone.angle = RandomRangeInclusiveCopy(gRandom, 0, 0xFFFF);
+    scene->lone.turn = RandomRangeInclusiveCopy(gRandom, -128, 128);
     break;
   case STAFF_LONE_JUMP:
     scene->lone.x = target->x << 12;

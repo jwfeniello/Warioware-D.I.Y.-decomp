@@ -10,16 +10,16 @@ typedef int s32;
 extern u32 DestructMicrogameRuntimeScene(void *object, u32 arg1, u32 arg2, u32 arg3);
 extern u32 DestructMicrogameRuntimeSceneDeleting(void *object, u32 arg1, u32 arg2, u32 arg3);
 extern u32 StartPlayScene(void *object, u32 arg1, u32 arg2, u32 arg3);
-extern u32 RunSceneControls_021df210(void *object, u32 arg1, u32 arg2, u32 arg3);
-extern u32 DrawSceneControls_021df23c(void *object, u32 arg1, u32 arg2, u32 arg3);
+extern u32 RunMicrogamePlayControls(void *object, u32 arg1, u32 arg2, u32 arg3);
+extern u32 DrawMicrogamePlayControls(void *object, u32 arg1, u32 arg2, u32 arg3);
 extern u32 DestructMonaStage(void *object, u32 arg1, u32 arg2, u32 arg3);
 extern u32 DeletingDestructMonaStage(void *object, u32 arg1, u32 arg2, u32 arg3);
 
-u32 Thunk_DestructMicrogameRuntimeSceneDeleting_021ed29c(void *object, u32 arg1, u32 arg2, u32 arg3) {
+u32 Thunk_DestructMicrogameRuntimeSceneDeleting_ov021(void *object, u32 arg1, u32 arg2, u32 arg3) {
     return DestructMicrogameRuntimeSceneDeleting(ADJUSTED(object, -3), arg1, arg2, arg3);
 }
 
-u32 Thunk_DestructMicrogameRuntimeScene_021ed2ac(void *object, u32 arg1, u32 arg2, u32 arg3) {
+u32 Thunk_DestructMicrogameRuntimeScene_ov021(void *object, u32 arg1, u32 arg2, u32 arg3) {
     return DestructMicrogameRuntimeScene(ADJUSTED(object, -3), arg1, arg2, arg3);
 }
 
@@ -27,15 +27,15 @@ u32 Thunk_DeletingDestructMonaStage(void *object, u32 arg1, u32 arg2, u32 arg3) 
     return DeletingDestructMonaStage(ADJUSTED(object, -3), arg1, arg2, arg3);
 }
 
-u32 Thunk_DrawSceneControls_021ed2ec(void *object, u32 arg1, u32 arg2, u32 arg3) {
-    return DrawSceneControls_021df23c(ADJUSTED(object, -8), arg1, arg2, arg3);
+u32 Thunk_DrawMicrogamePlayControls_ov021(void *object, u32 arg1, u32 arg2, u32 arg3) {
+    return DrawMicrogamePlayControls(ADJUSTED(object, -8), arg1, arg2, arg3);
 }
 
-u32 Thunk_RunSceneControls_021ed2fc(void *object, u32 arg1, u32 arg2, u32 arg3) {
-    return RunSceneControls_021df210(ADJUSTED(object, -6), arg1, arg2, arg3);
+u32 Thunk_RunMicrogamePlayControls_ov021(void *object, u32 arg1, u32 arg2, u32 arg3) {
+    return RunMicrogamePlayControls(ADJUSTED(object, -6), arg1, arg2, arg3);
 }
 
-u32 Thunk_StartPlayScene_021ed30c(void *object, u32 arg1, u32 arg2, u32 arg3) {
+u32 Thunk_StartPlayScene_ov021(void *object, u32 arg1, u32 arg2, u32 arg3) {
     return StartPlayScene(ADJUSTED(object, -4), arg1, arg2, arg3);
 }
 

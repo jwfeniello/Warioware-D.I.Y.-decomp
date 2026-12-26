@@ -9,12 +9,12 @@ void SetSpriteAnimationIndex(unsigned char *, short);
  * new random speed and look. The faster ones get the last animation of
  * the look's three, the reverse of InitFallingSceneParticles. */
 extern "C" void ResetFallingSceneParticle(StaffRoll *scene, int i) {
-  scene->fallers[i].x = RandomRangeInclusive_01ff80b4(gRandom, STAFF_FX(8), STAFF_FX(248));
+  scene->fallers[i].x = RandomRangeInclusiveCopy(gRandom, STAFF_FX(8), STAFF_FX(248));
   scene->fallers[i].y = STAFF_FX(-8);
-  int speed = RandomRangeInclusive_01ff80b4(gRandom, STAFF_FX(1), STAFF_FX(5));
+  int speed = RandomRangeInclusiveCopy(gRandom, STAFF_FX(1), STAFF_FX(5));
   scene->fallers[i].dx = 0;
   scene->fallers[i].dy = speed;
-  int look = RandomRangeInclusive_01ff80b4(gRandom, 0, 1);
+  int look = RandomRangeInclusiveCopy(gRandom, 0, 1);
   if (speed > STAFF_FX(3))
     SetSpriteAnimationIndex(STAFF_SPRITES(scene->fallerSprites)[i].image, look * 3 + STAFF_ANIM_FALLER + 2);
   else if (speed > STAFF_FX(2))

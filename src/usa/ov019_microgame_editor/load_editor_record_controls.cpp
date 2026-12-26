@@ -10,7 +10,7 @@ int ReadRuleBits(const void *bits, int start, int width),
     ReadSignedRuleBits(const void *bits, int start, int width),
     IsObjectRuleSlotUsed(u8 *game, int object, int rule);
 void SetEditorWideMaps(MicrogameEditor *),
-    ShowSlidingEditorControl_02203498(MicrogameEditor *, EditorPanel *, int reverse, int horizontal),
+    SlideRulePanelIn(MicrogameEditor *, EditorPanel *, int reverse, int horizontal),
     ShowObjectInfoPanel(MicrogameEditor *),
     LoadEditorBackgrounds(MicrogameEditor *, int),
     DrawObjectRuleList(MicrogameEditor *),
@@ -71,7 +71,7 @@ extern "C" void LoadEditorRecordControls(MicrogameEditor *editor, int refresh) {
   SetEditorWideMaps(editor);
   SetControlVisibility(&editor->RULE_CURSOR, 1);
   PlaceDisplayObjectAt(&editor->RULE_CURSOR, &editor->ruleButtons[editor->rule]);
-  ShowSlidingEditorControl_02203498(editor, &editor->rulePanel, refresh, 1);
+  SlideRulePanelIn(editor, &editor->rulePanel, refresh, 1);
   if (GetDisplayObjectX(&editor->objectInfoPanel) == 256)
     ShowObjectInfoPanel(editor);
   SetMotionReverse(&editor->TOOLBAR(2), 1);

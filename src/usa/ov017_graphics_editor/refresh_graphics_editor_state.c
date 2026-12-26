@@ -13,7 +13,7 @@ extern u8 gScreens[];
 #define SCREEN_SETTINGS_114 0x114 /* a word of the main screen's settings; meaning unknown */
 void SetEntryAnimationIfChanged(void *, s32, s32);
 void SetGraphicsEditorControlsFlag(GraphicsEditor *, s32);
-void DrawGraphicsEditorBrushPanel_021f33b0(GraphicsEditor *);
+void DrawGraphicsEditorBrushPanel(GraphicsEditor *);
 
 /* Clears the controls flag (SetGraphicsEditorControlsFlag), shows or hides
  * the brush panel as brushPanelSetting says, clears word 0x114 of the
@@ -21,7 +21,7 @@ void DrawGraphicsEditorBrushPanel_021f33b0(GraphicsEditor *);
 void RefreshGraphicsEditorState(GraphicsEditor *editor) {
     SetGraphicsEditorControlsFlag(editor, 0);
     editor->brushPanelShown = editor->brushPanelSetting;
-    DrawGraphicsEditorBrushPanel_021f33b0(editor);
+    DrawGraphicsEditorBrushPanel(editor);
     SCREEN_SETTINGS_WORD(SCREEN_SETTINGS_114) = 0;
     if (editor->flag1CDCF == 0) {
         return;

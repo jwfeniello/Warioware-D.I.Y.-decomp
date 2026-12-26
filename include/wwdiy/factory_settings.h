@@ -167,7 +167,7 @@ enum FactoryEraseResult {
 #define FACTORY_SAVE_NAME 0x3B         /* SaveRecord.playerName[19]: the name */
 /* Offsets from gSaveRecord2000 (gSaveManager + SAVE_RECORD_2000, wwdiy/save.h): */
 #define FACTORY_SAVE_PROGRESS_8 (0x2B24 - SAVE_RECORD_2000) /* progressFlags[8]: 0 hides item 5;
-                                                               * LeaveFactoryForMode32 moves 1 to 2 */
+                                                               * LeaveFactoryForStaffRoll moves 1 to 2 */
 #define FACTORY_SAVE_FLAGS (0x2B2C - SAVE_RECORD_2000)      /* flags: SAVE_FLAG_SOUND_MODE */
 #define FACTORY_SAVE_UNLOCK_0 (0x2C31 - SAVE_RECORD_2000)   /* medalState[0]: 0 hides the name item */
 

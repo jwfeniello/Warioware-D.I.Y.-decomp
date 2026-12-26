@@ -14,7 +14,7 @@ extern s32 IsPatternInUse(MusicSong *, s32);
 extern s32 HasBlankPatternSlot(ArrangementScene *);
 extern MusicSong *gMusicSong;
 extern u8 gSongSettingsLayout[]; /* layout records of songSettings */
-extern void RefreshArrangementBarControls_021f3af0(ArrangementScene *);
+extern void RefreshArrangementBarControls(ArrangementScene *);
 extern void RefreshArrangementStripPositions(ArrangementScene *);
 extern void MoveArrangementPlaybackToSlot(ArrangementScene *, u32);
 extern void SetArrangementButtonsEnabled(ArrangementScene *, s32);
@@ -198,6 +198,6 @@ void SetArrangementMode(ArrangementScene *scene, u32 mode)
     }
     scene->songSettings[1].flags = scene->songSettings[1].flags & ~FLAG_OFF;
   }
-  RefreshArrangementBarControls_021f3af0(scene);
+  RefreshArrangementBarControls(scene);
   RefreshArrangementStripPositions(scene);
 }

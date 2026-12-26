@@ -1,0 +1,203 @@
+typedef unsigned int u32;
+typedef int s32;
+typedef unsigned char u8;
+#include "wwdiy/graphics_editor.h"
+#include "wwdiy/decls/itcm.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_game_systems.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_lib_c_runtime.h"
+#include "wwdiy/decls/main_menu_ui.h"
+#include "wwdiy/decls/main_system.h"
+#include "wwdiy/decls/ov017_graphics_editor.h"
+
+/* Member destructors. Those passed to __cxa_vec_cleanup(array, count, size,
+ * destructor) are declared a second time under their plain link name. */
+extern "C" void *target_02012908(...);        /* DestructDisplayContainer */
+extern "C" s32 target_02012898_a1(GraphicsWidget *); /* DestructSprite */
+extern "C" s32 DestructDisplayButton(...);
+extern "C" u32 *target_01ff81fc(...);          /* DestructImageBuffer */
+extern "C" u32 *target_02012b0c_a1(GraphicsCanvas *); /* DestructBitmapData */
+extern "C" s32 gGraphicsEditTarget; /* enum GraphicsEditTarget */
+extern "C" u8 target_02202c28[]; /* passed to DestructSceneBase */
+/* The same functions under their plain link names. Not used here: the
+ * native port build turns each alias (target_..._aN) into its plain name
+ * and drops the alias declarations, so the calls need these. */
+/* __cxa_vec_cleanup, variadic: the destructors passed to it have different types. */
+extern "C" void target_020b6020(...);
+extern "C" u32 *target_02008c44(GraphicsImageC *); /* DestructTilemap */
+extern "C" u32 *target_02012a18(GraphicsButtonGroup *); /* DestructRadioButtonContainer */
+extern "C" s32 target_02005b70(GraphicsSound *); /* DestructSoundPlayer */
+extern "C" s32 target_0200274c(void *); /* FreeHeapLocked */
+extern "C" s32 target_0200cd04(void *); /* DestructMotion */
+extern "C" void *target_0203553c(void *, void *); /* DestructSceneBase */
+extern "C" u32 *target_02046c20(void *); /* DestructEventProc */
+extern "C" void **target_02045da8(void *); /* DestructMask */
+extern "C" void target_021f61d4(GraphicsEditor *); /* SaveOwnPatternsAndStamps */
+extern "C" void SaveOwnPatternsAndStamps(GraphicsEditor *);
+
+/* The message bank object (021a2760); method_0200c390 unloads a bank. */
+struct Object_021a2760 {
+    void method_0200c390(s32);
+};
+extern "C" Object_021a2760 gMessageBank;
+
+/* Frees a heap block and clears the pointer. */
+#define FREE_BLOCK(field) \
+  if ((field) != 0) { \
+    FreeHeapLocked(field); \
+    (field) = 0; \
+  }
+
+/* Destructor of the paint screen: installs the class's vtables, saves the
+ * record, frees the heap blocks, unloads message banks 0xE and 0xF (and
+ * 0x34, 0x35 for edit targets 3-5), then destroys every member in reverse
+ * order and the scene base. */
+extern "C" void * DestructGraphicsEditorScene(GraphicsEditor *editor)
+{
+  void *block;
+  int i;
+
+  editor->vtable = vtable_CGTGEditor_02203358;
+  editor->vtable23E5C = vtable_CGTGEditor_02203428;
+  editor->vtable38 = vtable_CGTGEditor;
+  SaveOwnPatternsAndStamps(editor);
+  FREE_BLOCK(editor->heap24C8);
+  FREE_BLOCK(editor->heap24CC);
+  FREE_BLOCK(editor->heap24D8);
+  FREE_BLOCK(editor->heap24DC);
+  FREE_BLOCK(editor->heap24E8);
+  FREE_BLOCK(editor->heap24EC);
+  i = 0;
+  do {
+    block = editor->fontFiles[i];
+    if (block != 0) {
+      FreeHeapLocked(block);
+      editor->fontFiles[i] = 0;
+    }
+    i = i + 1;
+  } while (i < 3);
+  FREE_BLOCK(editor->loadedRecord);
+  FREE_BLOCK(editor->patternData);
+  FREE_BLOCK(editor->stampData);
+  gMessageBank.method_0200c390((s32)(0xe));
+  gMessageBank.method_0200c390((s32)(0xf));
+  /* Edit targets 3-5 (IsSceneModeInRange3To5) also loaded banks 0x34 and 0x35. */
+  if (gGraphicsEditTarget - 3U <= 2) {
+    gMessageBank.method_0200c390((s32)(0x34));
+    gMessageBank.method_0200c390((s32)(0x35));
+  }
+  __cxa_vec_cleanup(editor->frameBackups, 4, 0x80, DestructBitmapData);
+  __cxa_vec_cleanup(editor->loadedFrames, 4, 0x80, DestructBitmapData);
+  target_02012b0c_a1(&editor->backgroundUnderObject);
+  __cxa_vec_cleanup(editor->framesWithoutSelection, 4, 0x80, DestructBitmapData);
+  target_02012b0c_a1(&editor->backgroundCanvas);
+  __cxa_vec_cleanup(editor->subCanvas, 4, 0x80, DestructBitmapData);
+  __cxa_vec_cleanup(editor->mainCanvas, 4, 0x80, DestructBitmapData);
+  __cxa_vec_cleanup(editor->canvas, 8, 0x80, DestructBitmapData);
+  __cxa_vec_cleanup(editor->sweepWidgets, 2, 0x170, DestructSprite);
+  target_02012898_a1(&editor->toolCursors[4]);
+  target_02012898_a1(&editor->toolCursors[3]);
+  target_02012898_a1(&editor->toolCursors[2]);
+  target_02012898_a1(&editor->toolCursors[1]);
+  target_02012898_a1(&editor->toolCursors[0]);
+  DestructEventProc(editor->textPanel);
+  target_02012898_a1(&editor->widget1BF04);
+  DestructSoundPlayer(&editor->fadeSound);
+  DestructMotion(editor->fadeMotion);
+  DestructMask(editor->canvasControl.object);
+  DestructSoundPlayer(&editor->canvasControl.sound);
+  DestructMotion(editor->canvasControl.motion);
+  target_02012898_a1(&editor->widget1B800);
+  __cxa_vec_cleanup(editor->widgets1B240, 4, 0x170, DestructSprite);
+  __cxa_vec_cleanup(editor->widgets1AC80, 4, 0x170, DestructSprite);
+  __cxa_vec_cleanup(editor->pickerFrames, 4, 0x170, DestructSprite);
+  __cxa_vec_cleanup(editor->widgets1A100, 4, 0x170, DestructSprite);
+  __cxa_vec_cleanup(editor->pickerFrameSlots, 4, 0xd8, target_02012908);
+  DestructDisplayContainer(&editor->pickerFramePanel);
+  target_02012898_a1(&editor->widget19B58);
+  __cxa_vec_cleanup(editor->widgets19598, 4, 0x170, DestructSprite);
+  __cxa_vec_cleanup(editor->widgets18FD8, 4, 0x170, DestructSprite);
+  __cxa_vec_cleanup(editor->framePreviewSprites, 4, 0x170, DestructSprite);
+  __cxa_vec_cleanup(editor->widgets18458, 4, 0x170, DestructSprite);
+  __cxa_vec_cleanup(editor->lists180F8, 4, 0xd8, target_02012908);
+  DestructDisplayContainer(&editor->pickerAnimationPanel);
+  __cxa_vec_cleanup(editor->pickerWidgets, 0x25, 0x170, DestructSprite);
+  DestructDisplayContainer(&editor->pickerList);
+  __cxa_vec_cleanup(editor->speedWidgets, 7, 0x170, DestructSprite);
+  DestructDisplayContainer(&editor->speedList);
+  __cxa_vec_cleanup(editor->fontWidgets, 9, 0x170, DestructSprite);
+  DestructDisplayContainer(&editor->fontList);
+  __cxa_vec_cleanup(editor->textColorWidgets, 0xf, 0x170, DestructSprite);
+  DestructDisplayContainer(&editor->textColorList);
+  __cxa_vec_cleanup(editor->subPanelWidgets, 3, 0x170, DestructSprite);
+  DestructDisplayContainer(&editor->subPanelList);
+  target_02012898_a1(&editor->playerWidgets[PLAYER_CURSOR]);
+  target_02012898_a1(&editor->playerWidgets[PLAYER_EDITED_MARK]);
+  target_02012898_a1(&editor->playerWidgets[PLAYER_PLAYING]);
+  target_02012898_a1(&editor->playerWidgets[PLAYER_SPEED]);
+  __cxa_vec_cleanup(editor->playerNumbers, 4, 0x170, DestructSprite);
+  __cxa_vec_cleanup(editor->frameNumbers, 4, 0x170, DestructSprite);
+  __cxa_vec_cleanup(editor->frameBorders, 4, 0x170, DestructSprite);
+  __cxa_vec_cleanup(editor->objectFrameSprites, 4, 0x170, DestructSprite);
+  __cxa_vec_cleanup(editor->backdropSprites, 4, 0x170, DestructSprite);
+  __cxa_vec_cleanup(editor->playerFrames, 4, 0xd8, target_02012908);
+  DestructDisplayContainer(&editor->playerList);
+  __cxa_vec_cleanup(editor->slideWidgets, 6, 0x170, DestructSprite);
+  DestructDisplayContainer(&editor->slidePanel);
+  __cxa_vec_cleanup(editor->toolPanel, 9, 0x170, DestructSprite);
+  DestructDisplayContainer(&editor->toolPanelList);
+  __cxa_vec_cleanup(editor->frameWidgets, 0x12, 0x170, DestructSprite);
+  DestructDisplayContainer(&editor->frameList);
+  __cxa_vec_cleanup(editor->buttons, 0x20, 0x170, DestructSprite);
+  DestructDisplayContainer(&editor->buttonList);
+  target_02012898_a1(&editor->pageItemMark);
+  __cxa_vec_cleanup(editor->pageItemButtons, 0xb, 0x174, DestructDisplayButton);
+  DestructRadioButtonContainer(&editor->pageItemGroup);
+  target_02012898_a1(&editor->colorMark);
+  __cxa_vec_cleanup(editor->colorButtons, 0xe, 0x174, DestructDisplayButton);
+  DestructRadioButtonContainer(&editor->colorGroup);
+  __cxa_vec_cleanup(editor->tool9OptionButtons, 5, 0x174, DestructDisplayButton);
+  DestructRadioButtonContainer(&editor->tool9OptionGroup);
+  __cxa_vec_cleanup(editor->selectionOptionButtons, 2, 0x174, DestructDisplayButton);
+  DestructRadioButtonContainer(&editor->selectionOptionGroup);
+  __cxa_vec_cleanup(editor->textOptionButtons, 5, 0x174, DestructDisplayButton);
+  DestructRadioButtonContainer(&editor->textOptionGroup);
+  __cxa_vec_cleanup(editor->stampCategoryButtons, 5, 0x174, DestructDisplayButton);
+  DestructRadioButtonContainer(&editor->stampCategoryGroup);
+  __cxa_vec_cleanup(editor->shapeButtons, 9, 0x174, DestructDisplayButton);
+  DestructRadioButtonContainer(&editor->shapeGroup);
+  __cxa_vec_cleanup(editor->toolButtons, 10, 0x174, DestructDisplayButton);
+  DestructRadioButtonContainer(&editor->toolGroup);
+  DestructSoundPlayer(&editor->arrowScrollSound);
+  DestructSoundPlayer(&editor->canvasScrollSound);
+  DestructSoundPlayer(&editor->strokeSound);
+  DestructSoundPlayer(&editor->toolSound);
+  DestructSoundPlayer(&editor->soundEffects);
+  DestructTilemap(&editor->tilemaps[13]);
+  DestructTilemap(&editor->tilemaps[12]);
+  DestructTilemap(&editor->tilemaps[11]);
+  DestructTilemap(&editor->tilemaps[10]);
+  DestructTilemap(&editor->tilemaps[9]);
+  DestructTilemap(&editor->tilemaps[8]);
+  DestructTilemap(&editor->tilemaps[7]);
+  DestructTilemap(&editor->tilemaps[6]);
+  DestructTilemap(&editor->tilemaps[5]);
+  DestructTilemap(&editor->tilemaps[4]);
+  DestructTilemap(&editor->tilemaps[3]);
+  DestructTilemap(&editor->tilemaps[2]);
+  DestructTilemap(&editor->tilemaps[1]);
+  DestructTilemap(&editor->tilemaps[0]);
+  __cxa_vec_cleanup(editor->pageItemIcons, 0xb, 0x28, target_01ff81fc);
+  __cxa_vec_cleanup(editor->colorIcons, 0xe, 0x28, target_01ff81fc);
+  DestructImageBuffer(&editor->stampImage);
+  DestructImageBuffer(&editor->stampSheet);
+  DestructImageBuffer(&editor->objectBackdrop);
+  DestructImageBuffer(&editor->promptImage);
+  DestructImageBuffer(&editor->onionSkin);
+  DestructImageBuffer(&editor->glyphSurface);
+  DestructImageBuffer(&editor->images2524[1]);
+  DestructImageBuffer(&editor->images2524[0]);
+  DestructSceneBase(editor, target_02202c28);
+  return editor;
+}

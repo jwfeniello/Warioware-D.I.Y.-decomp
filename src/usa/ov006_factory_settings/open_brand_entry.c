@@ -62,7 +62,7 @@ void OpenBrandEntry(FactoryScene *scene) {
     SetMessageWindowText(scene->base.messageWindow, (int) GetMessageString(gMessageBank, FACTORY_MSG_BRAND_HELP));
     ShowFactoryKeyboard(scene);
     SetKeyboardText(&scene->keyboard, scene->brand);
-    scene->keyboard.randomText = PickRandomMessageFromBank55;
+    scene->keyboard.randomText = PickRandomBrandName;
     DrawBrandLabels(scene, scene->brand);
     StartDisplayFade(&scene->fade, FACTORY_FADE_IN, FACTORY_FADE_COLOR, 1, 1U);
     scene->fade.done = gNoCallback;

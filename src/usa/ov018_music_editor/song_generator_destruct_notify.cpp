@@ -58,7 +58,7 @@ extern "C" SongGeneratorPanel *DeletingDestructSongGenerator(SongGeneratorPanel 
   DestructDisplayContainer(panel->prompt);
   DestructTilemap(panel->tilemap);
   DestructDisplayContainerBase(panel);
-  OperatorDelete_02002878(panel);
+  OperatorDelete(panel);
   return panel;
 }
 

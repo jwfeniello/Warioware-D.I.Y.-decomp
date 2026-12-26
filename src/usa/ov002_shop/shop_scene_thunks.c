@@ -11,14 +11,14 @@ extern u32 DestructShopScene(void *object, u32 arg1, u32 arg2, u32 arg3);
 extern u32 DeletingDestructShopScene(void *object, u32 arg1, u32 arg2, u32 arg3);
 extern u32 StartShopScene(void *object, u32 arg1, u32 arg2, u32 arg3);
 extern u32 UpdateShopFrame(void *object, u32 arg1, u32 arg2, u32 arg3);
-extern u32 DrawSceneControls_021dff70(void *object, u32 arg1, u32 arg2, u32 arg3);
+extern u32 DrawShopControls(void *object, u32 arg1, u32 arg2, u32 arg3);
 
 u32 Thunk_DeletingDestructShopScene(void *object, u32 arg1, u32 arg2, u32 arg3) {
     return DeletingDestructShopScene(ADJUSTED(object, -3), arg1, arg2, arg3);
 }
 
-u32 Thunk_DrawSceneControls_021ed1ec(void *object, u32 arg1, u32 arg2, u32 arg3) {
-    return DrawSceneControls_021dff70(ADJUSTED(object, -8), arg1, arg2, arg3);
+u32 Thunk_DrawShopControls(void *object, u32 arg1, u32 arg2, u32 arg3) {
+    return DrawShopControls(ADJUSTED(object, -8), arg1, arg2, arg3);
 }
 
 u32 Thunk_UpdateShopFrame(void *object, u32 arg1, u32 arg2, u32 arg3) {

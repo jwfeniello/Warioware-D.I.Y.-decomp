@@ -1,7 +1,7 @@
 #include "wwdiy/multiplayer_calls.h"
 
 extern "C" {
-void FreeChannelBuffers_0201a950(MpSRMgr *manager), ResetPacketRing(MpSRMgr *manager);
+void FreeChannelBuffers(MpSRMgr *manager), ResetPacketRing(MpSRMgr *manager);
 unsigned GetMpChildPacketSize(MpSRMgr *), GetMpParentPacketSize(MpSRMgr *);
 }
 /* std::max, as a reference. */
@@ -14,7 +14,7 @@ inline const unsigned &larger(const unsigned &a, const unsigned &b) {
  * packet, with the sender and the size of every slot. */
 extern "C" void AllocMpPacketRing(MpSRMgr *manager) {
   MpMgr *session = gMpMgr;
-  FreeChannelBuffers_0201a950(manager);
+  FreeChannelBuffers(manager);
   manager->packetSlots = session->field24 * session->maxPlayers * 4;
   manager->packetSlotSize = larger(GetMpParentPacketSize(manager), GetMpChildPacketSize(manager));
   manager->packetSlotSize = (manager->packetSlotSize + 3) & ~3u;

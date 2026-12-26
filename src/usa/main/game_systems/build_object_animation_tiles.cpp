@@ -36,7 +36,7 @@ extern "C" void BuildObjectAnimationTiles(MicrogameDisplay *display) {
         int count = GetObjectArtFrameCount(display->game, object, art);
         for (int frame = 0; frame < count; frame++) {
           int block = GetObjectFrameTile(display->game, object, art, frame);
-          u8 *src = GetObjectFrameTiles_02031498(display->game, object, art, frame);
+          u8 *src = GetObjectFrameTiles(display->game, object, art, frame);
           if (artSize == DISPLAY_ART_SIZE_48) {
             COPY_48(0, 0, 0x0, 4);
             COPY_48(1, 0, 0x80, 4);

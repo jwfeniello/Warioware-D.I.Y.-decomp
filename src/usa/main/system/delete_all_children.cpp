@@ -37,10 +37,10 @@ void SwapVectorSizes(unsigned *, unsigned *);
 void SwapVectorData(UpdateChild ***, UpdateChild ***);
 void GetVectorReverseBegin(ReverseIterator *, ChildVector *);
 void MakeReverseIterator(ReverseIterator *, ChildVector *);              /* the reverse end */
-int IteratorNotEqual_020017cc(ReverseIterator *, ReverseIterator *);
+int ReverseIteratorsDiffer(ReverseIterator *, ReverseIterator *);
 UpdateChild **DereferenceReverseIterator(ReverseIterator *);
 void PostIncrementReverseIterator(ReverseIterator *previous, ReverseIterator *, int);
-void DestroyVectorStorage_02001dd4(ChildVector *);
+void FreePointerVectorStorageCopy(ChildVector *);
 }
 
 #pragma always_inline on
@@ -109,7 +109,7 @@ static inline void Swap(ChildVector *a, ChildVector *b) {
 extern "C" void DeleteAllChildren(Composite *object) {
     ReverseIterator cursor, previous, end;
     for (GetVectorReverseBegin(&cursor, &object->children);
-         MakeReverseIterator(&end, &object->children), IteratorNotEqual_020017cc(&cursor, &end);
+         MakeReverseIterator(&end, &object->children), ReverseIteratorsDiffer(&cursor, &end);
          PostIncrementReverseIterator(&previous, &cursor, 0)) {
         UpdateChild *child = *DereferenceReverseIterator(&cursor);
         if (child != 0)
@@ -121,5 +121,5 @@ extern "C" void DeleteAllChildren(Composite *object) {
     Construct(&copy);
     CopyChildren(&copy, &object->children);
     Swap(&copy, &object->children);
-    DestroyVectorStorage_02001dd4(&copy);
+    FreePointerVectorStorageCopy(&copy);
 }

@@ -27,7 +27,7 @@ void ShowFrameResizePromptMsg0D(GraphicsObjectMenu *menu) {
 }
 
 /* Message 0x100011. */
-void ShowFrameResizePromptMsg11(GraphicsObjectMenu *menu) {
+void ShowObjectPlacePrompt(GraphicsObjectMenu *menu) {
     DrawPromptText(menu, &menu->promptImage, GetMessageString(gMessageBank, 0x100011));
     GRAPHICS_SET_ACTIVE(menu->controlC84, 1);
     MapTitleTextToMainBg2(menu);
@@ -48,14 +48,14 @@ void ShowAnimationCopyDestPrompt(GraphicsObjectMenu *menu) {
 }
 
 /* Message 0x100010. */
-void ShowFramePromptText_021fdbf4(GraphicsObjectMenu *menu) {
+void ShowObjectNamePrompt(GraphicsObjectMenu *menu) {
     DrawPromptText(menu, &menu->promptImage, GetMessageString(gMessageBank, 0x100010));
     GRAPHICS_SET_ACTIVE(menu->controlC84, 1);
     MapTitleTextToMainBg2(menu);
 }
 
 /* Message 0x10000E when `which` is set, else 0x10000F. */
-void ShowFramePromptText_021fdc40(GraphicsObjectMenu *menu, s32 which) {
+void ShowArtNamePrompt(GraphicsObjectMenu *menu, s32 which) {
     s32 message;
 
     if (which != 0) {

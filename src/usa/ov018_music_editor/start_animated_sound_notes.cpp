@@ -39,14 +39,14 @@ extern "C" void StartAnimatedSoundNotes(NoteEditor *editor) {
   SetControlVisibility(&editor->keyList, 0);
   SetControlVisibility(&editor->flyingNotesList, 1);
   for (int i = 0; i < FLYING_SPRITES; ++i) {
-    int delay = RandomRangeInclusive_01ff80b4(gRandom, -10, 10);
+    int delay = RandomRangeInclusiveCopy(gRandom, -10, 10);
     short x = AverageMicrogameRandomRange(gRandom, 60, 180, 3);
     short y = AverageMicrogameRandomRange(gRandom, 24, 144, 3);
     /* Indexed directly, before w is taken: w->x compiles differently. */
     editor->flyingNotes[i].x = 0;
     editor->flyingNotes[i].y = 0;
     MusicWidget *w = &editor->flyingNotes[i];
-    SetSpriteAnimationIndex(w->image, RandomRangeInclusive_01ff80b4(gRandom, 0, 2) + FLYING_ANIMATION);
+    SetSpriteAnimationIndex(w->image, RandomRangeInclusiveCopy(gRandom, 0, 2) + FLYING_ANIMATION);
     ClearMotion(w->motion);
     PushShownMotionKeyframe(w->motion, 0, -1, x, y, 1);
     PushShownMotionKeyframe(w->motion, delay + 25, 376, x, y, 5);

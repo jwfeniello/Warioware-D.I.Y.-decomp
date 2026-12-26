@@ -23,7 +23,7 @@ void ov014_021dfdac_usa_m2c(ComicHome *home, MenuSprite *button) {
 }
 
 /* Virtual slot 12 of the scene: releases what the setup loaded. */
-void CallReleaseSceneResources_021dfc24(ComicHome *home) {
+void CallReleaseComicHomeResources(ComicHome *home) {
     ReleaseComicHomeResources(home);
 }
 

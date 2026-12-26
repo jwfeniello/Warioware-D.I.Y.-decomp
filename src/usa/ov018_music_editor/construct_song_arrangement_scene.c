@@ -19,7 +19,7 @@ s32 ConstructSceneBase();
 s32 ConstructMask();
 s32 ConstructEventProc();
 s32 __cxa_vec_ctor();
-s32 ConstructSoundMenuControl_021de6f0();
+s32 ConstructSoundMenuControl();
 extern void *target_021a2c20;
 extern u8 target_0220a600[];
 extern MusicSong *gMusicSong;
@@ -45,7 +45,7 @@ ArrangementScene *ConstructSongArrangementScene(ArrangementScene *scene) {
     __cxa_vec_ctor(scene->trackSounds, MUSIC_MELODIC_TRACKS, 8, ConstructSoundPlayer, DestructSoundPlayer);
     ConstructSoundPlayer(&scene->trackSounds[MUSIC_RHYTHM_TRACK]);
     ConstructSoundPlayer(&scene->soundEffects);
-    ConstructSoundMenuControl_021de6f0(&scene->picker);
+    ConstructSoundMenuControl(&scene->picker);
     ConstructDisplayContainerB(&scene->listA834);
     __cxa_vec_ctor(scene->widgetsA90C, 4, 0x170, ConstructSpriteB, DestructSprite);
     ConstructDisplayContainerB(&scene->songSettingsList);

@@ -12,7 +12,7 @@ typedef unsigned char u8;
 extern s32 str_Menu_GTG_ov017;
 extern s32 str_GTGEODir0_NCGR;
 extern u8 gSound[]; /* sound system state, probably */
-s32 FinishGraphicsToolStep_021f4ea4(GraphicsEditor *);
+s32 FinishGraphicsToolStep(GraphicsEditor *);
 void SetRomDirectory(void *);
 void ApplyGraphicsEditorToolMode(GraphicsEditor *);
 void RefreshEditorControls(GraphicsEditor *);
@@ -36,7 +36,7 @@ void CancelGraphicsSubTool(GraphicsEditor *editor, s32 button) {
 
     ShowButtonStateAndPlaySound(editor, (void *) button, 0U, 1, 0);
     ApplyGraphicsSelection(editor);
-    FinishGraphicsToolStep_021f4ea4(editor);
+    FinishGraphicsToolStep(editor);
     editor->toolStep = 0;
     tool = editor->toolGroup.selected;
     /* Written with an empty branch: "tool == STAMP || tool == TEXT" compiles

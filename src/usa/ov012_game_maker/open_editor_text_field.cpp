@@ -85,7 +85,7 @@ extern "C" void OpenEditorTextField(MicrogameMaker *scene) {
   MemberCallbackRecord cb2 = gMakerCallbacks[CALLBACK_TEXT_CHANGE];
   cb2.encodedThisAdjustment -= SCENE_CALLBACK_ADJUST;
   *(MemberCallbackRecord *)&scene->textEditor.onChange = cb2;
-  *(void (**)())&scene->textEditor.randomText = PickRandomMessageFromBank29;
+  *(void (**)())&scene->textEditor.randomText = PickRandomGameTitle;
   JumpObjectMotionToForwardEnd((u8 *)&scene->textEditor.okButton);
   JumpObjectMotionToForwardEnd((u8 *)&scene->textEditor.cancelButton);
   JumpObjectMotionToForwardEnd((u8 *)&scene->textEditor.randomButton);

@@ -109,7 +109,7 @@ void ShowBoardLists(CenterScene *scene, int shown)
 }
 
 /* An empty step. */
-void DoNothing_021fc8e8(void)
+void CenterStep582_Wait(void)
 {
 }
 
@@ -138,7 +138,7 @@ void OnShelfLoaded(CenterScene *scene)
 }
 
 /* An empty step. */
-void DoNothing_021fd1dc(void)
+void CenterStep186_Wait(void)
 {
 }
 

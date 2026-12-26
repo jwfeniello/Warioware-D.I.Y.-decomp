@@ -7,7 +7,7 @@ extern "C" {
  * and sets bit 3, the destructor does the opposite. */
 extern u8 vtable_CRRoom_021e55d4[], vtable_CRRoom_021e56a4[], vtable_CRRoom[],
     gLid[], target_021e545c[];
-RecordPlayer *ShutdownSceneResources_021e009c(RecordPlayer *);
+RecordPlayer *ReleaseRecordRoomResources(RecordPlayer *);
 u8 *__cxa_vec_cleanup(void *, int, int, void (*)(u8 *));
 void DestructImageBuffer(u8 *);
 void DestructSceneBase(RecordPlayer *, u8 *);
@@ -24,7 +24,7 @@ extern "C" RecordPlayer *DestructRecordPlayer(RecordPlayer *player) {
   player->base.vtable = vtable_CRRoom_021e55d4;
   *(u8 **)((u8 *)player + RECORD_PLAYER_VIRTUAL_BASE) = vtable_CRRoom_021e56a4;
   player->base.control.vtable = vtable_CRRoom;
-  ShutdownSceneResources_021e009c(player);
+  ReleaseRecordRoomResources(player);
   gLid[5] &= ~8;
   gLid[5] |= 192;
   __cxa_vec_cleanup(player->cardTitles, RECORD_PLAYLIST_MAX, sizeof(CanvasSurface), DestructImageBuffer);

@@ -13,7 +13,7 @@ extern "C" void ShowTrackSelectionControls(NoteEditor *);
 extern "C" void DrawScoreGridTiles(NoteEditor *);
 extern "C" void RefreshScoreNoteSprites(NoteEditor *);
 extern "C" void PositionOverviewFrame(NoteEditor *);
-extern "C" void UpdateNoteSelectionHighlight_021eaf3c(NoteEditor *);
+extern "C" void UpdateNoteSelectionHighlight(NoteEditor *);
 extern "C" void UpdatePlayheadSprites(NoteEditor *);
 extern "C" void UpdateScorePageButton(NoteEditor *);
 extern "C" void UpdateScoreBlendStep(NoteEditor *);
@@ -54,7 +54,7 @@ extern "C" void ScrollScorePageRight(NoteEditor *editor)
   RefreshReferenceNoteSprites(editor);
   RefreshPatternOverview(editor);
   PositionOverviewFrame(editor);
-  UpdateNoteSelectionHighlight_021eaf3c(editor);
+  UpdateNoteSelectionHighlight(editor);
   if (editor->firstVisibleStep == LAST_FIRST_STEP) {
     UpdateScorePageButton(editor);
     *reinterpret_cast<Callback *>(&editor->callback94) = 0;

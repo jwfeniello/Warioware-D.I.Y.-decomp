@@ -10,7 +10,7 @@ void CallShutdownSceneThread(MicrogamePlay *play) {
 }
 
 /* Scene vtable slot 13: the large routine at 021df314 (not matched). */
-void TailCallLocalFunc_021df25c(MicrogamePlay *play) {
+void ResumeMicrogamePlay(MicrogamePlay *play) {
     InitPlayScene(play);
 }
 

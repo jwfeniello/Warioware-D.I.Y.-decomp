@@ -6,7 +6,7 @@ void QuickSort(DisplayIterator first, DisplayIterator last, int (*compare)(Displ
 void GetChildVectorEnd(DisplayObject ***end, DisplayChildVector *children);
 void ChildVectorRBegin(DisplayReverseIterator *it, DisplayChildVector *children);
 void GetChildrenREnd(DisplayReverseIterator *it, DisplayChildVector *children);
-int IteratorNotEqual_0200ffa0(DisplayReverseIterator *a, DisplayReverseIterator *b);
+int DisplayIteratorsDiffer(DisplayReverseIterator *a, DisplayReverseIterator *b);
 DisplayObject **DereferenceChildReverseIterator(DisplayReverseIterator *it);
 void ChildReverseIteratorPostIncrement(DisplayReverseIterator *previous, DisplayReverseIterator *it, int postfix);
 }
@@ -31,7 +31,7 @@ extern "C" DisplayObject *FindHitChildWidget(DisplayContainer *container, short 
   }
   DisplayReverseIterator previous, end;
   ChildVectorRBegin(&it, &container->children);
-  while ((GetChildrenREnd(&end, &container->children), IteratorNotEqual_0200ffa0(&it, &end))) {
+  while ((GetChildrenREnd(&end, &container->children), DisplayIteratorsDiffer(&it, &end))) {
     if (container->object.flags.locked)
       break;
     if ((*DereferenceChildReverseIterator(&it))->flags.visible &&

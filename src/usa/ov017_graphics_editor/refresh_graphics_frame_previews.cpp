@@ -11,7 +11,7 @@ extern "C" {
 extern int gGraphicsEditObject, gGraphicsEditAnimation, gGraphicsEditFrame;
 int GetObjectSize(u8 *game, int object);
 int GetObjectArtFrameCount(u8 *game, int object, int art);
-u8 *GetObjectFrameTiles_02031498(u8 *game, int object, int art, int frame);
+u8 *GetObjectFrameTiles(u8 *game, int object, int art, int frame);
 void ConstructImageBuffer(CanvasSurface *), DestructImageBuffer(CanvasSurface *);
 void InitObjectFrameCanvas(CanvasSurface *, unsigned size);
 void ReadPackedTileRegion(CanvasSurface *, u8 *packed);
@@ -94,7 +94,7 @@ extern "C" void RefreshGraphicsFramePreviews(GraphicsEditor *editor, bool toBoth
                 WritePackedTileRegion(&canvas, packed);
                 FreeHeapLocked(packed);
             } else {
-                WritePackedTileRegion(&canvas, GetObjectFrameTiles_02031498(EDITED_GAME, gGraphicsEditObject,
+                WritePackedTileRegion(&canvas, GetObjectFrameTiles(EDITED_GAME, gGraphicsEditObject,
                                                                             editor->pickerAnimation, i));
             }
             CopyToVram(GRAPHICS_SUB_ENGINE | GRAPHICS_OBJ, canvas.pixels, tile << 7, canvas.size);

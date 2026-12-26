@@ -10,7 +10,7 @@ extern MemberCallbackRecord gObjectMenuCallbacks[]; /* the object screen's callb
 void SetKeyboardPage(GraphicsTextEditor *, int),
     ResetKeyboardResult(GraphicsTextEditor *),
     SetKeyboardText(GraphicsTextEditor *, u8 *),
-    SetScrollValueBottom_021fb984(GraphicsTextEditor *, int),
+    SetScrollValueBottom(GraphicsTextEditor *, int),
     ShowArtNameScreen(GraphicsObjectMenu *, int);
 u8 *GetObjectArtName(u8 *, int, int); /* the name of an animation */
 }
@@ -28,7 +28,7 @@ extern "C" void OpenAnimationNameEditor(GraphicsObjectMenu *menu) {
   menu->controlFlags &= ~GRAPHICS_SCENE_BUSY;
   SetKeyboardPage(&menu->nameEditor, 0);
   ResetKeyboardResult(&menu->nameEditor);
-  SetScrollValueBottom_021fb984(&menu->nameEditor, 2);
+  SetScrollValueBottom(&menu->nameEditor, 2);
   JumpObjectMotionToForwardEnd(&menu->nameEditor.buttons[0]);
   JumpObjectMotionToForwardEnd(&menu->nameEditor.buttons[1]);
   SetMotionReverse(&menu->nameEditor.buttons[0], 1);

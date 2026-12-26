@@ -8,7 +8,7 @@ typedef struct Composite {
 
 extern int gCompositeVtable;            /* IComposite's vtable */
 extern int gCompositeTaskVtable;            /* ... for its Task */
-void **DestroyVectorStorage_02001dd4(void **);
+void **FreePointerVectorStorageCopy(void **);
 #include "wwdiy/decls/main_system.h"
 
 /* The destructor: deletes the children and frees the
@@ -17,7 +17,7 @@ void *DestructComposite(Composite *object) {
     object->vtable = &gCompositeVtable;
     object->taskVtable = &gCompositeTaskVtable;
     DeleteAllChildren(object);
-    DestroyVectorStorage_02001dd4(object->children);
+    FreePointerVectorStorageCopy(object->children);
     return object;
 }
 
@@ -26,7 +26,7 @@ void *DeleteComposite(Composite *object) {
     object->vtable = &gCompositeVtable;
     object->taskVtable = &gCompositeTaskVtable;
     DeleteAllChildren(object);
-    DestroyVectorStorage_02001dd4(object->children);
-    OperatorDelete_02002878(object);
+    FreePointerVectorStorageCopy(object->children);
+    OperatorDelete(object);
     return object;
 }

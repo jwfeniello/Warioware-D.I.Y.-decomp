@@ -450,7 +450,7 @@ typedef struct ShopScene {
     SceneList statList;                      /* 0x1107C (DisplayMenuStatRows) */
     MenuSprite statSprites[16];             /* 0x11154 */
     /* 0x12854 the case that shows the chosen item: its text and record
-     * sprites point into itemSprites (SetTextControl*, SetCaseSprite234). */
+     * sprites point into itemSprites (SetTextControl*, SetPackageNumberCharacter). */
     ShopCase itemPanel;
     MenuSprite itemSprites[38];             /* 0x12B10 [8]-[22] records, [23]-[28], [29]-[34] slots */
     SceneList scoreList;                     /* 0x161B0 */

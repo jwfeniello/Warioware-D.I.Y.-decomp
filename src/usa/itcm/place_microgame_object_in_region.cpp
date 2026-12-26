@@ -2,7 +2,7 @@
 
 #define GetObjectAnimationByte GetObjectSize
 #define IsObjectSlotUsed target_02030964
-#define RandomRange RandomRangeInclusive_01ff80b4
+#define RandomRange RandomRangeInclusiveCopy
 #define TestMicrogameObjectOverlap target_01ff97f0
 #include "wwdiy/decls/main_game_systems.h"
 extern "C" {

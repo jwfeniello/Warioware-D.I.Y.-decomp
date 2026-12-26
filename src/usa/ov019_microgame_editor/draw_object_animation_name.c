@@ -2,7 +2,7 @@ typedef unsigned int u32;
 typedef int s32;
 #include "wwdiy/microgame_editor.h"
 
-s32 DrawSpriteText_020376c4();
+s32 DrawColoredSpriteText();
 void * GetObjectArtName();
 extern s32 gSaveWriteRecord;   /* CurrentGame: the game being edited */
 s32 IsObjectSlotUsed();
@@ -13,5 +13,5 @@ void DrawObjectAnimationName(MicrogameEditor *editor, s32 object, u32 art) {
     if (IsObjectSlotUsed(gSaveWriteRecord, object) == 0) {
         return;
     }
-    DrawSpriteText_020376c4(&editor->objectInfoControls[2], GetObjectArtName(gSaveWriteRecord, object, art), 0xE);
+    DrawColoredSpriteText(&editor->objectInfoControls[2], GetObjectArtName(gSaveWriteRecord, object, art), 0xE);
 }

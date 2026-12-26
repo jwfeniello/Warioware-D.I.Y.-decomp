@@ -144,7 +144,7 @@ Mic *DeleteMic(Mic *mic)
 {
     mic->vtable = gMicVtable;
     target_02017828();
-    OperatorDelete_02002878(mic);
+    OperatorDelete(mic);
     return mic;
 }
 

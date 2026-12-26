@@ -37,7 +37,7 @@ u32 GetKeyframeVectorCapacity(Vec *vec, u32 extra);
 void abort(void);
 Elem *OperatorNew(u32 size);
 void SwapVectorSizes(void *a, void *b);
-void InitVectorNode_0200dc38(void *buffer);
+void ReleaseKeyframeVector(void *buffer);
 /* The messages printed before aborting: too many elements, and out of
  * memory. */
 extern char str_Memory_allocation_failure[];
@@ -46,7 +46,7 @@ extern char str_Memory_allocation_failure[];
 /* std::vector<MotionKeyframe>::push_back: appends a copy of `value`; when
  * full, moves the keyframes into new storage of the size
  * GetKeyframeVectorCapacity picks (aborting when that is too large or the
- * allocation fails) and frees the old storage (InitVectorNode_0200dc38). */
+ * allocation fails) and frees the old storage (ReleaseKeyframeVector). */
 extern "C" void KeyframeVectorPushBack(Vec *vec, const Elem *value)
 {
     Frame f;
@@ -107,5 +107,5 @@ extern "C" void KeyframeVectorPushBack(Vec *vec, const Elem *value)
     vec->data = f.buf;
     f.buf = tmp;
     SwapVectorSizes(&vec->size, &f.count);
-    InitVectorNode_0200dc38(&f.buf);
+    ReleaseKeyframeVector(&f.buf);
 }

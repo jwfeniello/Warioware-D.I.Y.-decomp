@@ -9,7 +9,7 @@ s32 ResetEditorStageControls();
 
 /* Draws the name of the chosen object's chosen art, enables `button` and
  * refreshes the animation frame controls. */
-void RefreshAnimationFrameControls_021effb0(MicrogameEditor *editor, EditorControl *button) {
+void OnAnimationNameSlideDone(MicrogameEditor *editor, EditorControl *button) {
     DrawObjectAnimationName(editor, editor->chosenObject, editor->chosenArt);
     button->inputFlags = (u8) ((button->inputFlags & ~CONTROL_ENABLED) | CONTROL_ENABLED);
     RefreshAnimationFrameControls(editor);

@@ -4,7 +4,7 @@
 #include "wwdiy/decls/main_graphics.h"
 typedef int s32;
 
-void DrawSpriteText_0203753c(MenuSprite *sprite, unsigned char *text);
+void DrawSubSpriteText(MenuSprite *sprite, unsigned char *text);
 /* RefreshComicPanelButtons below, called by its retail address (this file's
  * copy has a link name of its own). */
 void target_021e1b2c(ComicHome *home);
@@ -17,7 +17,7 @@ extern s32 gComicSelectedPanel;
 s32 IsComicPanelUsed(ComicHome *home, ComicData *comic, s32 panel);
 s32 CountFreeComicPanels(ComicHome *home);
 
-/* The title sprite's text layout (DrawSpriteText_0203779c). */
+/* The title sprite's text layout (DrawSpacedSpriteText). */
 #define TITLE_TEXT_ARGS 0x12, 2, 3
 
 /* Shows the controls of the tab shown: the panels with the cursor on the
@@ -102,6 +102,6 @@ void DrawComicTitle(ComicHome *home) {
 
     comic = (ComicData *)gSaveManagerHigh.writeRecord;
     comic->titleEnd = 0;
-    DrawSpriteText_0203779c(&home->titleSprites[COMIC_TITLE_SPRITE], comic->title, gFont, TITLE_TEXT_ARGS);
-    DrawSpriteText_0203753c(&home->headerSprites[COMIC_HEADER_TITLE], comic->title);
+    DrawSpacedSpriteText(&home->titleSprites[COMIC_TITLE_SPRITE], comic->title, gFont, TITLE_TEXT_ARGS);
+    DrawSubSpriteText(&home->headerSprites[COMIC_HEADER_TITLE], comic->title);
 }

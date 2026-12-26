@@ -7,7 +7,7 @@ extern "C" {
 extern MusicSong *gMusicEditSong;
 extern int gMusicEditPatternIndex, gMusicEditTrack;
 extern u8 gMessageBank[];
-void SetMusicSettingSpriteFrame107(NoteEditor *, int),
+void ShowTrackVolumeFrame(NoteEditor *, int),
     SetMusicSettingSpriteFrame10C(NoteEditor *, int),
     SaveUndoPattern(NoteEditor *), MarkNoteEditorEdited(NoteEditor *);
 }
@@ -18,9 +18,9 @@ void SetMusicSettingSpriteFrame107(NoteEditor *, int),
  * old volume is put back. */
 extern "C" void PreviewTrackVolume(NoteEditor *editor) {
   ConfigureScoreWindow(editor);
-  SetMusicSettingSpriteFrame107(editor, 0);
+  ShowTrackVolumeFrame(editor, 0);
   ShowBarTextThenDefault(editor, GetMessageString(gMessageBank, 0x130054));
-  SetSoundEditorPanelFlags_021e6f48(editor, 0);
+  SetSoundEditorPanelFlags(editor, 0);
   /* `value` holds the pattern index, then the old volume; one variable for
    * both keeps the retail register use. */
   long value = (long)gMusicEditPatternIndex;

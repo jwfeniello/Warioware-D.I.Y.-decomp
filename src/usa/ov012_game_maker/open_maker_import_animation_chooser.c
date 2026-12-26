@@ -11,7 +11,7 @@ void SetControlVisibility(void *, int visible);
 void MoveDisplayObjectTo(MakerList *, int x, int y, int frames, int);
 void SetEntryAnimation(MakerWidget *, int state, int animation);
 void SetHelpText(SceneHelpText *, char *);
-void DrawSpriteText_020376c4(MakerWidget *, char *text, int color);
+void DrawColoredSpriteText(MakerWidget *, char *text, int color);
 void DrawPromptTextLayer(MicrogameMaker *, CanvasSurface *, char *);
 void RenderObjectThumbnail(MicrogameMaker *, unsigned char *game, CanvasSurface *, int object, int animation);
 void LayoutMakerAnimationPreviews(MicrogameMaker *, int object, int);
@@ -51,7 +51,7 @@ void OpenMakerImportAnimationChooser(MicrogameMaker *scene) {
         int frames = GetObjectArtFrameCount(*game, object, animation);
         int exists = frames >= 1;
         if (exists) {
-            DrawSpriteText_020376c4(&scene->importAnimationWidgets[IMPORT_NAME + animation], GetObjectArtName(*game, object, animation), 0xE);
+            DrawColoredSpriteText(&scene->importAnimationWidgets[IMPORT_NAME + animation], GetObjectArtName(*game, object, animation), 0xE);
             RenderObjectThumbnail(scene, *game, &picture, object, animation);
             CopyCanvasToVram(&picture, 0x18, GetTileNumber(&scene->importAnimationWidgets[IMPORT_PICTURE + animation]) << 7);
         }

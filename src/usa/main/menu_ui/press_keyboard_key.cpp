@@ -23,8 +23,8 @@ void PushMotionKeyframe(void *, int, int, int, int, int, int);
 int IsDakutenCharacter(void *, u8 *);
 int IsHandakutenCharacter(void *, u8 *);
 int IsBlankChar(void *, u8 *);
-int ConvertMessageCharacter_0203cb10(void *, u8 *); /* adds a dakuten */
-int ConvertMessageCharacter_0203cba8(void *, u8 *); /* adds a handakuten */
+int AddDakuten(void *, u8 *); /* adds a dakuten */
+int AddHandakuten(void *, u8 *); /* adds a handakuten */
 int IsEmptyKeyboardCell(void *, const u8 *);
 int GetUtf8SequenceLength(u8 *);
 void MoveKeyboardCursor(void *, int);
@@ -60,7 +60,7 @@ extern "C" void PressKeyboardKey(Keyboard *keyboard, MenuSprite *key) {
             if (cell >= 1)
                 cell--;
         }
-        if (!ConvertMessageCharacter_0203cb10(keyboard, keyboard->text[cell]))
+        if (!AddDakuten(keyboard, keyboard->text[cell]))
             moves = 0;
         else if (keyboard->cursorIndex != cell)
             moves = 0;
@@ -69,7 +69,7 @@ extern "C" void PressKeyboardKey(Keyboard *keyboard, MenuSprite *key) {
             if (cell >= 1)
                 cell--;
         }
-        if (!ConvertMessageCharacter_0203cba8(keyboard, keyboard->text[cell]))
+        if (!AddHandakuten(keyboard, keyboard->text[cell]))
             moves = 0;
         else if (keyboard->cursorIndex != cell)
             moves = 0;

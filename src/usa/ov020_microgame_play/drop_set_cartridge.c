@@ -1,6 +1,6 @@
 #include "wwdiy/microgame_play.h"
 
-extern int RandomRangeInclusive_01ff80b4(RandomState *, int, int);
+extern int RandomRangeInclusiveCopy(RandomState *, int, int);
 /* Motion keyframes: (motion, time, -1, x, y, ...). */
 extern void PushShownMotionKeyframe(void *motion, unsigned short time, short, short x, short y, unsigned char);
 extern void PushMotionKeyframe(void *motion, unsigned short time, short, short x, short y, unsigned char, unsigned char);
@@ -31,7 +31,7 @@ void DropSetCartridge(MicrogamePlay *scene, PlayWidget *leaving, PlayWidget *ent
   short random;
   short x;
 
-  random = RandomRangeInclusive_01ff80b4(&gRandom, MOTION_X_MIN, MOTION_X_MAX);
+  random = RandomRangeInclusiveCopy(&gRandom, MOTION_X_MIN, MOTION_X_MAX);
   SetShelfMediaLook(leaving, value, 0);
   SetControlVisibility(leaving, 1);
   ClearMotion(leaving->motion);

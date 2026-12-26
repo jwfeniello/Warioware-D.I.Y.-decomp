@@ -1,0 +1,18 @@
+#include "wwdiy/comic_home.h"
+typedef unsigned int u32;
+typedef int s32;
+
+typedef struct { u32 words[2]; } GameWords2;
+extern GameWords2 gComicHomeCallbacks[COMIC_HOME_CALLBACKS];
+extern void PlayMotionWithCallback(void *, s32, GameWords2);
+
+/* Virtual slot 17 of the scene: the guide's `done` becomes
+ * COMIC_CB_GUIDE_ARRIVED_2 (it shows the tab's pose when the guide has
+ * slid in) and SceneBase.unknown24C5 is cleared. */
+void ShowComicHomeHelp(ComicHome *home) {
+    u32 adjust = gComicHomeCallbacks[COMIC_CB_GUIDE_ARRIVED_2].words[1];
+    u32 function = gComicHomeCallbacks[COMIC_CB_GUIDE_ARRIVED_2].words[0];
+    GameWords2 callback = (GameWords2){{function, (adjust - SCENE_CALLBACK_ADJUST)}};
+    PlayMotionWithCallback(&home->guide, 0, callback);
+    home->base.unknown24C5 = 0;
+}

@@ -12,7 +12,7 @@ void *GetDisplayChild(GraphicsButtonGroup *, s32);
 void ShowDefaultButtonHint(GraphicsEditor *, void *, s32);
 void ResetEditorIdleTimer(GraphicsEditor *);
 void ApplyGraphicsSelection(GraphicsEditor *);
-void FinishGraphicsToolStep_021f4ea4(GraphicsEditor *);
+void FinishGraphicsToolStep(GraphicsEditor *);
 extern const u8 gBrushMask0[]; /* brush masks, see GraphicsEditor.brushMask */
 extern const u8 gBrushMask1[];
 extern const u8 gBrushMask2[];
@@ -65,7 +65,7 @@ void OnGraphicsShapeOptionSelected(GraphicsEditor *editor) {
     s16 option;
 
     ApplyGraphicsSelection(editor);
-    FinishGraphicsToolStep_021f4ea4(editor);
+    FinishGraphicsToolStep(editor);
     editor->toolStep = 0;
     ShowDefaultButtonHint(editor, GetDisplayChild(&editor->shapeGroup, editor->shapeGroup.selected), 0);
     option = editor->shapeGroup.selected;
@@ -93,7 +93,7 @@ void OnGraphicsShapeOptionSelected(GraphicsEditor *editor) {
 /* Press handler of the tool 9 option buttons: shows the option's prompt.
  * Option 4 on a record slot (edit target 2 or 5) uses prompt variant 1,
  * or 2 while a piece is edited (subEdit). */
-void OnGraphicsMode9OptionSelected(GraphicsEditor *editor) {
+void PressGraphicsTool9Option(GraphicsEditor *editor) {
     s32 isRecordSlot;
     s32 isRecordSlot2;
     s32 variant;

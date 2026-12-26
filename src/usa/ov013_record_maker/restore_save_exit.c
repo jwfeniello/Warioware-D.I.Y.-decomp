@@ -3,7 +3,7 @@
 #include "wwdiy/decls/main_game_systems.h"
 
 void CancelPromptWindow(void);
-void ReleaseSceneResources_021dffd4(void);
+void ReleaseRecordHomeResources(void);
 void FadeOutRecordHome(RecordHome *home);
 extern unsigned char target_0219f010[];
 extern int target_021b5d24;
@@ -19,8 +19,8 @@ void RestoreSaveDataAndExit(RecordHome *home) {
     target_0219f010[HOME_SYSTEM_BUSY] = 0;
 }
 
-/* Calls ReleaseSceneResources_021dffd4; the declaration without the scene
+/* Calls ReleaseRecordHomeResources; the declaration without the scene
  * argument is kept, so the argument register passes through unchanged. */
-void CallReleaseSceneResources_021dffd4(void) {
-    ReleaseSceneResources_021dffd4();
+void CallReleaseRecordHomeResources(void) {
+    ReleaseRecordHomeResources();
 }

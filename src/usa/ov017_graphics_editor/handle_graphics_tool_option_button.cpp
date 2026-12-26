@@ -5,7 +5,7 @@ typedef int s32;
 #include "wwdiy/decls/main_data.h"
 
 extern "C" {
-int FinishGraphicsToolStep_021f4ea4(GraphicsEditor *editor);
+int FinishGraphicsToolStep(GraphicsEditor *editor);
 u8 *__dynamic_cast(u8 *p, void *src, void *dst, int flags);
 void ApplyGraphicsSelection(GraphicsEditor *editor);
 void *NNS_G2dGetAnimSequenceByIdx(void *res, int id);
@@ -57,11 +57,11 @@ extern "C" void HandleGraphicsToolOptionButton(GraphicsEditor *editor, u8 *obj)
 {
     int a, b; u16 length; GraphicsWidget *button;
 
-    if (FinishGraphicsToolStep_021f4ea4(editor) != 0)
+    if (FinishGraphicsToolStep(editor) != 0)
         return;
     button = (GraphicsWidget *)obj; if (obj != 0) button = (GraphicsWidget *)__dynamic_cast(obj, gTypeInfoCDisplayObject, gTypeInfoCSprite, -1);
     ApplyGraphicsSelection(editor);
-    FinishGraphicsToolStep_021f4ea4(editor);
+    FinishGraphicsToolStep(editor);
     editor->toolStep = 0;
     if (editor->undoAvailable == 0) {
         length = (u16)ANIMATION_LENGTH(editor, 0xd9);

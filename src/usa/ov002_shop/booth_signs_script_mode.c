@@ -102,6 +102,6 @@ ShopStagePlate *DeletingDestructStagePlate(ShopStagePlate *plate)
     DestructPalette(&plate->palette);
     DestructImageBuffer(&plate->stageImages);
     DestructCaseBase(&plate->base);
-    OperatorDelete_02002878(plate);
+    OperatorDelete(plate);
     return plate;
 }

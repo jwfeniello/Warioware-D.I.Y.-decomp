@@ -12,7 +12,7 @@ void ShowTrackSelectionControls(NoteEditor *);
 void DrawScoreGridTiles(NoteEditor *);
 void RefreshScoreNoteSprites(NoteEditor *);
 void PositionOverviewFrame(NoteEditor *);
-void UpdateNoteSelectionHighlight_021eaf3c(NoteEditor *);
+void UpdateNoteSelectionHighlight(NoteEditor *);
 void UpdatePlayheadSprites(NoteEditor *);
 void UpdateScorePageButton(NoteEditor *);
 void UpdateScoreBlendStep(NoteEditor *);
@@ -51,7 +51,7 @@ void ScrollScorePageLeft(NoteEditor *editor) {
     RefreshReferenceNoteSprites(editor);
     RefreshPatternOverview(editor);
     PositionOverviewFrame(editor);
-    UpdateNoteSelectionHighlight_021eaf3c(editor);
+    UpdateNoteSelectionHighlight(editor);
     if (editor->firstVisibleStep == 0) {
         UpdateScorePageButton(editor);
         editor->callback94 = gNoCallback;

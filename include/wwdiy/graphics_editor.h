@@ -4,12 +4,12 @@
  *   (functions 021de4e0-021f662c; built by ConstructGraphicsEditorPaintScene).
  * - GraphicsObjectMenu, the object screen in front of it: pick an object and
  *   one of its animations, set the object size and frame count, copy, rename
- *   (functions 021f669c-021ff8b8; built by ConstructGraphicsEditorScene_021f669c).
+ *   (functions 021f669c-021ff8b8; built by ConstructGraphicsEditorScene).
  *
  * Field notes: docs/graphics_editor.md.
  *
  * The member layout comes from the two scene destructors
- * (DestructGraphicsEditorScene_021df070, DestructGraphicsEditorPanel_021f6b84),
+ * (DestructGraphicsEditorScene, DestructGraphicsEditorPanel),
  * which free every member array in reverse order. Members are named after
  * their start offset until a function shows what they are. Only scalar
  * fields that matched code uses are named; the gaps are padding named after
@@ -531,7 +531,7 @@ typedef struct GraphicsEditor {
     GraphicsImageC tilemaps[14];         /* 0x2A4C tilemap resources: [0] CopyWholeTilemap, [5] and [6]
                                           *        window frames (DrawTiledWindow), [9] and [10] prompt
                                           *        windows (SetPromptLayout), [12] and [13] the
-                                          *        tile cost panel (DrawObjectSizeChange_021eda54) */
+                                          *        tile cost panel (DrawObjectSizeChange) */
     GraphicsSound soundEffects;          /* 0x2B64 PlaySoundEffect */
     GraphicsSound toolSound;             /* 0x2B6C tool sounds; stopped when a tool step ends */
     GraphicsSound strokeSound;           /* 0x2B74 drawing sound while the stylus drags */
@@ -549,7 +549,7 @@ typedef struct GraphicsEditor {
                                           *        HideGraphicsEditorPanels); option 1 makes
                                           *        CommitGraphicsEditorLayer clear the selection rectangle */
     GraphicsButton selectionOptionButtons[2];
-    GraphicsButtonGroup tool9OptionGroup; /* 0x5D20 options of tool 9 (OnGraphicsMode9OptionSelected): 0-2 brush
+    GraphicsButtonGroup tool9OptionGroup; /* 0x5D20 options of tool 9 (PressGraphicsTool9Option): 0-2 brush
                                           *        sizes, 3 a looping step, 4 a flood fill; all draw with
                                           *        GetCanvasClearColor, so probably the eraser */
     GraphicsButton tool9OptionButtons[5];
@@ -652,7 +652,7 @@ typedef struct GraphicsEditor {
                                           *         refuses while it is 0 */
     unsigned char canvasTouchEnabled;    /* 0x1CDA0 the canvas touch handlers do nothing while 0 */
     unsigned char effectRunning;         /* 0x1CDA1 set when a canvas effect starts (fills, the animated
-                                          *         clears, ClearGraphicsSelection); FinishGraphicsToolStep_021f4ea4
+                                          *         clears, ClearGraphicsSelection); FinishGraphicsToolStep
                                           *         ends the effect, frees its buffers and clears it */
     unsigned char undoSaved;             /* 0x1CDA2 SaveCanvasUndoSnapshot runs once per action */
     unsigned char touchSeen;             /* 0x1CDA3 set by the first canvas touch; the drag edge
@@ -1018,7 +1018,7 @@ typedef struct GraphicsTextEditor {
      * the cancel callback of the animation name, turns off [0]. */
     GraphicsWidget buttons[2];
     unsigned char padAF10[0xB62A - 0xAF10];
-    short buttonIcon;                  /* 0xB62A SetScrollValueBottom_021fb984 stores it and shows it as
+    short buttonIcon;                  /* 0xB62A SetScrollValueBottom stores it and shows it as
                                         *       the animation of buttons[1]; 2 or 4 from ov017 */
     unsigned char padB62C[0xB630 - 0xB62C];
     GraphicsCallback confirmCallback;  /* 0xB630 probably run when the name is confirmed: the commit
@@ -1206,7 +1206,7 @@ typedef struct GraphicsObjectMenu {
     unsigned char fadeControl[0xB4];
     GraphicsCallback fadeCallback;       /* 0xF88C called when fadeControl's animation ends */
     unsigned char padF894[0xF898 - 0xF894];
-    GraphicsSound fadeSound;             /* 0xF898 sound handle of fadeControl (DestructGraphicsEditorPanel_021f6b84) */
+    GraphicsSound fadeSound;             /* 0xF898 sound handle of fadeControl (DestructGraphicsEditorPanel) */
     unsigned char padF8A0[0xF8B4 - 0xF8A0];
     unsigned char promptSprite[0xFBC0 - 0xF8B4]; /* 0xF8B4 InitPromptSprite */
     unsigned char objectSize;            /* 0xFBC0 0-3, GetObjectSize(game, object); 0 for a new object;

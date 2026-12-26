@@ -12,7 +12,7 @@ typedef struct LongString {
 
 LongString *StringDestruct(LongString *string) {
     if (string->isLong) {
-        OperatorDelete_02002878(string->text);
+        OperatorDelete(string->text);
     }
     return string;
 }

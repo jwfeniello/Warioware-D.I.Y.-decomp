@@ -3,7 +3,7 @@
 extern unsigned char gEventProcVtable[];
 
 void DestructImageBuffer(CanvasSurface *surface);
-void OperatorDelete_02002878(void *object);
+void OperatorDelete(void *object);
 void DestructSoundPlayer(void *sound);
 void SetControlVisibility(void *control, int visible);
 void DestructDisplayContainerBase(MenuList *list);
@@ -42,6 +42,6 @@ EventProc *DeleteEventProc(EventProc *proc) {
     DestructSavingWindow(&proc->sprite);
     DestructImageBuffer(&proc->image);
     DestructDisplayContainerBase(&proc->list);
-    OperatorDelete_02002878(proc);
+    OperatorDelete(proc);
     return proc;
 }

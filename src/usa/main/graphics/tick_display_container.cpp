@@ -4,7 +4,7 @@ extern "C" {
 void TickDisplayObject(DisplayContainer *container, int delta);
 void ChildVectorRBegin(DisplayReverseIterator *it, DisplayChildVector *children);
 void GetChildrenREnd(DisplayReverseIterator *it, DisplayChildVector *children);
-int IteratorNotEqual_0200ffa0(DisplayReverseIterator *a, DisplayReverseIterator *b);
+int DisplayIteratorsDiffer(DisplayReverseIterator *a, DisplayReverseIterator *b);
 DisplayObject **DereferenceChildReverseIterator(DisplayReverseIterator *it);
 void ChildReverseIteratorPostIncrement(DisplayReverseIterator *previous, DisplayReverseIterator *it, int postfix);
 }
@@ -18,7 +18,7 @@ extern "C" void TickDisplayContainer(DisplayContainer *container, int delta) {
     return;
   DisplayReverseIterator it, previous, end;
   ChildVectorRBegin(&it, &container->children);
-  while ((GetChildrenREnd(&end, &container->children), IteratorNotEqual_0200ffa0(&it, &end))) {
+  while ((GetChildrenREnd(&end, &container->children), DisplayIteratorsDiffer(&it, &end))) {
     DisplayObject *child = *DereferenceChildReverseIterator(&it);
     DISPLAY_VIRTUAL(child)->Tick(delta);
     ChildReverseIteratorPostIncrement(&previous, &it, 0);

@@ -24,7 +24,7 @@ typedef void (EditorScene::*EditorStep)();
 #define ROAM_PATH_TICKS 180
 
 extern "C" {
-int RandomRangeInclusive_01ff80b4(void *random, int low, int high);
+int RandomRangeInclusiveCopy(void *random, int low, int high);
 void PushShownMotionKeyframe(void *motion, u16 time, short animation, short x, short y, u8 curve);
 void PushMotionKeyframe(void *motion, u16 time, short animation, short x, short y, u8 curve, u8 flags);
 void ClearMotion(void *motion);
@@ -92,7 +92,7 @@ extern "C" void StartEditorExample(MicrogameEditor *editor) {
   case EXAMPLE_GO:
   case EXAMPLE_GO_DIRECTION:
   case EXAMPLE_GO_RANDOM:
-    direction = RandomRangeInclusive_01ff80b4(gRandom, 0, 2);
+    direction = RandomRangeInclusiveCopy(gRandom, 0, 2);
     START(OBJECT);
     MOVE(OBJECT, 0, SAME, 0, -96, EASE_OUT);
     MOVE(OBJECT, 30, SAME, 0, 0, EASE_OUT);

@@ -42,7 +42,7 @@ void SwitchSelectedSoundTrack(ArrangementScene *scene) {
  * images, song length and playback time. Then hides the list at 0xB844,
  * shows the one at 0xBD6C, clears bit 7 of the flags of the list at 0xA834
  * and plays sound 0x24. */
-void RefreshSoundPatternArrangement_021efb48(ArrangementScene *scene) {
+void RefreshSoundPatternArrangement(ArrangementScene *scene) {
     SaveSongUndoSnapshot();
     InitBlankMusicPattern(&gMusicSong->patterns[gArrangementSelectedSlot]);
     BuildSoundPatternBeatMasks(scene);
@@ -60,7 +60,7 @@ void RefreshSoundPatternArrangement_021efb48(ArrangementScene *scene) {
  * ("Track Settings") and
  * restores the sound control grid. */
 /* Older version, not used by the build: the current source of this function is src/usa/ov018_music_editor/open_sound_control_selection_prompt_021f1c64.c. */
-void OpenSoundControlSelectionPrompt_021f1c64(ArrangementScene *scene, s32 button) {
+void OpenSoundControlSelectionPrompt(ArrangementScene *scene, s32 button) {
     ShowButtonStateAndPlaySound(scene, button, 0, 1, 0);
     SetPromptLayout(scene, 1, 0, 0x1E, 0x15, 9, 2, 0xC, 2, &scene->images[0],
                              GetMessageString(gMessageBank, 0x160009), 0x220, 0, 1, 2, 0xB, 0xC);

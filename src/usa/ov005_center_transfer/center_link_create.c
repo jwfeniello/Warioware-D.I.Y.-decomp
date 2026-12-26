@@ -4,7 +4,7 @@
 #include "wwdiy/decls/ov005_center_transfer.h"
 #define NETWORK_HEAP_BYTES 0x4B000
 #define CENTER_WORK_BYTES 0x15DCC
-extern int OperatorDelete_02002878();
+extern int OperatorDelete();
 extern int GetOrCreateMpMgr();
 extern int GetOrCreateTransferWorker();
 extern int NNS_FndSetAllocModeForExpHeap();
@@ -26,7 +26,7 @@ void ReplaceCenterLink(void **holder, void *link) {
     }
     if (old != 0) {
         DestructCenterLink(old);
-        OperatorDelete_02002878(old);
+        OperatorDelete(old);
     }
     *holder = link;
 }

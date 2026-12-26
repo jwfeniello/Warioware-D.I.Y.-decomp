@@ -340,7 +340,7 @@ DISPLAY_CHECK(sizeof(DisplayObject) == 0xC8);
 /* ---- CDisplayObjectContainer -----------------------------------------------
  * The children are an MSL-style std::vector<CDisplayObject *>: data, size
  * and capacity, grown by AddChild (AddDisplayChild, inlined
- * push_back) and freed by DestroyVectorStorage_02001dd4. */
+ * push_back) and freed by FreePointerVectorStorageCopy. */
 typedef struct DisplayChildVector {
     DisplayObject **data;
     unsigned int size;

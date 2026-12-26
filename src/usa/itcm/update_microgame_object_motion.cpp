@@ -10,7 +10,7 @@ int GetObjectSize(u8 *game, int idx);
 int IsObjectSlotUsed(u8 *game, int idx);
 int TestMicrogameObjectOverlap(MicrogameObject *a, u8 *game, MicrogameObject *b, int d);
 int NextMicrogameRandomValue(RandomState *rng);
-int RandomRangeInclusive_01ff80b4(RandomState *rng, int lo, int hi);
+int RandomRangeInclusiveCopy(RandomState *rng, int lo, int hi);
 int FX_Atan2(int y, int x);
 int FindMicrogameObjectContact(MicrogameRuntime *runtime, int idx, int *out);
 int abs(int v);
@@ -137,13 +137,13 @@ extern "C" void UpdateMicrogameObjectMotion(MicrogameRuntime *runtime, int idx)
                 // Turn halfway towards a random spot of the area.
                 int rx, ry, a;
                 if (xlo <= xhi)
-                    rx = RandomRangeInclusive_01ff80b4(RNG, xlo, xhi);
+                    rx = RandomRangeInclusiveCopy(RNG, xlo, xhi);
                 else
-                    rx = RandomRangeInclusive_01ff80b4(RNG, xhi, xlo);
+                    rx = RandomRangeInclusiveCopy(RNG, xhi, xlo);
                 if (ylo <= yhi)
-                    ry = RandomRangeInclusive_01ff80b4(RNG, ylo, yhi);
+                    ry = RandomRangeInclusiveCopy(RNG, ylo, yhi);
                 else
-                    ry = RandomRangeInclusive_01ff80b4(RNG, yhi, ylo);
+                    ry = RandomRangeInclusiveCopy(RNG, yhi, ylo);
                 a = ANGLE(ry - FIXED_TO_INT(y), rx - FIXED_TO_INT(x));
                 o->angle = (u16)(oldAng + (s16)(a - oldAng) / 2);
             } else {
@@ -152,7 +152,7 @@ extern "C" void UpdateMicrogameObjectMotion(MicrogameRuntime *runtime, int idx)
                 int range = spd * gRoamTurnRange[o->movementArgs[MOVE_ROAM_STYLE]] / 4096;
                 int k;
                 for (k = 0; k < 4; k++) {
-                    o->angle = (u16)(oldAng + (u16)RandomRangeInclusive_01ff80b4(RNG, -range, range));
+                    o->angle = (u16)(oldAng + (u16)RandomRangeInclusiveCopy(RNG, -range, range));
                     if (ignoreOthers)
                         break;
                     if (!FindMicrogameObjectContact(runtime, idx, 0))

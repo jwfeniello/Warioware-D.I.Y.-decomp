@@ -6,7 +6,7 @@ extern SceneCallback gCenterStepDoNothing_2;
 extern SceneCallback gCenterStepReturnToConnectMenuFromWii;
 extern SceneCallback gCenterStepResetWiiCards;
 #define kReturnToExchangeShelfStep gCenterStepReturnToExchangeShelfStep  /* 021e7aa4 */
-#define kDoNothing_021e7e9c gCenterStepDoNothing_2  /* 021e7e9c */
+#define kCenterStep474_Wait gCenterStepDoNothing_2  /* 021e7e9c */
 #define kConfirmStocking gCenterSteps[473]  /* 021e7ea0 */
 #define kReturnToConnectMenuFromWii gCenterStepReturnToConnectMenuFromWii  /* 021e87f8 */
 #define kResetWiiCards gCenterStepResetWiiCards  /* 021e8744 */
@@ -25,7 +25,7 @@ void ShowStockingShelf(CenterScene *scene) {
     CloseDelivery(scene);
     ReplaceBoxChoiceByShelf(scene);
     StartCenterFadeIn(scene, gNoCallback);
-    StartPlainStep(scene, kDoNothing_021e7e9c);
+    StartPlainStep(scene, kCenterStep474_Wait);
     StopWatchingLink(scene);
     RememberShelfSelection(scene);
     OpenShelf(scene, 1U, 1, scene->productKind, -1);

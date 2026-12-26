@@ -12,7 +12,7 @@ extern s32 ShowSwitchPreviewPage();
 extern s32 ShowFramePreviewPage();
 extern s32 ShowExamplePage();
 extern s32 ShowWinGroupTextPage();
-extern s32 PositionEditorPanel_022041c0();
+extern s32 SlidePreviewPanelBelowList();
 void RestoreEditorModeControls();
 
 /* Places panel 0xEC00 at (0, 147), then lays out the panel of the current
@@ -32,7 +32,7 @@ void ActivateEditorPanelForMode(MicrogameEditor *editor) {
     case EDITOR_OBJECT_RULE:
     case EDITOR_LAYER_ORDER:
         ShowRuleTextPage(editor);
-        PositionEditorPanel_022041c0(editor, gNoCallback);
+        SlidePreviewPanelBelowList(editor, gNoCallback);
         break;
     case EDITOR_START_POINT:
     case EDITOR_START_AREA:

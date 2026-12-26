@@ -7,7 +7,7 @@ extern "C" {
 extern MusicSong *gMusicEditSong;
 extern int gMusicEditPatternIndex, gMusicEditTrack;
 extern u8 gMessageBank[];
-void SetMusicSettingSpriteFrame107(NoteEditor *, int),
+void ShowTrackVolumeFrame(NoteEditor *, int),
     SetMusicSettingSpriteFrame10C(NoteEditor *, int),
     SaveUndoPattern(NoteEditor *), MarkNoteEditorEdited(NoteEditor *);
 }
@@ -24,7 +24,7 @@ extern "C" void PreviewTrackInstrument(NoteEditor *editor) {
     UploadDrumPreviewTiles(&editor->picker);
   ShowBarTextThenDefault(
       editor, GetMessageString(gMessageBank, 0x130042 + (gMusicEditTrack == MUSIC_RHYTHM_TRACK)));
-  SetSoundEditorPanelFlags_021e6f48(editor, 0);
+  SetSoundEditorPanelFlags(editor, 0);
   /* `value` holds the pattern index, then the old instrument; one variable
    * for both keeps the retail register use. */
   long value = (long)gMusicEditPatternIndex;

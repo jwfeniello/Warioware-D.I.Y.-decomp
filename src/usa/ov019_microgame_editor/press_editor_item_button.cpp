@@ -21,10 +21,10 @@ extern int target_021a0b0c;
 extern int gSaveManagerHigh;
 int InvalidateEditorListItems(MicrogameEditor *);
 int SetupSuspendPanelSlide(MicrogameEditor *, EditorPanel *);
-int SlideEditorControl_02202ecc(...);
+int SlideRuleItemPanelOut(...);
 int GetEditorToolbarOffset(MicrogameEditor *);
-int PositionEditorPanel_0220421c(MicrogameEditor *, MemberCallbackRecord);
-int PositionEditorPanel_02204278(MicrogameEditor *, MemberCallbackRecord);
+int SlidePreviewPanelToBottom(MicrogameEditor *, MemberCallbackRecord);
+int SlidePreviewPanelOut(MicrogameEditor *, MemberCallbackRecord);
 int SetEditorWideMaps(MicrogameEditor *);
 int SetEditorWideMapsShifted(MicrogameEditor *);
 }
@@ -72,7 +72,7 @@ extern "C" void PressEditorItemButton(MicrogameEditor *editor,
     StopSoundPlayer(editor->sound29E0, 0);
     MoveDisplayObjectTo(&editor->firstTabPanel, 0, 0, 8, 4);
     *(MemberCallbackRecord *)&editor->firstTabPanel.onFinish = adjustedCallback(130);
-    PositionEditorPanel_02204278(editor, gNoCallback);
+    SlidePreviewPanelOut(editor, gNoCallback);
     SetMotionReverse(&editor->controls2AC8[0], 0);
     SetMotionReverse(&editor->controls2AC8[1], 0);
     SetMotionReverse(&editor->controls2AC8[4], 0);
@@ -112,7 +112,7 @@ extern "C" void PressEditorItemButton(MicrogameEditor *editor,
     SetupSuspendPanelSlide(editor, &editor->rulePanel);
     MoveDisplayObjectTo(&editor->objectInfoPanel, 0x100, GetEditorToolbarOffset(editor), 8, 4);
     PlayMotionWithCallback(&editor->objectInfoPanel, 0, gNoCallback);
-    PositionEditorPanel_0220421c(editor, gNoCallback);
+    SlidePreviewPanelToBottom(editor, gNoCallback);
     ReturnMessageBar(editor);
     SetMotionReverse(&editor->controls2AC8[19], 0);
     SetMotionReverse(&editor->controls2AC8[20], 0);
@@ -131,7 +131,7 @@ extern "C" void PressEditorItemButton(MicrogameEditor *editor,
     StopSoundPlayer(editor->sound29E0, 0);
     editor->savedListScroll = (s32)editor->listScroll;
     SetEditorWideMapsShifted(editor);
-    SlideEditorControl_02202ecc(editor, &editor->ruleItemPanel);
+    SlideRuleItemPanelOut(editor, &editor->ruleItemPanel);
     MoveDisplayObjectTo(&editor->objectInfoPanel, 0x100, GetEditorToolbarOffset(editor), 8, 4);
     PlayMotionWithCallback(&editor->objectInfoPanel, 0, gNoCallback);
     SetMotionReverse(&editor->sceneControlC84, 0);

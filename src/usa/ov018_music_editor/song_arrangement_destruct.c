@@ -124,7 +124,7 @@ ArrangementScene *DeleteSongArrangementScene(ArrangementScene *scene) {
     DestructTilemap(&scene->images[0]);
     DestructImageBuffer(scene->image24D8);
     DestructSceneBase(scene, target_0220a600);
-    OperatorDelete_02002878(scene);
+    OperatorDelete(scene);
     return scene;
 }
 

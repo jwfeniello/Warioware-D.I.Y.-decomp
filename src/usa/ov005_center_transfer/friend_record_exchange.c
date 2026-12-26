@@ -27,7 +27,7 @@ void FinishFriendExchange(CenterScene *scene) {
         return;
     }
     if (CheckPartnerFriendResult(scene) == 0) {
-        scene->requestStep = gCenterSteps[55] /* DoNothing_021e552c */;
+        scene->requestStep = gCenterSteps[55] /* CenterStep55_Wait */;
         return;
     }
     scene->requestStep = gNoCallback;

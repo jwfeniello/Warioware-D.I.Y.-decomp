@@ -6,7 +6,7 @@
 #include "wwdiy/decls/main_system.h"
 extern "C" {
 void SaveArrangementRedo(ArrangementScene *, MusicWidget *),
-    RefreshSoundPatternView_021f4af8(ArrangementScene *, int, int);
+    RefreshSoundPatternView(ArrangementScene *, int, int);
 int GetShownSongOption(ArrangementScene *), GetShownSongTempo(ArrangementScene *),
     IsPatternInUse(MusicSong *, int), HasBlankPatternSlot(ArrangementScene *);
 extern MusicSong *gMusicSong;
@@ -36,7 +36,7 @@ extern "C" void UndoArrangementEdit(ArrangementScene *scene, MusicWidget *button
     optionChanged = 1;
   if (tempo != GetShownSongTempo(scene))
     tempoChanged = 1;
-  RefreshSoundPatternView_021f4af8(scene, optionChanged, tempoChanged);
+  RefreshSoundPatternView(scene, optionChanged, tempoChanged);
   if (IsPatternInUse(gMusicSong, gArrangementSelectedSlot)) {
     if (HasBlankPatternSlot(scene))
       SetControlVisibility(&scene->usedSlotButtons[0], 1);

@@ -684,11 +684,11 @@ enum CompanyCallback {
     COMPANY_CALLBACK_EDIT_EXAMPLE = 8,          /* CommitMenuRecordSelection */
     COMPANY_CALLBACK_RESULT_TO_PROBLEM = 10,    /* SwitchMenuDisplayMode: "Try again?" yes */
     COMPANY_CALLBACK_LESSONS_TO_STEPS = 13,     /* SwitchMenuDisplayMode */
-    COMPANY_CALLBACK_RESULT_FRAME_1 = 17,       /* ShowFadeTilemapControl_Fade159 */
+    COMPANY_CALLBACK_RESULT_FRAME_1 = 17,       /* ShowCompanyResultFrame1 */
     COMPANY_CALLBACK_START_COMIC_LESSON = 18,   /* SelectSceneLevelScript */
     COMPANY_CALLBACK_DOJO_TO_EXPLANATION = 23,  /* SwitchMenuDisplayMode */
     COMPANY_CALLBACK_STEPS_TO_LESSONS = 25,     /* SwitchMenuDisplayMode */
-    COMPANY_CALLBACK_RESULT_FRAME_2 = 26,       /* ShowFadeTilemapControl_Fade15A */
+    COMPANY_CALLBACK_RESULT_FRAME_2 = 26,       /* ShowCompanyResultFrame2 */
     COMPANY_CALLBACK_BRAND_DONE = 28,           /* SetUpMenuTransitionDisplay */
     COMPANY_CALLBACK_CLASS_TO_LOBBY = 41,       /* SwitchMenuDisplayMode */
     COMPANY_CALLBACK_LESSONS_TO_CLASS = 42,     /* SwitchMenuDisplayMode */

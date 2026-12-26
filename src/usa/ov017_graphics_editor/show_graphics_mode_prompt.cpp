@@ -5,7 +5,7 @@
 #include "wwdiy/decls/main_graphics.h"
 
 /* ov017_graphics_tool.h declares the tool helpers (ApplyGraphicsSelection,
- * FinishGraphicsToolStep_021f4ea4, ShowButtonStateAndPlaySound, ...) with
+ * FinishGraphicsToolStep, ShowButtonStateAndPlaySound, ...) with
  * u8 * parameters, hence the casts at their calls. */
 extern "C" {
 extern MemberCallbackRecord gNoCallback; /* the empty callback */
@@ -25,7 +25,7 @@ void ShowButtonHint(GraphicsEditor *, GraphicsWidget *, int), SetPromptLayout(Gr
 extern "C" void ShowGraphicsModePrompt(GraphicsEditor *editor,
                                                           GraphicsWidget *control) {
   ApplyGraphicsSelection((u8 *)editor);
-  FinishGraphicsToolStep_021f4ea4((u8 *)editor);
+  FinishGraphicsToolStep((u8 *)editor);
   editor->toolStep = 0;
   int message;
   switch (editor->toolGroup.selected) {

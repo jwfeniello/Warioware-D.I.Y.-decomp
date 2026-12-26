@@ -32,7 +32,7 @@ void OpenSongGenerator(NoteEditor *editor, MusicWidget *button) {
     }
     editor->callback94 = gNoCallback;
     ShowButtonStateAndPlaySound(editor, button, 0U, 1, 0);
-    SetSoundEditorPanelFlags_021e6f48(editor, 1);
+    SetSoundEditorPanelFlags(editor, 1);
     SetControlVisibility(&editor->widgets44D4[3], 0);
     MI_CpuCopy8(&gMusicEditSong->patterns[gMusicEditPatternIndex], (u32)&editor->backups[2], sizeof(MusicPattern));
     if ((u32)(editor->playState - 1) <= 1U) {

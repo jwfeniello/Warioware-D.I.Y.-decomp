@@ -17,7 +17,7 @@ int GetCanvasClearColor(GraphicsEditor *); /* the blank colour of the canvas */
  * blank colour. */
 extern "C" void ClearGraphicsCanvas(GraphicsEditor *editor,
                                                            GraphicsWidget *button) {
-  if (!FinishGraphicsToolStep_021f4ea4((u8 *)editor)) {
+  if (!FinishGraphicsToolStep((u8 *)editor)) {
     /* Read through a u8 ** cast: audio->data compiles differently. */
     u8 *audio = (u8 *)&target_0219f040;
     NNS_SndHeapLoadState(*(u8 **)audio, 2);
@@ -26,7 +26,7 @@ extern "C" void ClearGraphicsCanvas(GraphicsEditor *editor,
     if (!IsGraphicsEditLocked((u8 *)editor)) {
       ShowTimedButtonHint((u8 *)editor, (u8 *)button, 0, 0);
       ApplyGraphicsSelection((u8 *)editor);
-      FinishGraphicsToolStep_021f4ea4((u8 *)editor);
+      FinishGraphicsToolStep((u8 *)editor);
       editor->toolStep = 0;
       SaveCanvasUndoSnapshot((u8 *)editor);
       FillCanvas(&editor->canvas[gGraphicsEditFrame][editor->canvasBuffer],

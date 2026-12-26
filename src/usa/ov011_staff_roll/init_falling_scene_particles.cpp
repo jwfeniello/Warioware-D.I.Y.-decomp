@@ -11,14 +11,14 @@ void SetSpriteAnimationIndex(unsigned char *, short);
  * respawn, ResetFallingSceneParticle, picks the three the other way round.) */
 extern "C" void InitFallingSceneParticles(StaffRoll *scene) {
   for (int i = 0; i < STAFF_FALLERS; i++) {
-    int x = RandomRangeInclusive_01ff80b4(gRandom, STAFF_FX(8), STAFF_FX(248));
-    int y = RandomRangeInclusive_01ff80b4(gRandom, STAFF_FX(8), STAFF_FX(STAFF_FALL_HEIGHT - 8));
+    int x = RandomRangeInclusiveCopy(gRandom, STAFF_FX(8), STAFF_FX(248));
+    int y = RandomRangeInclusiveCopy(gRandom, STAFF_FX(8), STAFF_FX(STAFF_FALL_HEIGHT - 8));
     scene->fallers[i].x = x;
     scene->fallers[i].y = y;
-    int speed = RandomRangeInclusive_01ff80b4(gRandom, STAFF_FX(1), STAFF_FX(5));
+    int speed = RandomRangeInclusiveCopy(gRandom, STAFF_FX(1), STAFF_FX(5));
     scene->fallers[i].dx = 0;
     scene->fallers[i].dy = speed;
-    int look = RandomRangeInclusive_01ff80b4(gRandom, 0, 1);
+    int look = RandomRangeInclusiveCopy(gRandom, 0, 1);
     if (speed > STAFF_FX(3))
       SetSpriteAnimationIndex(STAFF_SPRITES(scene->fallerSprites)[i].image, look * 3 + STAFF_ANIM_FALLER);
     else if (speed > STAFF_FX(2))

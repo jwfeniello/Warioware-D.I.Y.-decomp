@@ -3,7 +3,7 @@
 
 void *AllocWithFlags(unsigned int size, int clear);
 void FreeHeapLocked(void *block);
-void OperatorDelete_02002878(void *block);
+void OperatorDelete(void *block);
 void NNS_SndHandleInit(void *handle);                  /* probably NNS_SndHandleInit */
 void NNS_SndPlayerStopSeq(void *handle, int fadeFrames); /* stops what the handle plays */
 void NNS_SndHandleReleaseSeq(void *handle);
@@ -203,7 +203,7 @@ Palette *DeletePalette(Palette *palette)
 {
   palette->vtable = gPaletteVtable;
   target_020079c0(palette);
-  OperatorDelete_02002878(palette);
+  OperatorDelete(palette);
   return palette;
 }
 

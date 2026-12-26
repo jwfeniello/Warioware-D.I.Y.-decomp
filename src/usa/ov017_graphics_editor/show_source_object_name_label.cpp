@@ -8,7 +8,7 @@ extern "C" {
 extern u8 *gSaveWriteRecord; /* the current game: GraphicsAppState.game of 021cad24 */
 /* Returns the object's name (and terminates it). */
 u8 *GetObjectName(u8 *, int);
-void DrawSpriteText_020375f0(GraphicsWidget *, u8 *);
+void DrawSpriteText(GraphicsWidget *, u8 *);
 }
 
 /* Shows the name of the object to copy from (021a2ba4) in
@@ -17,7 +17,7 @@ void DrawSpriteText_020375f0(GraphicsWidget *, u8 *);
 extern "C" void ShowSourceObjectNameLabel(GraphicsObjectMenu *menu) {
   u8 **game = &gSaveWriteRecord;
   if (IsObjectSlotUsed(*game, gGraphicsSelectorObject)) {
-    DrawSpriteText_020375f0(&menu->sourceNameWidgets[SOURCE_NAME_LABEL], GetObjectName(*game, gGraphicsSelectorObject));
+    DrawSpriteText(&menu->sourceNameWidgets[SOURCE_NAME_LABEL], GetObjectName(*game, gGraphicsSelectorObject));
     SetControlVisibility(&menu->sourceNameWidgets[SOURCE_NAME_LABEL - 1], 1);
     SetControlVisibility(&menu->sourceNameWidgets[SOURCE_NAME_LABEL], 1);
   } else {

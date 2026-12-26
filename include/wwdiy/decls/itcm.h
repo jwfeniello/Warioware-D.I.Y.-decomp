@@ -18,7 +18,7 @@ extern "C" {
 
 /* Routines, by address. */
 unsigned NextMicrogameRandomValue(void *); /* 0x01ff8024 */
-int RandomRangeInclusive_01ff80b4(unsigned char *random, int low, int high); /* 0x01ff80b4 */
+int RandomRangeInclusiveCopy(unsigned char *random, int low, int high); /* 0x01ff80b4 */
 void ConstructImageBuffer(void *p); /* 0x01ff81c4 */
 void *DestructImageBuffer(void *image); /* 0x01ff81fc */
 void InitCanvasSurface(void *p, s32 w, s32 h); /* 0x01ff82f0 */

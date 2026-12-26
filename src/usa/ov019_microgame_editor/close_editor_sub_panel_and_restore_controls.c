@@ -14,14 +14,14 @@ void InvalidateEditorListItems();
 void LoadEditingRule();
 void SetupScrolledPanelSlideA();
 void ClearEditorControlsDirtyFlag();
-void PositionEditorPanel_0220421c();
+void SlidePreviewPanelToBottom();
 
 /* Closes a set-up panel without keeping its changes: enables the panel
  * input, reloads the editing copies from the game (LoadEditingRule),
  * starts a panel transition (CONTROL_BUSY), slides the panel of the current
  * state back in with callback 202 (this adjustment reduced by 0x70) to run
  * when it arrives, deactivates sceneControlC84 and moves the set-up panel
- * (PositionEditorPanel_0220421c, no callback). Outside
+ * (SlidePreviewPanelToBottom, no callback). Outside
  * EDITOR_EDIT_WIN_CONDITION it clears the action highlights. Clears
  * CONTROL_ENABLED on toolbar controls 15-18 and the dirty flags, and marks
  * the list items for redrawing. */
@@ -42,7 +42,7 @@ void CloseEditorSubPanelAndRestoreControls(MicrogameEditor *editor) {
         }
     }
     SetMotionReverse(&editor->sceneControlC84, 0);
-    PositionEditorPanel_0220421c(editor, gNoCallback);
+    SlidePreviewPanelToBottom(editor, gNoCallback);
     if (editor->state.current != EDITOR_EDIT_WIN_CONDITION) {
         ClearEditorActionHighlights(editor);
     }

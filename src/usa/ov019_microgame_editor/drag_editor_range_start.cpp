@@ -8,7 +8,7 @@ extern "C" {
 int GetEditorTimelineScale(MicrogameEditor *), _s32_div_f(int, int);
 extern u8 gTouchInput[];   /* touch input state */
 unsigned short *GetTouchHistoryEntry(u8 *, int);
-void ClampS16_021eb858(short *, short, short), PlaySoundEffect(void *, int),
+void ClampS16(short *, short, short), PlaySoundEffect(void *, int),
     RefreshEditorRangeControls(MicrogameEditor *), ResetEditorIdleTimer(MicrogameEditor *);
 }
 
@@ -35,7 +35,7 @@ extern "C" void DragEditorRangeStart(MicrogameEditor *editor, EditorControl *han
   short old = editor->areaLeft;
   int right = touch - (start + offset);
   editor->areaLeft = left + _s32_div_f(right * scale, TRACK_PIXELS);
-  ClampS16_021eb858(&editor->areaLeft, 0, scale - 1);
+  ClampS16(&editor->areaLeft, 0, scale - 1);
   if (editor->areaLeft != old)
     PlaySoundEffect(editor->soundEffects, 219);
   if (editor->areaLeft >= editor->areaRight)

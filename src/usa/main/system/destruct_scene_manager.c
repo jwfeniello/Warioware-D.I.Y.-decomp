@@ -61,7 +61,7 @@ SceneManager *DestructSceneManager(SceneManager *manager)
 
   if (manager->factory != 0)
   {
-    OperatorDelete_02002878(manager->factory);
+    OperatorDelete(manager->factory);
     manager->factory = 0;
   }
   return manager;

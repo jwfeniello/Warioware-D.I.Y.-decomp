@@ -6,7 +6,7 @@ extern "C" {
 extern SaveRecord gSaveManager;
 extern u8 gShopSalesRolls[], gRandom[],
     gShopSalesChance[SHOP_RATING_ASPECTS][SHOP_RATING_LEVELS][SHOP_RATING_WEEKS];
-unsigned RandomRangeInclusive_01ff8090(u8 *, int, int);
+unsigned RandomRangeInclusive(u8 *, int, int);
 void ClampU16(u16 *, int, int);
 }
 
@@ -18,7 +18,7 @@ void ClampU16(u16 *, int, int);
 extern "C" unsigned char RollDailyGameSales(ShopRatedGame *game, int unused, int age) {
   u8 tries = gShopSalesRolls[gSaveManager.saveDay % SHOP_RATING_CYCLE_DAYS];
   int sales = 0;
-  int penalty = RandomRangeInclusive_01ff8090(gRandom, 0, 10);
+  int penalty = RandomRangeInclusive(gRandom, 0, 10);
   u16 aspect = game->aspect;
   ClampU16(&aspect, 0, SHOP_RATING_ASPECTS - 1);
   u16 rating = game->rating;
@@ -29,7 +29,7 @@ extern "C" unsigned char RollDailyGameSales(ShopRatedGame *game, int unused, int
   if (chance > 100)
     chance = 100;
   for (int i = 0; i < tries; i++) {
-    if (RandomRangeInclusive_01ff8090(gRandom, 0, 99) < chance)
+    if (RandomRangeInclusive(gRandom, 0, 99) < chance)
       ++sales;
   }
   return sales;

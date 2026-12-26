@@ -7,9 +7,9 @@ extern MemberCallbackRecord gMicrogameEditorCallbacks[];  /* the editor's member
 extern MemberCallbackRecord gNoCallback;    /* the empty callback */
 void SetMicrogameObjectsPalette(EditorDisplay *, int), StartEditorObjectMotionPreview(MicrogameEditor *),
     QueueTileLayerUpload(unsigned char *tileGraphic),
-    LoadEditorCursorTilemap_021f7950(MicrogameEditor *, int);
+    LoadEditorCursorTilemap(MicrogameEditor *, int);
 void SetMicrogameObjectsVisible(EditorDisplay *, int visible),
-    PositionEditorPanel_02204164(MicrogameEditor *, MemberCallbackRecord onFinish);
+    SlidePreviewPanelToTop(MicrogameEditor *, MemberCallbackRecord onFinish);
 }
 #define STAGE_STEP_CALLBACK 88
 #define AREA_STEP_CALLBACK 90
@@ -50,8 +50,8 @@ extern "C" void ShowSetupStagePreview(MicrogameEditor *editor) {
     break;
   }
   QueueTileLayerUpload(editor->tileGraphics[1]);
-  LoadEditorCursorTilemap_021f7950(editor, 0);
-  PositionEditorPanel_02204164(editor, gNoCallback);
+  LoadEditorCursorTilemap(editor, 0);
+  SlidePreviewPanelToTop(editor, gNoCallback);
   switch (editor->state.current) {
   case EDITOR_START_AREA:
   case EDITOR_CONTACT_AREA:

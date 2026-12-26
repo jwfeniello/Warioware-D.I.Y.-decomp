@@ -27,7 +27,7 @@ RefreshPatternOverview();
  * widgets314C[10], clears bit 0 of motionFlags on [10]-[12] and sets it on
  * [9], clears the selection, resets trackListShift and sets the track's
  * icon (panelWidgets[4]). */
-void HandleSoundEditorPasteNotes_021e6724(NoteEditor *editor, MusicWidget *button) {
+void HandleSoundEditorPasteNotes(NoteEditor *editor, MusicWidget *button) {
     ShowButtonStateAndPlaySound(editor, button, 0U, 1, 0);
     ShowTimedButtonHint(editor, button, 0, 0);
     SaveUndoPattern(editor);

@@ -11,14 +11,14 @@ extern u32 DestructMainMenuScene(void *object, u32 arg1, u32 arg2, u32 arg3);
 extern u32 DeleteMainMenuScene(void *object, u32 arg1, u32 arg2, u32 arg3);
 extern u32 EnterMainMenu(void *object, u32 arg1, u32 arg2, u32 arg3);
 extern u32 UpdateMainMenuScene(void *object, u32 arg1, u32 arg2, u32 arg3);
-extern u32 DrawSceneControls_021dea58(void *object, u32 arg1, u32 arg2, u32 arg3);
+extern u32 DrawMainMenuControls(void *object, u32 arg1, u32 arg2, u32 arg3);
 
 u32 Thunk_DeleteMainMenuScene(void *object, u32 arg1, u32 arg2, u32 arg3) {
     return DeleteMainMenuScene(ADJUSTED(object, -3), arg1, arg2, arg3);
 }
 
-u32 Thunk_DrawSceneControls_021e02f8(void *object, u32 arg1, u32 arg2, u32 arg3) {
-    return DrawSceneControls_021dea58(ADJUSTED(object, -8), arg1, arg2, arg3);
+u32 Thunk_DrawMainMenuControls(void *object, u32 arg1, u32 arg2, u32 arg3) {
+    return DrawMainMenuControls(ADJUSTED(object, -8), arg1, arg2, arg3);
 }
 
 u32 Thunk_UpdateMainMenuScene(void *object, u32 arg1, u32 arg2, u32 arg3) {

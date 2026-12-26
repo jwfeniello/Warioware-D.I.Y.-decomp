@@ -110,7 +110,7 @@ void * DeleteShipScreen(ShipScreen *ship) {
     DestructImageBuffer(&ship->helpImage);
     DestructImageBuffer(&ship->windowImage);
     DestructSceneBase(ship, &target_021e55fc);
-    OperatorDelete_02002878(ship);
+    OperatorDelete(ship);
     return ship;
 }
 

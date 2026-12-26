@@ -23,7 +23,7 @@ s32 GetObjectSize(u8 *, s32); /* object size 0-3 */
 
 /* Stores `value` and shows it as the animation of the text editor's
  * buttons[1]. */
-void SetScrollValueBottom_021fb984(GraphicsTextEditor *editor, s16 value) {
+void SetScrollValueBottom(GraphicsTextEditor *editor, s16 value) {
     editor->buttonIcon = value;
     SetSpriteAnimationIndex(editor->buttons[1].image, editor->buttonIcon);
 }
@@ -33,7 +33,7 @@ void SetScrollValueBottom_021fb984(GraphicsTextEditor *editor, s16 value) {
  * object's animations, draws their frames at the object's size, shows the
  * object's name, places the frame panel, slides the digits back to (0, 0)
  * and sets help message 0x110000. */
-void OpenFrameEditorObjectSelector_021fbbbc(GraphicsObjectMenu *menu) {
+void OpenFrameEditorObjectSelector(GraphicsObjectMenu *menu) {
     s32 size;
 
     menu->controlFlags &= ~GRAPHICS_SCENE_BUSY;
@@ -50,9 +50,9 @@ void OpenFrameEditorObjectSelector_021fbbbc(GraphicsObjectMenu *menu) {
     SetHelpText(menu->helpText, GetMessageString(gMessageBank, 0x110000));
 }
 
-/* OpenFrameEditorObjectSelector_021fbbbc without the busy flag, the object
+/* OpenFrameEditorObjectSelector without the busy flag, the object
  * name and the frame panel. */
-void OpenObjectAnimationSelector_021fbcb0(GraphicsObjectMenu *menu) {
+void OpenObjectAnimationSelector(GraphicsObjectMenu *menu) {
     s32 size;
 
     SetMotionReverse(&menu->menuButtons[5], 0);

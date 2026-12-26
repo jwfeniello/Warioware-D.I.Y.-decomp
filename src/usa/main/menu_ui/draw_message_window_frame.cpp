@@ -6,7 +6,7 @@ void FillTilemapRange(BgLayer *, int tile), QueueCanvasToVram(CanvasSurface *, i
     CopyTilemapRectangle(BgLayer *, int x, int y, int width, int height, BgLayer *from, int, int),
     FillTilemapSequence(BgLayer *, int x, int y, int tile, int width, int height),
     SetTilemapCell(BgLayer *, int x, int y, int cell),
-    FillTileRect_02008ec0(BgLayer *, int x, int y, int width, int height, int cell);
+    FillTileRect(BgLayer *, int x, int y, int width, int height, int cell);
 int GetTilemapCell(BgLayer *, int x, int y);
 }
 
@@ -54,5 +54,5 @@ extern "C" void DrawMessageWindowFrame(MessageWindow *window, int columns) {
         SetTilemapCell(bg, columns + (x + 2), i + WINDOW_TOP, GetTilemapCell(bg, right, i + WINDOW_TOP));
     int end = columns + (x + 3);
     if (32 - end != 0)
-        FillTileRect_02008ec0(bg, end, WINDOW_TOP, 32 - end, 5, 0);
+        FillTileRect(bg, end, WINDOW_TOP, 32 - end, 5, 0);
 }

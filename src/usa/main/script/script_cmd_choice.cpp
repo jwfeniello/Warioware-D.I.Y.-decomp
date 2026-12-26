@@ -40,7 +40,7 @@ extern "C" int ScriptCmdChoice(EventProc *proc) {
       if (notes) {
         LoadUpperScoreBackground(notes);
         OpenScriptTextWindow(notes, 0);
-        SetSoundEditorPanelFlags_021e6f48(notes, 1);
+        SetSoundEditorPanelFlags(notes, 1);
       }
     }
     {
@@ -103,7 +103,7 @@ extern "C" int ScriptCmdChoice(EventProc *proc) {
       ConfigureScoreWindow(notes);
       LoadUpperScoreBackground(notes);
       OpenScriptTextWindow(notes, 1);
-      SetSoundEditorPanelFlags_021e6f48(notes, 0);
+      SetSoundEditorPanelFlags(notes, 0);
     }
   }
   {

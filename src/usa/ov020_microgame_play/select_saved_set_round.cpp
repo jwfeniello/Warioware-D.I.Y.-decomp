@@ -6,11 +6,11 @@ extern SaveManager gSaveManager;
 void ShuffleIndexes(RandomState *, int *order, int count);
 /* SaveRecord.groupSlots[kind][slot]: nonzero when the slot holds a creation. */
 int GetShelfSlotEntry(SaveManager *, int kind, int slot);
-void ApplyTempoRule47(PlayRoundList *, int round, int size, int index, int cycle);
+void ApplySet0TempoRule(PlayRoundList *, int round, int size, int index, int cycle);
 void ApplyTempoRulePerCycle(PlayRoundList *, int round, int size, int index, int cycle);
-void ApplyTempoRule48A(PlayRoundList *, int round, int size, int index, int cycle);
-void ApplyTempoRule48B(PlayRoundList *, int round, int size, int index, int cycle);
-void ApplyTempoRule48C(PlayRoundList *, int round, int size, int index, int cycle);
+void ApplySet2TempoRule(PlayRoundList *, int round, int size, int index, int cycle);
+void ApplySet3TempoRule(PlayRoundList *, int round, int size, int index, int cycle);
+void ApplySet4TempoRule(PlayRoundList *, int round, int size, int index, int cycle);
 }
 
 /* The default tempo rule: +10 bpm every 5 games while below 220. */
@@ -32,7 +32,7 @@ extern "C" void SelectSavedSetRound(PlayRoundList *list) {
   case 0: {
     int index = round % 11;
     int cycle = round / 11;
-    ApplyTempoRule47(list, round, 11, index, cycle);
+    ApplySet0TempoRule(list, round, 11, index, cycle);
     break;
   }
   case 1: {
@@ -44,19 +44,19 @@ extern "C" void SelectSavedSetRound(PlayRoundList *list) {
   case 2: {
     int index = round % 12;
     int cycle = round / 12;
-    ApplyTempoRule48A(list, round, 12, index, cycle);
+    ApplySet2TempoRule(list, round, 12, index, cycle);
     break;
   }
   case 3: {
     int index = round % 12;
     int cycle = round / 12;
-    ApplyTempoRule48B(list, round, 12, index, cycle);
+    ApplySet3TempoRule(list, round, 12, index, cycle);
     break;
   }
   case 4: {
     int index = round % 13;
     int cycle = round / 13;
-    ApplyTempoRule48C(list, round, 13, index, cycle);
+    ApplySet4TempoRule(list, round, 13, index, cycle);
     break;
   }
   default:

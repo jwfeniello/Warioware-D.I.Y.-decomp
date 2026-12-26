@@ -15,7 +15,7 @@ void * __dynamic_cast();
  * entry, back to animation 0. */
 
 /* After StartCanvasScrollYNegative. */
-void ClearFieldAndResetCastSprite_021ea254(GraphicsEditor *editor, void *button) {
+void StopCanvasScrollYNegative(GraphicsEditor *editor, void *button) {
     void *entry;
 
     entry = button;
@@ -30,7 +30,7 @@ void ClearFieldAndResetCastSprite_021ea254(GraphicsEditor *editor, void *button)
 }
 
 /* After StartCanvasScrollYPositive. */
-void ClearFieldAndResetCastSprite_021ea334(GraphicsEditor *editor, void *button) {
+void StopCanvasScrollYPositive(GraphicsEditor *editor, void *button) {
     void *entry;
 
     entry = button;
@@ -45,7 +45,7 @@ void ClearFieldAndResetCastSprite_021ea334(GraphicsEditor *editor, void *button)
 }
 
 /* After StartCanvasScrollXNegative. */
-void ClearFieldAndResetCastSprite_021ea418(GraphicsEditor *editor, void *button) {
+void StopCanvasScrollXNegative(GraphicsEditor *editor, void *button) {
     void *entry;
 
     entry = button;
@@ -60,7 +60,7 @@ void ClearFieldAndResetCastSprite_021ea418(GraphicsEditor *editor, void *button)
 }
 
 /* After StartCanvasScrollXPositive. */
-void ClearFieldAndResetCastSprite_021ea4f8(GraphicsEditor *editor, void *button) {
+void StopCanvasScrollXPositive(GraphicsEditor *editor, void *button) {
     void *entry;
 
     entry = button;

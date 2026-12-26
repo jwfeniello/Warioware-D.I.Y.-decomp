@@ -11,14 +11,14 @@ extern u32 DestructCompanyScene(void *object, u32 arg1, u32 arg2, u32 arg3);
 extern u32 DeletingDestructCompanyScene(void *object, u32 arg1, u32 arg2, u32 arg3);
 extern u32 StartCompanyScene(void *object, u32 arg1, u32 arg2, u32 arg3);
 extern u32 UpdateCompanyScene(void *object, u32 arg1, u32 arg2, u32 arg3);
-extern u32 DrawSceneControls_021e3f14(void *object, u32 arg1, u32 arg2, u32 arg3);
+extern u32 DrawCompanyControls(void *object, u32 arg1, u32 arg2, u32 arg3);
 
 u32 Thunk_DeletingDestructCompanyScene(void *object, u32 arg1, u32 arg2, u32 arg3) {
     return DeletingDestructCompanyScene(ADJUSTED(object, -3), arg1, arg2, arg3);
 }
 
-u32 Thunk_DrawSceneControls_021ea664(void *object, u32 arg1, u32 arg2, u32 arg3) {
-    return DrawSceneControls_021e3f14(ADJUSTED(object, -8), arg1, arg2, arg3);
+u32 Thunk_DrawCompanyControls(void *object, u32 arg1, u32 arg2, u32 arg3) {
+    return DrawCompanyControls(ADJUSTED(object, -8), arg1, arg2, arg3);
 }
 
 u32 Thunk_UpdateCompanyScene(void *object, u32 arg1, u32 arg2, u32 arg3) {

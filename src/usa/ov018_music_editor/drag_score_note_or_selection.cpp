@@ -21,7 +21,7 @@ void RefreshDrumColumnNotes(NoteEditor *, long step);
 void RefreshPatternOverview(NoteEditor *);
 void DrawScoreGridTiles(NoteEditor *);
 void ResetEditorIdleTimer(NoteEditor *);
-void UpdateNoteSelectionHighlight_021eaf3c(NoteEditor *);
+void UpdateNoteSelectionHighlight(NoteEditor *);
 void PlaySoundOnce(MusicSound *, int sound);
 void ShowTrackSelectionControls(NoteEditor *);
 void PasteSelectedNotes(NoteEditor *);
@@ -146,7 +146,7 @@ extern "C" void DragScoreNoteOrSelection(NoteEditor *editor, MusicWidget *grid) 
       ClampInt_021de4e0(&editor->selectRight, 0, 192);
       DrawScoreGridTiles(editor);
       if (editor->selectLeft != oldLeft || editor->selectRight != oldRight)
-        UpdateNoteSelectionHighlight_021eaf3c(editor);
+        UpdateNoteSelectionHighlight(editor);
       PlaySoundOnce(&editor->sound23484, 47);
       ResetEditorIdleTimer(editor);
       break;

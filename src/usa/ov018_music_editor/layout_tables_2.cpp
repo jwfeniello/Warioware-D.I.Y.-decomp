@@ -22,24 +22,24 @@ struct Scene : SceneBase, Control {
   void BeginPatternCopySelection();
   void BeginSoundControlEdit();
   void BeginSoundSelection();
-  void CallWithFlagTrue_021f3264();
-  void CallWithFlagTrue_021f32dc();
+  void ShowWideSlotWidgetsA();
+  void ShowWideSlotWidgetsB();
   void ChooseSoundPanelPosition();
   void CloseArrangementInstrumentPicker();
   void CloseArrangementPanPicker();
   void CloseArrangementVolumePicker();
   void ConfirmSoundEditorSaveRoute();
   void DragArrangementEndMarker();
-  void DragArrangementPattern_021f0e64();
+  void DragArrangementPattern();
   void DragTempoSlider();
   void DrawArrangementInstrumentFrame();
   void DrawArrangementPickerFrame();
   void DropArrangementEndMarker();
   void DropArrangementPattern();
-  void ExitMusicEditorToSceneMode4_Style3();
-  void ExitMusicEditorToSceneMode4_Style5();
-  void ExitMusicEditorToSceneMode4_Style5_Flag1();
-  void ExitSceneAndClearFlag_021f3438();
+  void GoImportPhraseFromGames();
+  void GoImportPhraseFromRecords();
+  void GoImportPhraseFromRecordsFresh();
+  void ExitSceneAndClearFlag();
   void GrabArrangementEndMarker();
   void HandleArrangementPauseButton();
   void HandleArrangementPlayButton();
@@ -47,15 +47,15 @@ struct Scene : SceneBase, Control {
   void InitSoundControlPositionAndHide();
   void MoveArrangementPattern();
   void OpenArrangementBarMenu();
-  void OpenPromptWithModeFlag_021f3378();
-  void OpenSoundControlSelectionPrompt_021f1c64();
+  void ShowArrangementButtonHint();
+  void OpenSoundControlSelectionPrompt();
   void OpenTrackSettingPicker();
   void PasteCopiedSoundPattern();
   void PrepareSongEditorExit();
   void RedoArrangementEdit();
-  void RefreshSoundPatternArrangement_021efb48();
+  void RefreshSoundPatternArrangement();
   void RefreshSoundPatternPrompt();
-  void ResetAnimationAndClearSceneFlag_021f4ac0();
+  void FinishArrangementWidgetMotion();
   void ResetButtonAndUpdatePatternToggle();
   void ResetCallbackAndClearFlags();
   void ResetPanelCursorPositions();
@@ -68,15 +68,15 @@ struct Scene : SceneBase, Control {
   void SelectArrangementVolumeOption();
   void SelectAvailableSlot();
   void SelectPanPickerOption();
-  void SetVisibleFalse_021f32ec();
-  void SetVisibleFalse_021f330c();
-  void SetVisibleTrue_021f32fc();
-  void SetVisibleTrue_021f331c();
-  void SetupPanelPrompt_021ef5b0();
+  void HideNarrowSlotWidgetsA();
+  void HideNarrowSlotWidgetsB();
+  void ShowNarrowSlotWidgetsA();
+  void ShowNarrowSlotWidgetsB();
+  void SetupPanelPrompt();
   void SetupSoundPanel();
   void ShowSoundEditorControls();
   void ShowSoundPanelPrompt();
-  void StartTransitionAndSetCursor_021ef888();
+  void StartTransitionAndSetCursor();
   void SwitchSelectedSoundTrack();
   void TogglePlayButton();
   void ToggleSongOptionButton();
@@ -104,7 +104,7 @@ struct LayoutRecord {
 #pragma force_active on
 static const SceneHandler onSelectArrangementBar_5 = &Scene::SelectArrangementBar;
 static const SceneHandler onAnimateArrangementUndoButton = &Scene::AnimateArrangementUndoButton;
-static const SceneHandler onOpenSoundControlSelectionPrompt_021f1c64 = &Scene::OpenSoundControlSelectionPrompt_021f1c64;
+static const SceneHandler onOpenSoundControlSelectionPrompt = &Scene::OpenSoundControlSelectionPrompt;
 static const SceneHandler onResetSoundPromptControls = &Scene::ResetSoundPromptControls;
 static const SceneHandler onSelectArrangementBar_6 = &Scene::SelectArrangementBar;
 static const SceneHandler onOpenArrangementBarMenu = &Scene::OpenArrangementBarMenu;
@@ -146,48 +146,48 @@ static const SceneHandler onSelectPanPickerOption_3 = &Scene::SelectPanPickerOpt
 static const SceneHandler onSelectPanPickerOption_2 = &Scene::SelectPanPickerOption;
 static const SceneHandler onSelectPanPickerOption = &Scene::SelectPanPickerOption;
 static const SceneHandler onDrawArrangementInstrumentFrame = &Scene::DrawArrangementInstrumentFrame;
-static const SceneHandler onCallWithFlagTrue_021f32dc = &Scene::CallWithFlagTrue_021f32dc;
+static const SceneHandler onShowWideSlotWidgetsB = &Scene::ShowWideSlotWidgetsB;
 static const SceneHandler onUnlockArrangementPickerB_2 = &Scene::UnlockArrangementPickerB;
 static const SceneHandler onApplyArrangementInstrument = &Scene::ApplyArrangementInstrument;
-static const SceneHandler onOpenPromptWithModeFlag_021f3378 = &Scene::OpenPromptWithModeFlag_021f3378;
+static const SceneHandler onShowArrangementButtonHint = &Scene::ShowArrangementButtonHint;
 static const SceneHandler onAnimateArrangementPanFigure = &Scene::AnimateArrangementPanFigure;
 static const SceneHandler onSetupSoundPanel = &Scene::SetupSoundPanel;
 static const SceneHandler onUnlockArrangementPickerC = &Scene::UnlockArrangementPickerC;
 static const SceneHandler onSelectArrangementBar_13 = &Scene::SelectArrangementBar;
-static const SceneHandler onSetVisibleTrue_021f32fc = &Scene::SetVisibleTrue_021f32fc;
+static const SceneHandler onShowNarrowSlotWidgetsA = &Scene::ShowNarrowSlotWidgetsA;
 static const SceneHandler onHandleArrangementPlayButton_4 = &Scene::HandleArrangementPlayButton;
 static const SceneHandler onCloseArrangementPanPicker = &Scene::CloseArrangementPanPicker;
 static const SceneHandler onDragTempoSlider = &Scene::DragTempoSlider;
 static const SceneHandler onApplySecondSoundPatternAndPrompt = &Scene::ApplySecondSoundPatternAndPrompt;
-static const SceneHandler onRefreshSoundPatternArrangement_021efb48 = &Scene::RefreshSoundPatternArrangement_021efb48;
+static const SceneHandler onRefreshSoundPatternArrangement = &Scene::RefreshSoundPatternArrangement;
 static const SceneHandler onBeginSoundControlEdit = &Scene::BeginSoundControlEdit;
-static const SceneHandler onSetVisibleFalse_021f330c = &Scene::SetVisibleFalse_021f330c;
-static const SceneHandler onExitMusicEditorToSceneMode4_Style5_Flag1 = &Scene::ExitMusicEditorToSceneMode4_Style5_Flag1;
-static const SceneHandler onSetVisibleTrue_021f331c = &Scene::SetVisibleTrue_021f331c;
+static const SceneHandler onHideNarrowSlotWidgetsB = &Scene::HideNarrowSlotWidgetsB;
+static const SceneHandler onGoImportPhraseFromRecordsFresh = &Scene::GoImportPhraseFromRecordsFresh;
+static const SceneHandler onShowNarrowSlotWidgetsB = &Scene::ShowNarrowSlotWidgetsB;
 static const SceneHandler onSwitchSelectedSoundTrack = &Scene::SwitchSelectedSoundTrack;
-static const SceneHandler onExitSceneAndClearFlag_021f3438_4 = &Scene::ExitSceneAndClearFlag_021f3438;
+static const SceneHandler onExitSceneAndClearFlag_4 = &Scene::ExitSceneAndClearFlag;
 static const SceneHandler onBeginSoundSelection = &Scene::BeginSoundSelection;
 static const SceneHandler onPrepareSongEditorExit = &Scene::PrepareSongEditorExit;
-static const SceneHandler onExitMusicEditorToSceneMode4_Style5 = &Scene::ExitMusicEditorToSceneMode4_Style5;
+static const SceneHandler onGoImportPhraseFromRecords = &Scene::GoImportPhraseFromRecords;
 static const SceneHandler onConfirmSoundEditorSaveRoute = &Scene::ConfirmSoundEditorSaveRoute;
 static const SceneHandler onShowSoundEditorControls = &Scene::ShowSoundEditorControls;
-static const SceneHandler onExitSceneAndClearFlag_021f3438_3 = &Scene::ExitSceneAndClearFlag_021f3438;
+static const SceneHandler onExitSceneAndClearFlag_3 = &Scene::ExitSceneAndClearFlag;
 static const SceneHandler onSelectArrangementBar_12 = &Scene::SelectArrangementBar;
 static const SceneHandler onSelectArrangementBar_11 = &Scene::SelectArrangementBar;
 static const SceneHandler onUnlockArrangementPickerB = &Scene::UnlockArrangementPickerB;
 static const SceneHandler onDropArrangementPattern = &Scene::DropArrangementPattern;
-static const SceneHandler onDragArrangementPattern_021f0e64 = &Scene::DragArrangementPattern_021f0e64;
+static const SceneHandler onDragArrangementPattern = &Scene::DragArrangementPattern;
 static const SceneHandler onDropArrangementEndMarker = &Scene::DropArrangementEndMarker;
 static const SceneHandler onDragArrangementEndMarker = &Scene::DragArrangementEndMarker;
 static const SceneHandler onResetCallbackAndClearFlags = &Scene::ResetCallbackAndClearFlags;
-static const SceneHandler onExitMusicEditorToSceneMode4_Style3 = &Scene::ExitMusicEditorToSceneMode4_Style3;
+static const SceneHandler onGoImportPhraseFromGames = &Scene::GoImportPhraseFromGames;
 static const SceneHandler onUndoArrangementEdit = &Scene::UndoArrangementEdit;
 static const SceneHandler onRedoArrangementEdit = &Scene::RedoArrangementEdit;
-static const SceneHandler onResetAnimationAndClearSceneFlag_021f4ac0 = &Scene::ResetAnimationAndClearSceneFlag_021f4ac0;
+static const SceneHandler onFinishArrangementWidgetMotion = &Scene::FinishArrangementWidgetMotion;
 static const SceneHandler onHandleArrangementPlayButton_3 = &Scene::HandleArrangementPlayButton;
 static const SceneHandler onResetPanelCursorPositions = &Scene::ResetPanelCursorPositions;
 static const SceneHandler onDrawArrangementPickerFrame = &Scene::DrawArrangementPickerFrame;
-static const SceneHandler onCallWithFlagTrue_021f3264 = &Scene::CallWithFlagTrue_021f3264;
+static const SceneHandler onShowWideSlotWidgetsA = &Scene::ShowWideSlotWidgetsA;
 static const SceneHandler onCloseArrangementInstrumentPicker = &Scene::CloseArrangementInstrumentPicker;
 static const SceneHandler onRefreshSoundPatternPrompt = &Scene::RefreshSoundPatternPrompt;
 static const SceneHandler onInitSoundControlPositionAndHide = &Scene::InitSoundControlPositionAndHide;
@@ -196,9 +196,9 @@ static const SceneHandler onCloseArrangementVolumePicker = &Scene::CloseArrangem
 static const SceneHandler onApplyFirstSoundPatternAndPrompt = &Scene::ApplyFirstSoundPatternAndPrompt;
 static const SceneHandler onHandleArrangementPlayButton_2 = &Scene::HandleArrangementPlayButton;
 static const SceneHandler onOpenArrangementBarMenu_2 = &Scene::OpenArrangementBarMenu;
-static const SceneHandler onStartTransitionAndSetCursor_021ef888 = &Scene::StartTransitionAndSetCursor_021ef888;
+static const SceneHandler onStartTransitionAndSetCursor = &Scene::StartTransitionAndSetCursor;
 static const SceneHandler onPasteCopiedSoundPattern = &Scene::PasteCopiedSoundPattern;
-static const SceneHandler onSetupPanelPrompt_021ef5b0 = &Scene::SetupPanelPrompt_021ef5b0;
+static const SceneHandler onSetupPanelPrompt = &Scene::SetupPanelPrompt;
 static const SceneHandler onSelectAvailableSlot = &Scene::SelectAvailableSlot;
 static const SceneHandler onHandleArrangementPlayButton = &Scene::HandleArrangementPlayButton;
 static const SceneHandler onResetButtonAndUpdatePatternToggle_2 = &Scene::ResetButtonAndUpdatePatternToggle;
@@ -213,11 +213,11 @@ static const SceneHandler onHandleArrangementStopButton_2 = &Scene::HandleArrang
 static const SceneHandler onHandleArrangementPauseButton = &Scene::HandleArrangementPauseButton;
 static const SceneHandler onHandleArrangementStopButton = &Scene::HandleArrangementStopButton;
 static const SceneHandler onBeginPatternCopySelection = &Scene::BeginPatternCopySelection;
-static const SceneHandler onSetVisibleFalse_021f32ec = &Scene::SetVisibleFalse_021f32ec;
+static const SceneHandler onHideNarrowSlotWidgetsA = &Scene::HideNarrowSlotWidgetsA;
 static const SceneHandler onChooseSoundPanelPosition = &Scene::ChooseSoundPanelPosition;
-static const SceneHandler onExitSceneAndClearFlag_021f3438_2 = &Scene::ExitSceneAndClearFlag_021f3438;
+static const SceneHandler onExitSceneAndClearFlag_2 = &Scene::ExitSceneAndClearFlag;
 static const SceneHandler onActivateArrangementPanel = &Scene::ActivateArrangementPanel;
-static const SceneHandler onExitSceneAndClearFlag_021f3438 = &Scene::ExitSceneAndClearFlag_021f3438;
+static const SceneHandler onExitSceneAndClearFlag = &Scene::ExitSceneAndClearFlag;
 static const SceneHandler onResetButtonAndUpdatePatternToggle = &Scene::ResetButtonAndUpdatePatternToggle;
 static const SceneHandler onSelectArrangementBar_8 = &Scene::SelectArrangementBar;
 static const SceneHandler onSelectArrangementBar_7 = &Scene::SelectArrangementBar;
@@ -239,7 +239,7 @@ extern "C" { const LayoutRecord gSongSettingsLayout[] = {
 #pragma section TABLE_0220a8a4 begin
 extern "C" { const LayoutRecord gUsedSlotLayout[] = {
   {0x10, 106, 143, 24, 8, {134, 0, 0, 0}, -1, 7, 0, static_cast<ControlHandler>(onBeginPatternCopySelection)},
-  {0x10, 164, 143, 24, 8, {136, 0, 0, 0}, -1, 11, 0, static_cast<ControlHandler>(onSetupPanelPrompt_021ef5b0)},
+  {0x10, 164, 143, 24, 8, {136, 0, 0, 0}, -1, 11, 0, static_cast<ControlHandler>(onSetupPanelPrompt)},
   {0x10, 223, 143, 24, 8, {130, 0, 0, 0}, -1, 7, 0, static_cast<ControlHandler>(onOpenArrangementBarMenu)},
 }; }
 #pragma section TABLE_0220a8a4 end
@@ -255,7 +255,7 @@ extern "C" { const LayoutRecord gBlankSlotLayout[] = {
 #pragma define_section TABLE_0220a964 ".wwdata.0220a964" abs32 RW
 #pragma section TABLE_0220a964 begin
 extern "C" { const LayoutRecord gArrangementC1FCLayout[] = {
-  {0x10, 218, 143, 18, 8, {0, 0, 0, 0}, -1, 7, 0, static_cast<ControlHandler>(onStartTransitionAndSetCursor_021ef888)},
+  {0x10, 218, 143, 18, 8, {0, 0, 0, 0}, -1, 7, 0, static_cast<ControlHandler>(onStartTransitionAndSetCursor)},
   {0x10, 111, 143, 18, 8, {3, 0, 0, 0}, -1, 6, 0, static_cast<ControlHandler>(onActivateArrangementPanel)},
   {0x10, 18, 67, 10, 10, {173, 0, 0, 0}, -1, -1, 0},
 }; }
@@ -283,7 +283,7 @@ extern "C" { const LayoutRecord gArrangementPlaybackLayout[] = {
 #pragma section TABLE_0220a79c begin
 extern "C" { const LayoutRecord gUndoButtonLayout[] = {
   {0x10, 22, 144, 16, 16, {401, 0, 0, 0}, 1507339, 27, 0, static_cast<ControlHandler>(onAnimateArrangementUndoButton)},
-  {0x10, 52, 144, 16, 16, {408, 0, 0, 0}, -1, 26, 0, static_cast<ControlHandler>(onOpenSoundControlSelectionPrompt_021f1c64)},
+  {0x10, 52, 144, 16, 16, {408, 0, 0, 0}, -1, 26, 0, static_cast<ControlHandler>(onOpenSoundControlSelectionPrompt)},
 }; }
 #pragma section TABLE_0220a79c end
 

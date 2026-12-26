@@ -3,7 +3,7 @@ typedef unsigned char u8;
 #include "wwdiy/graphics_editor.h"
 #include "wwdiy/decls/main_game_systems.h"
 
-void DrawGraphicsEditorBrushPanel_021f33b0(GraphicsEditor *);
+void DrawGraphicsEditorBrushPanel(GraphicsEditor *);
 
 /* Press handler of the brush panel button: flips brushPanelSetting and
  * makes brushPanelShown follow it, animates the button (last argument -1
@@ -23,6 +23,6 @@ void ToggleBrushPanelButton(GraphicsEditor *editor, GraphicsWidget *button)
   {
     ShowButtonStateAndPlaySound(editor, button, 1, 1, 0);
   }
-  DrawGraphicsEditorBrushPanel_021f33b0(editor);
+  DrawGraphicsEditorBrushPanel(editor);
   ShowTimedButtonHint(editor, button, (s32) editor->brushPanelShown, 0);
 }

@@ -4,14 +4,14 @@ ov017 holds the two scene objects of the graphics editor:
 
 - **Paint screen** (`GraphicsEditor`, at least 0x23E60 bytes): built by
   `ConstructGraphicsEditorPaintScene` (021de4e0), destroyed by
-  `DestructGraphicsEditorScene_021df070`; functions 021de4e0-021f662c. It
+  `DestructGraphicsEditorScene`; functions 021de4e0-021f662c. It
   edits one picture: a background, an object animation frame, a record
   slot or a part of one of them (`enum GraphicsEditTarget`), with the tools
   (pencil and shapes, stamps, text, selection, eraser), colours, zoom and
   scrolling, undo, the frame picker and the frames of an object animation.
 - **Object screen** (`GraphicsObjectMenu`, at least 0x1B234 bytes): built by
-  `ConstructGraphicsEditorScene_021f669c`, destroyed by
-  `DestructGraphicsEditorPanel_021f6b84`; functions 021f669c-021ff8b8. It
+  `ConstructGraphicsEditorScene`, destroyed by
+  `DestructGraphicsEditorPanel`; functions 021f669c-021ff8b8. It
   creates an object (name, size), lists the four animations of an object
   and creates, copies, deletes, renames and plays them; `EnterGraphicsSceneMode`
   opens the paint screen (scene 0xB) on the chosen animation.
@@ -68,7 +68,7 @@ animation starts and cleared by its end callback; it probably blocks input.
 | `GraphicsFont` | 8 | NNS font (`NNS_G2dFontInitAuto`) |
 | `GraphicsSound` | 8 | Sound handle. `PlaySoundEffect` plays an effect; `PlaySoundOnce` (02005bbc, really "play once") starts a sound unless one plays; `StopSoundPlayer` stops it |
 | `GraphicsCallback` | 8 | A CodeWarrior pointer to member function, copied whole. `target_020bfc00` is the empty one. Entries taken from a scene's callback table get their this adjustment lowered by 0x70 |
-| `GraphicsTextEditor` | 0xB64C | The text input editor of the object screen's name screens: +0x0C `timer`, +0x5C `updateCallback`, +0xB4 `callback` (animation end; `RestartControlAnimation(editor, 8)` closes it), +0xAC30 `buttons[2]`, +0xB62A `buttonIcon` (`SetScrollValueBottom_021fb984`), +0xB630 `confirmCallback` and +0xB638 `cancelCallback` |
+| `GraphicsTextEditor` | 0xB64C | The text input editor of the object screen's name screens: +0x0C `timer`, +0x5C `updateCallback`, +0xB4 `callback` (animation end; `RestartControlAnimation(editor, 8)` closes it), +0xAC30 `buttons[2]`, +0xB62A `buttonIcon` (`SetScrollValueBottom`), +0xB630 `confirmCallback` and +0xB638 `cancelCallback` |
 | `GraphicsAppState` | - | The app state `021cad24`: +0xB08 `saveNeeded`, +0xB2C `game`, the microgame being edited (`021cb850`) |
 
 `GRAPHICS_SET_ACTIVE` writes the `active` bit with masks, for the places
@@ -89,7 +89,7 @@ where a bitfield store compiles in another order.
 | `021a2c84` / `021a2bc0` | part width / height in tiles | targets 3-5: canvas size and size of the copied region |
 | `021a2bc4` / `021a2b8c` | part source x / y in tiles | `SetupGraphicsCanvasView` copies the region from there; skipped while `021a2b63` is set |
 | `020c0b5c` (s16) | tool to start with | `SaveSelectionAndExitScene` stores the tool into it |
-| `020c94f4` | screen settings (`ScreenSettings` in wwdiy/microgame_play.h), 0x128 bytes per screen | +0x10 the visible layers: `ShowGraphicsEditorMainControls` sets 0x1B (main) and 0x1F (sub), `OpenEditorObjectGridPanel_021ebf90` 0x16 and 0x10; `UpdateCanvasZoom` writes the BG3 matrix words 0x94-0xA0 and 0xAC/0xB0 (*probably the affine transform* of the canvas); +0x0C is the busy word that picks the fade mode; +0x114 and the sub screen's +0x70 are written with unknown meaning |
+| `020c94f4` | screen settings (`ScreenSettings` in wwdiy/microgame_play.h), 0x128 bytes per screen | +0x10 the visible layers: `ShowGraphicsEditorMainControls` sets 0x1B (main) and 0x1F (sub), `OpenEditorObjectGridPanel` 0x16 and 0x10; `UpdateCanvasZoom` writes the BG3 matrix words 0x94-0xA0 and 0xAC/0xB0 (*probably the affine transform* of the canvas); +0x0C is the busy word that picks the fade mode; +0x114 and the sub screen's +0x70 are written with unknown meaning |
 | `021cad24` | app state | `GraphicsAppState`; `021cb850` is its `game`, and `021a2d24` + 0x28B2C the same address (`RefreshObjectSlotIcons`) |
 | `02202600` / `02205524` | the callback tables of the paint and object screens | see "Callback tables" |
 
@@ -136,7 +136,7 @@ frame count and `GetObjectArtRate` its speed.
 | `0x1BE28` | `fadeControl`, callback 0x1BEDC | the screen fade (`SceneFade`); no input while `fadeMode` (0x1BEF4) is set |
 | `0x1C380` | `toolCursors[5]` | [2] moved to the chosen tool, [3] `TOOL_HIGHLIGHT` on the chosen colour, stamp or glyph, [4] slid in by `ExitGraphicsZoomedEditMode` |
 | `0x1CAB0` | `sweepWidgets[2]` | the animated canvas clear (see "Canvas clear effects") |
-| `0x2A4C` | `tilemaps[14]` | [0] `CopyWholeTilemap`, [5]/[6] window frames, [9]/[10] prompt windows, [12]/[13] the tile cost panel (`DrawObjectSizeChange_021eda54`) |
+| `0x2A4C` | `tilemaps[14]` | [0] `CopyWholeTilemap`, [5]/[6] window frames, [9]/[10] prompt windows, [12]/[13] the tile cost panel (`DrawObjectSizeChange`) |
 | `0x2524` | `images2524[2]` | [0] the colour icons, one 16 px row a page, with the button frame in column 15; [1] the stamp category's icons, 11 a row, one row a page |
 | `0x25C4` | `promptImage` | the frame picker's prompt |
 | `0x25EC` | `objectBackdrop` | the moving pattern behind an object's transparent pixels, shown by `backdropSprites` (0xF358) |
@@ -144,7 +144,7 @@ frame count and `GetObjectArtRate` its speed.
 
 Main buttons: [1] `BUTTON_PANEL` (hidden while `editorPanelOpen`), [1]-[3]
 panel buttons, [4] zoom icon, [5] probably the next colour page, [8]-[10]
-selection buttons, [12]-[15] reset by `FinishGraphicsToolStep_021f4ea4`,
+selection buttons, [12]-[15] reset by `FinishGraphicsToolStep`,
 [16]-[18] text panel, [19]/[20] probably the page arrows, [21] page icon
 (0xF1 stamps, 0xF2 text), [24] 16x16 piece panel, [25] `BUTTON_UNDO`,
 [26]/[27] zoom in/out (icons 0xCE / 0xD2 at the limit), [28]-[31]
@@ -283,7 +283,7 @@ Two stages, moved between by sliding `pickerAnimationPanel` and
    (`ReturnToFramePickerAnimations`).
 
 `pickerAnimation` / `pickerFrame` (0x1CDBC / 0x1CDC0) are the picks;
-`ConfigureSelectionPrompt_021eae30` (message 0xE0002) probably opens the
+`PressCelImportButton` (message 0xE0002) probably opens the
 picker as the copy frame button.
 
 ### The loaded record and the guide picture
@@ -319,7 +319,7 @@ sweep (`sweepWidgets[1]` moves up one line per frame with
 `MoveCanvasSweepWidgets`, `ClearCanvasSweepRow` fills the row
 at its y), 021e9d64 `ApplyCanvasToolStep_ResizeBuffer`, 021e9e80
 `ApplyCanvasToolStep_FreeBuffer`, 021e9f88 `ApplyCanvasToolStep_BurstParticle`.
-`effectRunning` (0x1CDA1) is set while one runs; `FinishGraphicsToolStep_021f4ea4`
+`effectRunning` (0x1CDA1) is set while one runs; `FinishGraphicsToolStep`
 ends it.
 
 ### The blank colour
@@ -373,7 +373,7 @@ on entry (`021a2c68` = 0) it opens the name editor on the object's name
 with `CommitObjectName` / `CancelObjectName` as confirm /
 cancel; cancelling deletes the object (`DeleteObjectArt`) and leaves.
 
-**New object.** After the name, `ClearFlagAndRefresh_021fc49c` opens the
+**New object.** After the name, `ClearFlagAndRefresh` opens the
 size picker (`OpenObjectSizePicker`): `SelectObjectSize` chooses a
 size, greying OK when a frame of it does not fit; back
 (`PressObjectSizeBack`) returns to the object name; OK
@@ -445,8 +445,8 @@ the this adjustment by 0x70. Paint screen (02202600), entries seen: 5
 `FinishCelImport`, 86 `ShowFramePickerFrames`, 108
 `ApplyCanvasToolStep_LineFill`, 110 `SwapCanvasUndoBuffer`, 111 and
 113 `SetEnabledTrue`, 115 `ScaleInFontHintIcon`, 117
-`OpenEditorObjectGridPanel_021ebf90`, 120 `CancelFontStylePrompt`,
-124 `ResetAnimationAndClearSceneFlag_021eec68`, 127
+`OpenEditorObjectGridPanel`, 120 `CancelFontStylePrompt`,
+124 `FinishGraphicsButtonMotion`, 127
 `DrawGraphicsEditorHintText`, 132 `FinishAddCelPrompt`, 136
 `CancelFontColorPrompt`, 139 `OpenGraphicsEditorModeSubPanel`.
 
@@ -468,7 +468,7 @@ Object screen (02205524, listed in
 | 29 | `ReturnToObjectNameEditor` | back to the object name |
 | 31 | `RefreshGraphicsView` | cost summary of the size prompt |
 | 32 | `OpenFrameResizeScreen` | |
-| 33 / 34, 39 | `OpenObjectFrameEditor` / `ClearFlagAndRefresh_021fc49c` | back to the object screen / on to the size picker |
+| 33 / 34, 39 | `OpenObjectFrameEditor` / `ClearFlagAndRefresh` | back to the object screen / on to the size picker |
 | 35 / 36 / 37 | `FadeToPaintScreen` / `CancelNewAnimationName` / `CommitNewAnimationName` | the new animation's name |
 | 38, 59 | `LeaveGraphicsObjectMenuScene` | fade end: leaves the scene |
 | 40 / 41 | `CancelObjectName` / `CommitObjectName` | cancel / confirm of the object name |
@@ -487,7 +487,7 @@ Object screen (02205524, listed in
 | 66 | `ResetObjectFrameEditor` | fade end: the object screen |
 | 69 / 45 | `PressObjectSizeOk` / `PressObjectSizeBack` | OK / back of the size picker |
 | 71 | `OpenAnimationNameEditor` | opens the animation name editor |
-| 72 / 73 / 74 | `AnimateAnimationDeletion` / `RefreshObjectFramePreview` / `PlaySoundEffect24` | the delete prompt |
+| 72 / 73 / 74 | `AnimateAnimationDeletion` / `RefreshObjectFramePreview` / `PlayAnimationDeleteSound` | the delete prompt |
 | 75 | `SelectAnimationCopyDestination` | |
 | 76 / 77 | `PressCopyCancel` / `PressCopyOk` | cancel / OK of a copy inside the object |
 | 79 / 80 | `OpenAnimationSourceSelectorAndRefresh` / `StartAnimationSourceSelector` | |
@@ -537,7 +537,7 @@ Shapes kept because the plain form compiles differently (each was tested):
 - Digits and the text button use explicit `_s32_div_f` calls and read the
   remainder through `target_020b3f68_pair` where `/` and `%` compile to
   multiplications.
-- `ConstructGraphicsEditorScene_021f669c` declares the member constructors
+- `ConstructGraphicsEditorScene` declares the member constructors
   without parameters, returning int.
 - `SetupGraphicsCanvasView` copies callbacks as two-word arrays and indexes
   `canvas[frame][i]` in every statement of its loop.

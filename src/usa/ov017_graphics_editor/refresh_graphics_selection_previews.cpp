@@ -8,7 +8,7 @@ extern "C" {
 extern u8 gMessageBank[];
 extern int gGraphicsEditObject, gGraphicsEditFrame, gGraphicsEditAnimation;
 int GetObjectSize(u8 *, int), GetObjectArtFrameCount(u8 *, int, int), GetSpriteTileNumber(u8 *image);
-u8 *GetObjectFrameTiles_02031498(u8 *, int, int, int), *AllocWithFlags(u32 size, int);
+u8 *GetObjectFrameTiles(u8 *, int, int, int), *AllocWithFlags(u32 size, int);
 char *GetObjectArtName(u8 *, int, int), *GetMessageString(u8 *, int);
 void ConstructImageBuffer(GraphicsSurface *), DestructImageBuffer(GraphicsSurface *),
     InitObjectFrameCanvas(GraphicsSurface *, int size),
@@ -16,7 +16,7 @@ void ConstructImageBuffer(GraphicsSurface *), DestructImageBuffer(GraphicsSurfac
     FreeHeapLocked(void *), CopyToVram(int target, void *, u32 offset, u32 size),
     SetEntryAnimation(GraphicsWidget *, int, int animation),
     SetSpriteAnimationIndex(u8 *image, short animation),
-    DrawSpriteText_020376c4(GraphicsWidget *, char *, int),
+    DrawColoredSpriteText(GraphicsWidget *, char *, int),
     PlaceDisplayObjectAt(GraphicsWidget *, void *);
 }
 
@@ -67,12 +67,12 @@ extern "C" void RefreshGraphicsSelectionPreviews(GraphicsEditor *editor) {
                 WritePackedTileRegion(&preview, packed);
                 FreeHeapLocked(packed);
             } else
-                WritePackedTileRegion(&preview, GetObjectFrameTiles_02031498(
+                WritePackedTileRegion(&preview, GetObjectFrameTiles(
                                                     EDITED_GAME, gGraphicsEditObject, i, 0));
             CopyToVram(GRAPHICS_MAIN_ENGINE | GRAPHICS_OBJ, preview.pixels, tile << 7, preview.size);
         } else
             SetSpriteAnimationIndex(icon->image, size + ICON_EMPTY_ANIMATION);
-        DrawSpriteText_020376c4(&editor->pickerWidgets[PICKER_ANIMATION_NAMES + i],
+        DrawColoredSpriteText(&editor->pickerWidgets[PICKER_ANIMATION_NAMES + i],
                                 count != 0 ? GetObjectArtName(EDITED_GAME, gGraphicsEditObject, i)
                                            : GetMessageString(gMessageBank, TEXT_NO_ANIMATION),
                                 1);

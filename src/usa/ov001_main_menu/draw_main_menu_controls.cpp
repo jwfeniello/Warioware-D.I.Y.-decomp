@@ -1,0 +1,23 @@
+typedef unsigned int u32;
+
+/* The scene's control (SceneBase.control at 0x38), as far as its vtable is
+ * used here. */
+struct MenuControl {
+    virtual void method_0();
+    virtual void method_1();
+    virtual void method_2();
+    virtual void method_3();
+    virtual void method_4();
+    virtual void method_5();
+    virtual void method_6();
+    virtual void method_7();
+    virtual int method_8(...);
+};
+
+/* Calls virtual slot 8 of the main menu scene's control (meaning unknown). */
+extern "C" void DrawMainMenuControls(void *menu)
+
+{
+  ((MenuControl *)(((int)menu + 0x38)))->method_8();
+  return;
+}

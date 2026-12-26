@@ -218,7 +218,7 @@ typedef struct MusicListControl {
     short touchWidth;                  /* 0x1A half its size, as MenuSprite.touchWidth */
     short touchHeight;                 /* 0x1C */
     unsigned char pad1E[0x20 - 0x1E];
-    unsigned char flags;               /* 0x20 bit 7 set and cleared by SetSoundEditorPanelFlags_021e6f48 */
+    unsigned char flags;               /* 0x20 bit 7 set and cleared by SetSoundEditorPanelFlags */
     /* 0x21 Bit 0 is set for the fade, bit 3 for the two touch areas; `held`
      * is MusicWidget.held. */
     unsigned char state0 : 1;
@@ -535,7 +535,7 @@ typedef char music_menu_control_size_check[sizeof(MusicMenuControl) == 0xD8 ? 1 
 #define PICKER_DEMO_STEPS 16      /* steps of the demo phrase; demoStep = 16 stops it */
 
 /* The instrument, volume and pan picker panel (0x828C bytes) of both
- * scenes, built by ConstructSoundMenuControl_021de6f0 and freed by
+ * scenes, built by ConstructSoundMenuControl and freed by
  * DestructInstrumentPicker. Each MusicWidgetList is followed by its
  * widgets: list380 / widgets458 are the melodic page (shown while track is
  * not 4), list3DD8 / widgets3EB0 the rhythm page. Instruments are
@@ -630,22 +630,22 @@ enum NoteEditorCallback {
     NOTE_CB_GENERATOR_STEP = 27,     /* StopSongPlayback */
     NOTE_CB_PAN_MARKER = 29,         /* AnimateTrackSliderTowardValue */
     NOTE_CB_GENERATOR_RESTORE = 57,  /* RestoreTrackSettingsFromBackup */
-    NOTE_CB_GENERATOR_COMPOSE = 58,  /* ComposeAndRefreshMusicTrack_021e794c */
+    NOTE_CB_GENERATOR_COMPOSE = 58,  /* ComposeAndRefreshMusicTrack */
     NOTE_CB_GENERATOR_KEEP = 59,     /* KeepMusicSettings */
-    NOTE_CB_PICKER_GROUP = 61,       /* OpenPromptWithModeFlag_021e77bc */
+    NOTE_CB_PICKER_GROUP = 61,       /* ShowNoteEditorButtonHint */
     NOTE_CB_PICKER_INSTRUMENT = 62,  /* SetMusicSettingAndApply */
-    NOTE_CB_SPRITE_2207C_DONE = 63,  /* HideControlAndSetEntryAnimation_021e96cc */
+    NOTE_CB_SPRITE_2207C_DONE = 63,  /* FinishNoteEditorToolChange */
     NOTE_CB_KEYS_84 = 66,            /* StartKeyboardTouch, as 67 */
     NOTE_CB_KEYS_PRESS = 67,
-    NOTE_CB_GRID_LEAVE = 68,         /* DoNothing_021e8f00 */
+    NOTE_CB_GRID_LEAVE = 68,         /* OnNoteGridLeave */
     NOTE_CB_GRID_HOLD_94 = 69,       /* DragScoreNoteOrSelection */
     NOTE_CB_GRID_HOLD_8C = 70,       /* EraseScoreNoteAtTouch */
     NOTE_CB_GRID_RELEASE = 71,       /* HandleScoreTouchRelease */
-    NOTE_CB_GRID_84 = 72,            /* HandleScoreGridNoteTouch_021e7b4c, as 73 */
+    NOTE_CB_GRID_84 = 72,            /* HandleScoreGridNoteTouch, as 73 */
     NOTE_CB_GRID_PRESS = 73,
     NOTE_CB_PANEL_HOLD_94 = 74,      /* HandleSoundPanelListTouch, as 75 */
     NOTE_CB_PANEL_HOLD_8C = 75,
-    NOTE_CB_SELECT_PASTE = 76,       /* HandleSoundEditorPasteAction_021e4e90 */
+    NOTE_CB_SELECT_PASTE = 76,       /* HandleSoundEditorPasteAction */
     NOTE_CB_SELECT_TOOL = 77,        /* ApplyNoteEditorTool */
     NOTE_CB_PARTICLES = 79,          /* HideOffscreenParticles */
     NOTE_CB_SCRIPT_LEAVE = 117,      /* StopPlaybackAndShowControl */
@@ -688,7 +688,7 @@ typedef struct NoteEditor {
     unsigned char pad14[0x38 - 0x14];
     void *vtable38;                      /* 0x38 */
     unsigned char pad3C[0x58 - 0x3C];
-    unsigned char flags58;               /* 0x58 bit 7 cleared by ResetAnimationAndClearSceneFlag_021e9690 */
+    unsigned char flags58;               /* 0x58 bit 7 cleared by FinishNoteEditorWidgetMotion */
     unsigned char pad59[0x94 - 0x59];
     MusicCallback callback94;            /* 0x94 cleared by OpenSongGenerator */
     unsigned char pad9C[0xEC - 0x9C];
@@ -711,7 +711,7 @@ typedef struct NoteEditor {
     void *paletteFile;                   /* 0x24D0 */
     void *textureFile;                   /* 0x24D4 */
     /* 0x24D8 Two more heap blocks, freed with FreeHeapLocked by
-     * ReleaseSoundEditorResources_021e47a4. */
+     * ReleaseSoundEditorResources. */
     int handles24D8[2];
     int values24E0[2];                   /* 0x24E0 cleared by the constructor */
     /* 0x24E8 Built with ConstructTilemap, freed with
@@ -1013,7 +1013,7 @@ typedef struct ArrangementScene {
     unsigned char pad14[0x38 - 0x14];
     void *vtable38;                      /* 0x38 */
     unsigned char pad3C[0x58 - 0x3C];
-    unsigned char flags58;               /* 0x58 bit 7 cleared by ResetAnimationAndClearSceneFlag_021e9690 */
+    unsigned char flags58;               /* 0x58 bit 7 cleared by FinishNoteEditorWidgetMotion */
     unsigned char pad59[0x94 - 0x59];
     MusicCallback callback94;            /* 0x94 cleared by OpenSongGenerator */
     unsigned char pad9C[0xEC - 0x9C];

@@ -6,7 +6,7 @@ extern "C" {
 extern MemberCallbackRecord gMicrogameEditorCallbacks[];  /* the editor's member callbacks */
 extern MemberCallbackRecord gNoCallback;    /* the empty callback */
 void SetMicrogameObjectsVisible(EditorDisplay *, int visible),
-    PositionEditorPanel_02204164(MicrogameEditor *, MemberCallbackRecord onFinish);
+    SlidePreviewPanelToTop(MicrogameEditor *, MemberCallbackRecord onFinish);
 void RefreshAnimationFrameControls(MicrogameEditor *);
 void LoadEditorPanelBackground(MicrogameEditor *);
 }
@@ -27,7 +27,7 @@ extern "C" void ShowFramePreviewPage(MicrogameEditor *editor) {
   SetControlVisibility(&editor->examplePanel, 0);
   SetControlVisibility(&editor->panel117F0, 0);
   RefreshAnimationFrameControls(editor);
-  PositionEditorPanel_02204164(editor, gNoCallback);
+  SlidePreviewPanelToTop(editor, gNoCallback);
   {
     MemberCallbackRecord p = {
         gMicrogameEditorCallbacks[FRAME_PAGE_UPDATE_CALLBACK].functionAddress,

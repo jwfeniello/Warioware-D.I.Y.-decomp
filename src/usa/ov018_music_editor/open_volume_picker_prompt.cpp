@@ -13,7 +13,7 @@ extern int gMusicEditPatternIndex, gMusicEditTrack;
  * table. */
 extern short OpenVolumePickerPrompt_data_0220839a[], OpenVolumePickerPrompt_data_0220839c[];
 int IsEditedPatternLocked(NoteEditor *);
-void SetMusicSettingSpriteFrame107(NoteEditor *, int), ShowButtonHint(NoteEditor *, MusicWidget *, int), SetPromptLayout(NoteEditor *, int, int, int, int, int, int, int, int, MusicImage *, int,
+void ShowTrackVolumeFrame(NoteEditor *, int), ShowButtonHint(NoteEditor *, MusicWidget *, int), SetPromptLayout(NoteEditor *, int, int, int, int, int, int, int, int, MusicImage *, int,
                     int, int, int, int, int, int), ShowPromptPair(NoteEditor *, MusicWidgetList *, MemberCallbackRecord, MemberCallbackRecord,
                     MemberCallbackRecord,
                         MemberCallbackRecord), LoadUpperScoreBackground(NoteEditor *);
@@ -35,7 +35,7 @@ extern "C" void OpenVolumePickerPrompt(NoteEditor *editor,
     return;
   *(MemberCallbackRecord *)&editor->callback94 = gNoCallback;
   ShowButtonStateAndPlaySound(editor, button, 0, 0, 0);
-  SetMusicSettingSpriteFrame107(editor, 1);
+  ShowTrackVolumeFrame(editor, 1);
   int option =
       (u8)EDIT_PATTERN.volume[gMusicEditTrack] + 2;
   ShowButtonHint(editor, &editor->volumePicker[option], 0);
@@ -52,7 +52,7 @@ extern "C" void OpenVolumePickerPrompt(NoteEditor *editor,
   ShowPromptPair(editor, &editor->volumePickerList, p1, p0, gNoCallback,
                   gNoCallback);
   LoadUpperScoreBackground(editor);
-  SetSoundEditorPanelFlags_021e6f48(editor, 1);
+  SetSoundEditorPanelFlags(editor, 1);
   editor->list43FC.flags &= ~128;
   PlaceDisplayObject(&editor->volumePicker[7], OpenVolumePickerPrompt_data_0220839a[option * LAYOUT_SHORTS],
                   OpenVolumePickerPrompt_data_0220839c[option * LAYOUT_SHORTS]);

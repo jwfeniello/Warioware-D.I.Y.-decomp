@@ -2,10 +2,10 @@
 
 /* Entries of the callback table, by number. */
 #define gStep73StartLeaveShelf PressShelfBack_data_022051e8
-#define gStep283RunShelfThen2570 FadeOutThenRunThen2570_data_02205878
+#define gStep283FinishShelfThenRunSecond FadeOutThenRunSecond_data_02205878
 extern SceneCallback gNoCallback;
 extern SceneCallback gStep73StartLeaveShelf;
-extern SceneCallback gStep283RunShelfThen2570;
+extern SceneCallback gStep283FinishShelfThenRunSecond;
 void ShowCase(CenterScene *, int show, int atOnce, unsigned source);
 
 /* Back on the shelf page: slides the case away and fades out - the touch
@@ -25,7 +25,7 @@ void PressShelfBack(CenterScene *scene, int atOnce) {
 }
 
 /* Fades both screens out; then onPicked2 runs. */
-void FadeOutThenRunThen2570(CenterScene *scene) {
+void FadeOutThenRunSecond(CenterScene *scene) {
     extern void SetCenterStep();
     extern void StartCenterFadeOut();
     int touchScreen;
@@ -33,6 +33,6 @@ void FadeOutThenRunThen2570(CenterScene *scene) {
 
     topScreen = 1;
     touchScreen = 1;
-    StartCenterFadeOut(scene, gStep283RunShelfThen2570, 1U, topScreen, touchScreen);
+    StartCenterFadeOut(scene, gStep283FinishShelfThenRunSecond, 1U, topScreen, touchScreen);
     SetCenterStep(scene, 0, gNoCallback);
 }

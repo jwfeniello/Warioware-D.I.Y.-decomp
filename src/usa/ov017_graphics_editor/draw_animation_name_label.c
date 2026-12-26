@@ -9,7 +9,7 @@ extern u8 *gSaveWriteRecord; /* the current game: GraphicsAppState.game of 021ca
 u8 *GetObjectArtName(u8 *, s32, s32);
 s32 GetObjectArtFrameCount(u8 *, s32, s32);
 u8 *GetMessageString(u8 *, s32);
-void DrawSpriteText_020376c4(GraphicsWidget *, u8 *, s32);
+void DrawColoredSpriteText(GraphicsWidget *, u8 *, s32);
 
 #define MESSAGE_NO_ANIMATION 0x24
 #define NAME_TEXT_COLOR 0xE
@@ -25,5 +25,5 @@ void DrawAnimationNameLabel(GraphicsObjectMenu *menu) {
   } else {
     name = GetMessageString(gMessageBank, MESSAGE_NO_ANIMATION);
   }
-  DrawSpriteText_020376c4(&menu->framePanelWidgets[ANIMATION_NAME_LABEL], name, NAME_TEXT_COLOR);
+  DrawColoredSpriteText(&menu->framePanelWidgets[ANIMATION_NAME_LABEL], name, NAME_TEXT_COLOR);
 }

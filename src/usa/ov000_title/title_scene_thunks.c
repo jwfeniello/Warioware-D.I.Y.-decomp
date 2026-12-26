@@ -11,14 +11,14 @@ extern u32 DestructTitleScene(void *object, u32 arg1, u32 arg2, u32 arg3);
 extern u32 DeleteTitleScene(void *object, u32 arg1, u32 arg2, u32 arg3);
 extern u32 EnterTitleScene(void *object, u32 arg1, u32 arg2, u32 arg3);
 extern u32 UpdateTitleSequence(void *object, u32 arg1, u32 arg2, u32 arg3);
-extern u32 DrawSceneControls_021e0840(void *object, u32 arg1, u32 arg2, u32 arg3);
+extern u32 DrawTitleControls(void *object, u32 arg1, u32 arg2, u32 arg3);
 
 u32 Thunk_DeleteTitleScene(void *object, u32 arg1, u32 arg2, u32 arg3) {
     return DeleteTitleScene(ADJUSTED(object, -3), arg1, arg2, arg3);
 }
 
-u32 Thunk_DrawSceneControls_021e1e08(void *object, u32 arg1, u32 arg2, u32 arg3) {
-    return DrawSceneControls_021e0840(ADJUSTED(object, -8), arg1, arg2, arg3);
+u32 Thunk_DrawTitleControls(void *object, u32 arg1, u32 arg2, u32 arg3) {
+    return DrawTitleControls(ADJUSTED(object, -8), arg1, arg2, arg3);
 }
 
 u32 Thunk_UpdateTitleSequence(void *object, u32 arg1, u32 arg2, u32 arg3) {

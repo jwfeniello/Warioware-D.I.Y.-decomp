@@ -11,7 +11,7 @@ typedef void (Parent::*Callback)();
 extern "C" {
 extern Callback gNoCallback;  /* the empty callback */
 extern u8 gSaveManagerHigh[];
-void PositionEditorPanel_02204278(MicrogameEditor *, Callback);
+void SlidePreviewPanelOut(MicrogameEditor *, Callback);
 void LoadEditingRule(MicrogameEditor *);
 void DrawObjectRuleList(MicrogameEditor *);
 void LoadEditorModePanelTilemapA(MicrogameEditor *);
@@ -64,13 +64,13 @@ extern "C" void RemoveEditorScriptEntry(MicrogameEditor *editor) {
   switch (state) {
   case EDITOR_TOP:
     ClearAllObjectRules(EDITED_GAME, editor->object);
-    PositionEditorPanel_02204278(editor, gNoCallback);
+    SlidePreviewPanelOut(editor, gNoCallback);
     RefreshEditorObjectToolbar(editor, 1, 0, 0);
     return;
   case EDITOR_OBJECT_RULE:
     ClearObjectRule(EDITED_GAME, editor->object, editor->rule);
     LoadEditingRule(editor);
-    PositionEditorPanel_02204278(editor, gNoCallback);
+    SlidePreviewPanelOut(editor, gNoCallback);
     SetMotionReverse(&editor->controls2AC8[3], 0);
     DrawObjectRuleList(editor);
     LoadEditorModePanelTilemapA(editor);
@@ -105,7 +105,7 @@ extern "C" void RemoveEditorScriptEntry(MicrogameEditor *editor) {
   case EDITOR_WIN_GROUP:
     ClearWinConditionGroup(EDITED_GAME, editor->rule);
     LoadEditingRule(editor);
-    PositionEditorPanel_02204278(editor, gNoCallback);
+    SlidePreviewPanelOut(editor, gNoCallback);
     DrawWinConditionGroupList(editor);
     LoadEditorMenuRowsTilemap(editor);
     RefreshWinGroupToolbar(editor);

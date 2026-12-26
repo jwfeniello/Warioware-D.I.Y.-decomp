@@ -22,7 +22,7 @@ void MIi_CpuClearFast(int, void *, int);
 int FX_Div(int, int);
 extern int gRandom;
 int NextMicrogameRandomValue(int *);
-int RandomRangeInclusive_01ff80b4(int *, int, int);
+int RandomRangeInclusiveCopy(int *, int, int);
 }
 
 /* Sets up the canvas clear in which the picture is scattered: a copy of the
@@ -89,13 +89,13 @@ extern "C" void InitCanvasDisplacementField(Effect *s, int mode) {
         hi = 64;
         lo = 8;
       }
-      int shift = RandomRangeInclusive_01ff80b4(&gRandom, lo, hi);
+      int shift = RandomRangeInclusiveCopy(&gRandom, lo, hi);
       vx += shift;
       vy -= shift;
-      vx = ((long long)vx * RandomRangeInclusive_01ff80b4(&gRandom, 2048, 16384) +
+      vx = ((long long)vx * RandomRangeInclusiveCopy(&gRandom, 2048, 16384) +
             2048) >>
            12;
-      vy = ((long long)vy * RandomRangeInclusive_01ff80b4(&gRandom, 2048, 16384) +
+      vy = ((long long)vy * RandomRangeInclusiveCopy(&gRandom, 2048, 16384) +
             2048) >>
            12;
       ((Vector *)s->work)[index].x = vx < 0 ? -vx : vx;

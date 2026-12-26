@@ -20,14 +20,14 @@ u8 *GetObjectName(u8 *, int);
 u8 *GetMessageString(u8 *, int);
 }
 
-#define CALLBACK_CLOSE_NAME_EDITOR 39 /* ClearFlagAndRefresh_021fc49c */
+#define CALLBACK_CLOSE_NAME_EDITOR 39 /* ClearFlagAndRefresh */
 #define PROMPT_NAME_TAKEN 0x100009
 #define NAME_BUFFER 19                /* 18 characters and the terminator */
 
 /* Confirm callback of the object name editor (table entry 41): takes the
  * edited name; when no other object of the microgame has it, clears
  * objectSize, writes the name into the object, closes the editor (its
- * animation ends in ClearFlagAndRefresh_021fc49c), turns off its
+ * animation ends in ClearFlagAndRefresh), turns off its
  * buttons[1], clears controlC84's callback and refreshes the controls.
  * Otherwise shows prompt 0x100009 and resets the editor. */
 extern "C" void CommitObjectName(GraphicsObjectMenu *menu) {

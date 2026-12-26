@@ -47,7 +47,7 @@ void ClearVramTile(int target, int tile);
 void AttachSpriteWidgetToVector(SceneList *, RecordDjSprite *, void *layout, int count,
                                 void *receiver, int cells, int animations, int);
 void AddDisplayChild(void *parent, void *child);
-void DrawSpriteText_0203753c(RecordDjSprite *, char *text, int);
+void DrawSubSpriteText(RecordDjSprite *, char *text, int);
 int GetSpriteTileNumber(void *image);
 void NNS_G2dCharCanvasInitForOBJ1D(void *canvas, u32 characters, int width, int height, int colorBits);
 void NNS_G2dCharCanvasInitForBG(void *canvas, int characters, int width, int height, int colorBits);
@@ -195,7 +195,7 @@ extern "C" void SetUpRecordDj(RecordDj *dj) {
   {
     RecordFile *record = RECORD;
     record->title[24] = 0;
-    DrawSpriteText_0203753c(&dj->card[RECORD_DJ_CARD_TITLE], record->title, 0);
+    DrawSubSpriteText(&dj->card[RECORD_DJ_CARD_TITLE], record->title, 0);
   }
   {
     int tile = GetSpriteTileNumber(dj->card[RECORD_DJ_CARD_TEXT48].image);

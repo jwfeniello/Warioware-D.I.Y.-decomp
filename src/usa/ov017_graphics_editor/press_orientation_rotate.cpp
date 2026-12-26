@@ -5,7 +5,7 @@
 extern "C" {
 void ShowButtonStateAndPlaySound(GraphicsEditor *, GraphicsWidget *, unsigned char, int, int),
     ShowTimedButtonHint(GraphicsEditor *, GraphicsWidget *, int hint, int),
-    ApplyGraphicsSelection(GraphicsEditor *), FinishGraphicsToolStep_021f4ea4(GraphicsEditor *),
+    ApplyGraphicsSelection(GraphicsEditor *), FinishGraphicsToolStep(GraphicsEditor *),
     ClearMotion(unsigned char *motion),
     PushMotionKeyframe(unsigned char *motion, unsigned short time, short animation, short x, short y,
                        unsigned char curve, unsigned char flags),
@@ -35,7 +35,7 @@ extern "C" void PressOrientationRotate(GraphicsEditor *editor, GraphicsWidget *b
         break;
     }
     ApplyGraphicsSelection(editor);
-    FinishGraphicsToolStep_021f4ea4(editor);
+    FinishGraphicsToolStep(editor);
     editor->toolStep = 0;
     unsigned char mirrored = editor->optionToggle;
     int rotation = editor->optionValue;

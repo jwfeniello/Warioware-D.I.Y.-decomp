@@ -1,0 +1,35 @@
+#include "generated/member_callback.h"
+typedef unsigned char u8;
+#include "wwdiy/microgame_editor.h"
+#include "wwdiy/decls/main_graphics.h"
+extern "C" {
+extern MemberCallbackRecord gMicrogameEditorCallbacks[];  /* the editor's member callbacks */
+}
+/* Each callback taken from the table is made a member of the scene
+ * control at 0x38: its this adjustment is stored doubled (112 = 2 x 0x38). */
+
+/* Slides `panel` in to (0, 0): it starts 256 pixels to the right (left
+ * with `reverse`) when `horizontal` is set, else 192 pixels above (below
+ * with `reverse`); MoveDisplayObjectTo arguments 8, 4. Its
+ * onUpdate becomes callback 45 and its onFinish callback 44; then it is
+ * shown and its callback run (InvokeWidgetCallback). */
+extern "C" void SlideEditorPanelIn(MicrogameEditor *editor, EditorPanel *panel,
+                                                  int reverse, int horizontal) {
+  if (horizontal)
+    PlaceDisplayObject(panel, (short)(reverse ? -256 : 256), 0);
+  else
+    PlaceDisplayObject(panel, 0, (short)(reverse ? 0 + 192 : 0 - 192));
+  MoveDisplayObjectTo(panel, 0, 0, 8, 4);
+  {
+    MemberCallbackRecord p = {gMicrogameEditorCallbacks[45].functionAddress,
+                              gMicrogameEditorCallbacks[45].encodedThisAdjustment - 112};
+    *(MemberCallbackRecord *)&panel->onUpdate = p;
+  }
+  {
+    MemberCallbackRecord p = {gMicrogameEditorCallbacks[44].functionAddress,
+                              gMicrogameEditorCallbacks[44].encodedThisAdjustment - 112};
+    *(MemberCallbackRecord *)&panel->onFinish = p;
+  }
+  SetControlVisibility(panel, 1);
+  InvokeWidgetCallback(panel);
+}

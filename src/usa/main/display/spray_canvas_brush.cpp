@@ -3,7 +3,7 @@
 extern "C" void SetCanvasPixel(CanvasBitmap *, int x, int y, int color);
 extern "C" {
 extern int gRandom;
-int RandomRangeInclusive_01ff8090(int *random, int min, int max);
+int RandomRangeInclusive(int *random, int min, int max);
 }
 
 /* The spray: as StampCanvasBrush, but each pixel the mask allows is drawn
@@ -18,7 +18,7 @@ extern "C" void SprayCanvasBrush(CanvasBitmap *canvas, int x, int y, int color) 
       CanvasBrush *brush = canvas->brush;
       if (brush->mask && !(brush->mask + i)[j * brush->width])
         continue;
-      if (RandomRangeInclusive_01ff8090(&gRandom, 0, 15))
+      if (RandomRangeInclusive(&gRandom, 0, 15))
         continue;
       const unsigned char *pattern = canvas->brush->pattern;
       if (!pattern) {

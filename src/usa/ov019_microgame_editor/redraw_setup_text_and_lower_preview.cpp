@@ -4,7 +4,7 @@ typedef unsigned char u8;
 extern "C" {
 extern MemberCallbackRecord gMicrogameEditorCallbacks[];  /* the editor's member callbacks */
 void DrawWinGroupText(MicrogameEditor *, int, int rows, int), DrawEditedRuleText(MicrogameEditor *, int, int rows, int),
-    PositionEditorPanel_0220421c(MicrogameEditor *, MemberCallbackRecord onFinish);
+    SlidePreviewPanelToBottom(MicrogameEditor *, MemberCallbackRecord onFinish);
 }
 #define SETUP_CLOSED_CALLBACK 29
 
@@ -21,5 +21,5 @@ extern "C" void RedrawSetupTextAndLowerPreview(MicrogameEditor *editor) {
     DrawEditedRuleText(editor, 18, 21, 0);
   MemberCallbackRecord p = gMicrogameEditorCallbacks[SETUP_CLOSED_CALLBACK];
   p.encodedThisAdjustment -= 112;
-  PositionEditorPanel_0220421c(editor, p);
+  SlidePreviewPanelToBottom(editor, p);
 }

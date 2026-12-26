@@ -1,0 +1,14 @@
+#include "wwdiy/comic_home.h"
+typedef unsigned int u32;
+typedef int s32;
+
+typedef struct { u32 word[2]; } Copy2;
+extern Copy2 gNoCallback;
+void PlayMotionWithCallback();
+
+/* Virtual slot 16 of the scene: clears the guide's `done` callback and sets
+ * SceneBase.unknown24C5 (slot 17 sets the callback and clears it). */
+void HideComicHomeHelp(ComicHome *home) {
+    PlayMotionWithCallback(&home->guide, 0, gNoCallback);
+    home->base.unknown24C5 = 1;
+}

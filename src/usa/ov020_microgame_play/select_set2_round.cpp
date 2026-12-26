@@ -1,14 +1,14 @@
 #include "wwdiy/microgame_play.h"
 extern "C" {
 void ShuffleIndexes(RandomState *, int *order, int count);
-void ApplyTempoRule48A(PlayRoundList *, int round, int size, int index, int cycle);
+void ApplySet2TempoRule(PlayRoundList *, int round, int size, int index, int cycle);
 }
 
 /* Games per cycle of round set 2; the last one is the boss game. */
 #define CYCLE_GAMES 12
 
 /* Round selector of built-in set 2 (ids gPlaySet * 18 on): applies the "4 and 8" tempo rule
- * (ApplyTempoRule48A), then at index 0, 4 and 8 of the first cycle fills the list with
+ * (ApplySet2TempoRule), then at index 0, 4 and 8 of the first cycle fills the list with
  * the next group of the set's games (gSet2Group0-2), and at the start of
  * every later cycle with all 18; each time shuffled. Picks entry `index`
  * of the shuffled list, or the set's boss game (90 + gPlaySet) when the
@@ -18,7 +18,7 @@ extern "C" void SelectSet2Round(PlayRoundList *list) {
   int index = round % CYCLE_GAMES;
   int cycle = round / CYCLE_GAMES;
   int base = gPlaySet * PLAY_ROUND_SET_GAMES;
-  ApplyTempoRule48A(list, round, CYCLE_GAMES, index, cycle);
+  ApplySet2TempoRule(list, round, CYCLE_GAMES, index, cycle);
   if (index == 0 && cycle == 0) {
     list->count = 0;
     for (int i = 0; i < 5; i++) {

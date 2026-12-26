@@ -7,7 +7,7 @@ s32 * GetTransferHolder();
 extern s32 gTouchInput;
 extern s32 gSound;
 s32 PM_SetLCDPower();
-u16 EnableInterrupts_021ea1ec();
+u16 EnableCenterInterrupts();
 void  ReturnToPreviousScene();
 void  ApplyDisplaySettings();
 void  Transfer_RunWfcSetup();    /* RunWfcSetupUtility */
@@ -43,7 +43,7 @@ void RunWfcSettings(SceneBase *scene) {
     last = 0;
     Transfer_RunWfcSetup(worker, (s32) &frame.config, 1, 0, last);
     GX_VBlankIntr(1);
-    EnableInterrupts_021ea1ec();
+    EnableCenterInterrupts();
     OS_EnableInterrupts();
     StartTouchSampling(&gTouchInput);
     InitSoundStreamHeapAndThread(&gSound);

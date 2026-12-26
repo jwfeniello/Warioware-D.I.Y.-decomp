@@ -700,7 +700,7 @@ y to `widgets[0].y`; past -36 or 28 it scrolls (`FinishListScroll` is
 `gCompanyEntryMode` (`data_021a2b72`) says where the scene opens
 (`StartCompanyScene`): 0 the lobby, 1 the problem room with its leave
 button, 2 the hint room. The microgame editor sets 1 or 2 before it asks for
-the company's scene (`ChangeSceneMode1`, `ChangeSceneMode2`).
+the company's scene (`GoToCompanyProblemRoom`, `GoToCompanyHintRoom`).
 
 Open questions: what save groups 8 and 9 hold
 (*probably* the problem game and the worked example of each technique);
@@ -719,7 +719,7 @@ Scene mode 9, class `CFactory`, type `FactoryScene`. Files from
 | 2 sound | two options, applied at once (`SetSoundOutputMode`); OK keeps it, cancel restores `savedSoundMode`; `SAVE_FLAG_SOUND_MODE` (flags bit 0) |
 | 3 mic test | volume 50, mic stream on, meter 0-4 from the mean of the last 8 levels (`OpenMicTest`, `UpdateMicTestMeter`) |
 | 4 erase all data | two questions (0x18000B, 0x18000C), then a timing game; only a hit erases (`EraseAllSaveData`), message 0x18000E; a miss shows 0x18000F |
-| 5 staff roll | `LeaveFactoryForMode32`: mode 32; hidden while `progressFlags[8]` is 0; moves that byte from 1 to 2 and saves (*probably* a "new" mark) |
+| 5 staff roll | `LeaveFactoryForStaffRoll`: mode 32; hidden while `progressFlags[8]` is 0; moves that byte from 1 to 2 and saves (*probably* a "new" mark) |
 
 Item 0 is hidden while `SaveRecord.medalState[0]` (medal 0) is 0 and item 1
 while `SaveRecord.gameMakerOpen` is 0. `ResumeFactoryScene` starts with item 5
@@ -1128,7 +1128,7 @@ Two pages, chosen with two tabs (`pageTabGroup`, `page`):
   opens the keyboard (random titles from bank 30).
 
 Menu buttons: Quit, Save, a third button that requests mode 25 (the record
-DJ, `OpenScene25`), Ship. Make (`OnRecordMakeButton`) fades out and
+DJ, `OpenRecordDj`), Ship. Make (`OnRecordMakeButton`) fades out and
 `OpenRecordInMusicEditor` sets `data_021a2c20` = `writeRecord`, `gMusicSong`
 = the record's song and requests mode 17. Ship ("Ship it?",
 `GoToShipScene`) sets `gShipKind` 1 and replaces the scene with mode 28.

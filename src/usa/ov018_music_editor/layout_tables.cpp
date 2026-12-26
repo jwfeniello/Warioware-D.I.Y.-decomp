@@ -19,7 +19,7 @@ struct Scene : SceneBase, Control {
   int state;
   void ActivateSoundEditorPanel();
   void ActivateSoundPanelControl();
-  void AdvanceInstrumentDemoPlayback_021dfc94();
+  void AdvanceInstrumentDemoPlayback();
   void AnimateSelectedSoundSlot();
   void AnimateTilemapRevealStep();
   void AnimateTrackSliderTowardValue();
@@ -29,10 +29,10 @@ struct Scene : SceneBase, Control {
   void CommitTrackInstrumentSelection();
   void CommitTrackPanSelection();
   void CommitTrackVolumeSelection();
-  void ComposeAndRefreshMusicTrack_021e794c();
-  void ConfigureSelectionPrompt_021e6170();
+  void ComposeAndRefreshMusicTrack();
+  void PressTrackImportButton();
   void DismissSoundPanelControls();
-  void DoNothing_021e8f00();
+  void OnNoteGridLeave();
   void DragScoreNoteOrSelection();
   void EraseScoreNoteAtTouch();
   void ForgetTouchedKey();
@@ -43,19 +43,19 @@ struct Scene : SceneBase, Control {
   void HandleNoteEditorResumeButton();
   void HandleNoteEditorStopButton();
   void HandleNoteEditorUndoButton();
-  void HandleScoreGridNoteTouch_021e7b4c();
+  void HandleScoreGridNoteTouch();
   void HandleScoreTouchRelease();
-  void HandleSoundEditorPasteAction_021e4e90();
-  void HandleSoundEditorPasteNotes_021e6724();
+  void HandleSoundEditorPasteAction();
+  void HandleSoundEditorPasteNotes();
   void HandleSoundPanelListTouch();
-  void HideControlAndSetEntryAnimation_021e96cc();
+  void FinishNoteEditorToolChange();
   void HideOffscreenParticles();
   void KeepMusicSettings();
   void LoadSoundPanelPalette();
   void MarkSoundEditorSceneDirty();
   void OpenInstrumentPickerPrompt();
   void OpenPanPickerPrompt();
-  void OpenPromptWithModeFlag_021e77bc();
+  void ShowNoteEditorButtonHint();
   void OpenSongGenerator();
   void OpenVolumePickerPrompt();
   void PlayAnimIfFlagSet();
@@ -66,7 +66,7 @@ struct Scene : SceneBase, Control {
   void PreviewTrackPan();
   void PreviewTrackVolume();
   void RedrawScoreGridAndHideNotes();
-  void ResetAnimationAndClearSceneFlag_021e9690();
+  void FinishNoteEditorWidgetMotion();
   void RestoreScoreScreenGraphics();
   void RestoreTrackSettingsFromBackup();
   void ReturnToScoreFromPrompt();
@@ -74,12 +74,12 @@ struct Scene : SceneBase, Control {
   void ScrollScorePageLeft();
   void ScrollScorePageRight();
   void SelectSecondSoundSetting();
-  void SelectSoundPanelEntry_021e50c4();
+  void SelectSoundPanelEntry();
   void SelectVolumePickerOption();
   void SetAllNoteControlsDirtyFlag();
   void SetMusicSettingAndApply();
-  void ShowPrompt_021e4f78();
-  void ShowSoundEditorControl_021e77e4();
+  void PressNoteEditorPlainButton();
+  void ShowSoundEditorControl();
   void ShowSoundEditorPromptWindow();
   void ShowSoundSubPanel();
   void StartKeyboardTouch();
@@ -152,17 +152,17 @@ static const ControlHandler onRestartPickerDemo_2 = &Control::RestartPickerDemo;
 static const SceneHandler onForgetTouchedKey = &Scene::ForgetTouchedKey;
 static const SceneHandler onMarkSoundEditorSceneDirty = &Scene::MarkSoundEditorSceneDirty;
 static const SceneHandler onPlayTouchedKeyboardNote = &Scene::PlayTouchedKeyboardNote;
-static const SceneHandler onShowPrompt_021e4f78 = &Scene::ShowPrompt_021e4f78;
+static const SceneHandler onPressNoteEditorPlainButton = &Scene::PressNoteEditorPlainButton;
 static const SceneHandler onShowSoundEditorPromptWindow = &Scene::ShowSoundEditorPromptWindow;
 static const SceneHandler onAnimateSelectedSoundSlot = &Scene::AnimateSelectedSoundSlot;
 static const SceneHandler onOpenInstrumentPickerPrompt = &Scene::OpenInstrumentPickerPrompt;
 static const SceneHandler onOpenVolumePickerPrompt = &Scene::OpenVolumePickerPrompt;
 static const SceneHandler onOpenPanPickerPrompt = &Scene::OpenPanPickerPrompt;
 static const SceneHandler onOpenSongGenerator = &Scene::OpenSongGenerator;
-static const SceneHandler onConfigureSelectionPrompt_021e6170 = &Scene::ConfigureSelectionPrompt_021e6170;
+static const SceneHandler onPressTrackImportButton = &Scene::PressTrackImportButton;
 static const SceneHandler onHandleMusicPromptButtonNo_3 = &Scene::HandleMusicPromptButtonNo;
 static const SceneHandler onAnimateUndoButton = &Scene::AnimateUndoButton;
-static const SceneHandler onHandleSoundEditorPasteNotes_021e6724 = &Scene::HandleSoundEditorPasteNotes_021e6724;
+static const SceneHandler onHandleSoundEditorPasteNotes = &Scene::HandleSoundEditorPasteNotes;
 static const SceneHandler onActivateSoundPanelControl = &Scene::ActivateSoundPanelControl;
 static const SceneHandler onActivateSoundEditorPanel = &Scene::ActivateSoundEditorPanel;
 static const ControlHandler onPressRandomInstrumentButton = &Control::PressRandomInstrumentButton;
@@ -199,8 +199,8 @@ static const SceneHandler onCommitTrackVolumeSelection = &Scene::CommitTrackVolu
 static const SceneHandler onPreviewTrackPan = &Scene::PreviewTrackPan;
 static const ControlHandler onPreviewInstrumentKeyNote_24 = &Control::PreviewInstrumentKeyNote;
 static const SceneHandler onCommitTrackPanSelection = &Scene::CommitTrackPanSelection;
-static const SceneHandler onAdvanceInstrumentDemoPlayback_021dfc94 = &Scene::AdvanceInstrumentDemoPlayback_021dfc94;
-static const SceneHandler onShowSoundEditorControl_021e77e4 = &Scene::ShowSoundEditorControl_021e77e4;
+static const SceneHandler onAdvanceInstrumentDemoPlayback = &Scene::AdvanceInstrumentDemoPlayback;
+static const SceneHandler onShowSoundEditorControl = &Scene::ShowSoundEditorControl;
 static const SceneHandler onPositionSoundTrackSelection_2 = &Scene::PositionSoundTrackSelection;
 static const SceneHandler onPositionSoundTrackSelection = &Scene::PositionSoundTrackSelection;
 static const SceneHandler onShowSoundSubPanel_2 = &Scene::ShowSoundSubPanel;
@@ -209,25 +209,25 @@ static const SceneHandler onUpdateSoundPanelControl = &Scene::UpdateSoundPanelCo
 static const SceneHandler onHideOffscreenParticles = &Scene::HideOffscreenParticles;
 static const SceneHandler onReturnToScoreFromPrompt = &Scene::ReturnToScoreFromPrompt;
 static const SceneHandler onApplyNoteEditorTool = &Scene::ApplyNoteEditorTool;
-static const SceneHandler onHandleSoundEditorPasteAction_021e4e90 = &Scene::HandleSoundEditorPasteAction_021e4e90;
+static const SceneHandler onHandleSoundEditorPasteAction = &Scene::HandleSoundEditorPasteAction;
 static const SceneHandler onHandleSoundPanelListTouch_2 = &Scene::HandleSoundPanelListTouch;
 static const SceneHandler onHandleSoundPanelListTouch = &Scene::HandleSoundPanelListTouch;
-static const SceneHandler onHandleScoreGridNoteTouch_021e7b4c_2 = &Scene::HandleScoreGridNoteTouch_021e7b4c;
-static const SceneHandler onHandleScoreGridNoteTouch_021e7b4c = &Scene::HandleScoreGridNoteTouch_021e7b4c;
+static const SceneHandler onHandleScoreGridNoteTouch_2 = &Scene::HandleScoreGridNoteTouch;
+static const SceneHandler onHandleScoreGridNoteTouch = &Scene::HandleScoreGridNoteTouch;
 static const SceneHandler onHandleScoreTouchRelease = &Scene::HandleScoreTouchRelease;
 static const SceneHandler onEraseScoreNoteAtTouch = &Scene::EraseScoreNoteAtTouch;
 static const SceneHandler onDragScoreNoteOrSelection = &Scene::DragScoreNoteOrSelection;
-static const SceneHandler onDoNothing_021e8f00 = &Scene::DoNothing_021e8f00;
+static const SceneHandler onOnNoteGridLeave = &Scene::OnNoteGridLeave;
 static const SceneHandler onStartKeyboardTouch_2 = &Scene::StartKeyboardTouch;
 static const SceneHandler onStartKeyboardTouch = &Scene::StartKeyboardTouch;
 static const SceneHandler onChangeSceneAndSetFlag = &Scene::ChangeSceneAndSetFlag;
-static const SceneHandler onSelectSoundPanelEntry_021e50c4 = &Scene::SelectSoundPanelEntry_021e50c4;
-static const SceneHandler onHideControlAndSetEntryAnimation_021e96cc = &Scene::HideControlAndSetEntryAnimation_021e96cc;
+static const SceneHandler onSelectSoundPanelEntry = &Scene::SelectSoundPanelEntry;
+static const SceneHandler onFinishNoteEditorToolChange = &Scene::FinishNoteEditorToolChange;
 static const SceneHandler onSetMusicSettingAndApply = &Scene::SetMusicSettingAndApply;
-static const SceneHandler onOpenPromptWithModeFlag_021e77bc = &Scene::OpenPromptWithModeFlag_021e77bc;
+static const SceneHandler onShowNoteEditorButtonHint = &Scene::ShowNoteEditorButtonHint;
 static const SceneHandler onHandleNoteEditorStopButton = &Scene::HandleNoteEditorStopButton;
 static const SceneHandler onKeepMusicSettings = &Scene::KeepMusicSettings;
-static const SceneHandler onComposeAndRefreshMusicTrack_021e794c = &Scene::ComposeAndRefreshMusicTrack_021e794c;
+static const SceneHandler onComposeAndRefreshMusicTrack = &Scene::ComposeAndRefreshMusicTrack;
 static const SceneHandler onRestoreTrackSettingsFromBackup = &Scene::RestoreTrackSettingsFromBackup;
 static const SceneHandler onLoadSoundPanelPalette = &Scene::LoadSoundPanelPalette;
 static const SceneHandler onRestoreScoreScreenGraphics = &Scene::RestoreScoreScreenGraphics;
@@ -251,7 +251,7 @@ static const SceneHandler onShowSoundSubPanel = &Scene::ShowSoundSubPanel;
 static const SceneHandler onScrollScorePageRight = &Scene::ScrollScorePageRight;
 static const SceneHandler onHandleMusicPromptButtonNo_2 = &Scene::HandleMusicPromptButtonNo;
 static const SceneHandler onScrollScorePageLeft = &Scene::ScrollScorePageLeft;
-static const SceneHandler onResetAnimationAndClearSceneFlag_021e9690_2 = &Scene::ResetAnimationAndClearSceneFlag_021e9690;
+static const SceneHandler onFinishNoteEditorWidgetMotion_2 = &Scene::FinishNoteEditorWidgetMotion;
 static const SceneHandler onHandleNoteEditorUndoButton_2 = &Scene::HandleNoteEditorUndoButton;
 static const SceneHandler onHandleNoteEditorUndoButton = &Scene::HandleNoteEditorUndoButton;
 static const SceneHandler onDismissSoundPanelControls = &Scene::DismissSoundPanelControls;
@@ -273,7 +273,7 @@ static const SceneHandler onHandleMusicPromptButtonYes = &Scene::HandleMusicProm
 static const ControlHandler onSelectTrackInstrument_2 = &Control::SelectTrackInstrument;
 static const ControlHandler onPreviewInstrumentKeyNote_12 = &Control::PreviewInstrumentKeyNote;
 static const ControlHandler onPreviewInstrumentKeyNote_11 = &Control::PreviewInstrumentKeyNote;
-static const SceneHandler onResetAnimationAndClearSceneFlag_021e9690 = &Scene::ResetAnimationAndClearSceneFlag_021e9690;
+static const SceneHandler onFinishNoteEditorWidgetMotion = &Scene::FinishNoteEditorWidgetMotion;
 static const ControlHandler onPreviewInstrumentKeyNote_10 = &Control::PreviewInstrumentKeyNote;
 static const ControlHandler onPreviewInstrumentKeyNote_9 = &Control::PreviewInstrumentKeyNote;
 static const ControlHandler onPreviewInstrumentKeyNote_8 = &Control::PreviewInstrumentKeyNote;
@@ -383,17 +383,17 @@ extern "C" { const LayoutRecord data_ov018_022094d8[] = {
 #pragma define_section TABLE_02208798 ".wwdata.02208798" abs32 RW
 #pragma section TABLE_02208798 begin
 extern "C" { const LayoutRecord data_ov018_02208798[] = {
-  {0x10, 16, 177, 10, 10, {63, 0, 0, 0}, -1, 7, 0, static_cast<ControlHandler>(onShowPrompt_021e4f78)},
+  {0x10, 16, 177, 10, 10, {63, 0, 0, 0}, -1, 7, 0, static_cast<ControlHandler>(onPressNoteEditorPlainButton)},
   {0x10, 16, 177, 10, 10, {183, 63, 0, 0}, -1, 5, 0, static_cast<ControlHandler>(onShowSoundEditorPromptWindow)},
-  {0x10, 16, 177, 10, 10, {181, 0, 0, 0}, -1, 5, 0, static_cast<ControlHandler>(onSelectSoundPanelEntry_021e50c4)},
+  {0x10, 16, 177, 10, 10, {181, 0, 0, 0}, -1, 5, 0, static_cast<ControlHandler>(onSelectSoundPanelEntry)},
   {0x10, 237, 41, 10, 10, {218, 0, 0, 0}, 1245192, 5, 0, static_cast<ControlHandler>(onOpenInstrumentPickerPrompt)},
   {0x10, 237, 64, 10, 10, {198, 0, 0, 0}, -1, 5, 0, static_cast<ControlHandler>(onOpenVolumePickerPrompt)},
   {0x10, 237, 87, 10, 10, {208, 0, 0, 0}, -1, 5, 0, static_cast<ControlHandler>(onOpenPanPickerPrompt)},
   {0x10, 237, 177, 14, 14, {345, 0, 0, 0}, 1245295, 5, 0, static_cast<ControlHandler>(onOpenSongGenerator)},
-  {0x10, 232, 177, 19, 10, {347, 0, 0, 0}, -1, 7, 0, static_cast<ControlHandler>(onConfigureSelectionPrompt_021e6170)},
+  {0x10, 232, 177, 19, 10, {347, 0, 0, 0}, -1, 7, 0, static_cast<ControlHandler>(onPressTrackImportButton)},
   {0x10, 234, 116, 10, 10, {168, 166, 0, 0}, 1245274, 81, 0, static_cast<ControlHandler>(onHandleMusicPromptButtonNo_3)},
   {0x10, 237, 150, 10, 10, {174, 0, 0, 0}, 1245301, 5, 0, static_cast<ControlHandler>(onAnimateUndoButton)},
-  {0x10, 234, 177, 10, 10, {192, 0, 0, 0}, 1245286, 87, 0, static_cast<ControlHandler>(onHandleSoundEditorPasteNotes_021e6724)},
+  {0x10, 234, 177, 10, 10, {192, 0, 0, 0}, 1245286, 87, 0, static_cast<ControlHandler>(onHandleSoundEditorPasteNotes)},
   {0x10, 234, 177, 18, 10, {194, 0, 0, 0}, 1245285, -1, 0, static_cast<ControlHandler>(onActivateSoundPanelControl)},
   {0x10, 196, 177, 18, 10, {196, 0, 0, 0}, 1245283, -1, 0, static_cast<ControlHandler>(onActivateSoundEditorPanel)},
 }; }

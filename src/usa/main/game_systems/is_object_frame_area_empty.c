@@ -19,7 +19,7 @@ int IsObjectFrameAreaEmpty(u8 *game, int object, int art, int frame, int left, i
   CanvasSurface canvas;
 
   GetObjectSize(game, object);  /* result not used */
-  if (GetObjectFrameTiles_02031498(game, object, art, frame) == 0)
+  if (GetObjectFrameTiles(game, object, art, frame) == 0)
     return 0;
   ConstructImageBuffer(&canvas);
   InitCanvasSurface(&canvas, width / CANVAS_TILE, height / CANVAS_TILE);

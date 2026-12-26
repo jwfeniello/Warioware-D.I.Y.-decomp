@@ -24,7 +24,7 @@ extern u8 target_021a0b20[];  /* a tile layer, probably on the sub screen */
  * and calls the panel's slot 3. */
 extern "C" void AdvanceEditorControlPosition(MicrogameEditor *editor) {
   if (editor->panelF7E8.time >= 0x14000) {
-    FillTileRect_02008ec0(target_021a0b20, 4, 7, 24, 16, 0);
+    FillTileRect(target_021a0b20, 4, 7, 24, 16, 0);
     if (editor->state.current == EDITOR_SWITCH_TEST &&
         (editor->pickedValue == 0 || editor->pickedValue == 2))
       editor->controlsF8C0[2].imageF4 = 1;

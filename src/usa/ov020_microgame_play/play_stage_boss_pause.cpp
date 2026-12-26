@@ -7,7 +7,7 @@ extern "C" {
 void SetSpriteAnimationIndex(void *image, int animation);
 void ClearMotion(void *motion);
 void TogglePlayPause(MicrogamePlay *play);
-int IsSceneVariantSoundEnabled(MicrogamePlay *play);
+int IsPlayedGameLosable(MicrogamePlay *play);
 }
 
 #define PAUSE_BUTTON_PRESSED 14  /* sprite animation */
@@ -47,10 +47,10 @@ extern "C" void ResumePlay(MicrogamePlay *play, PlayWidget *widget) {
 extern "C" void PlayStage_WhilePaused(void) {}  /* the hook whilePaused */
 
 /* Whether the player has won the microgame. Some games of
- * PLAY_MODE_SLOT_8 (those IsSceneVariantSoundEnabled is false for) cannot
+ * PLAY_MODE_SLOT_8 (those IsPlayedGameLosable is false for) cannot
  * be lost: they always count as won. */
 extern "C" int IsPlayedGameWon(MicrogamePlay *play) {
-  if (IsSceneVariantSoundEnabled(play))
+  if (IsPlayedGameLosable(play))
     return play->runtime.won;
   return 1;
 }

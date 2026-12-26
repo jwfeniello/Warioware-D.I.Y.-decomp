@@ -98,6 +98,6 @@ void *DestructComicHomeDeleting(ComicHome *home) {
     DestructImageBuffer(&home->preview);
     DestructImageBuffer(&home->windowImage);
     DestructSceneBase(home, &gComicHomeBaseVtables);
-    OperatorDelete_02002878(home);
+    OperatorDelete(home);
     return home;
 }

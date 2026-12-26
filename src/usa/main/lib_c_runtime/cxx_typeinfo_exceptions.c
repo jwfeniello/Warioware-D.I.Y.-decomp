@@ -26,7 +26,7 @@ void DestructBadException(void) {
 }
 
 void *DeleteBadException(void *exception) {
-    OperatorDelete_02002878(exception);
+    OperatorDelete(exception);
     return exception;
 }
 
@@ -55,7 +55,7 @@ void *DestructClassTypeInfo(void *type) {
 
 void *DeleteClassTypeInfo(void *type) {
     DestructTypeInfo_call();
-    OperatorDelete_02002878(type);
+    OperatorDelete(type);
     return type;
 }
 
@@ -73,7 +73,7 @@ void *DestructSiClassTypeInfo(void *type) {
 
 void *DeleteSiClassTypeInfo(void *type) {
     DestructClassTypeInfoBase_call(type);
-    OperatorDelete_02002878(type);
+    OperatorDelete(type);
     return type;
 }
 
@@ -84,6 +84,6 @@ void *DestructVmiClassTypeInfo(void *type) {
 
 void *DeleteVmiClassTypeInfo(void *type) {
     DestructClassTypeInfoBase_call(type);
-    OperatorDelete_02002878(type);
+    OperatorDelete(type);
     return type;
 }

@@ -20,7 +20,7 @@ extern u8 target_02207d8c[];
 s32 DestructSprite(void *);
 s32 DestructSpriteEx2(void *);
 void * DestructInstrumentPicker(void *);
-void ReleaseSoundEditorResources_021e47a4(void *);
+void ReleaseSoundEditorResources(void *);
 
 /* Destructor of the note editor: sets the three vtables back, releases the
  * editor's resources and destroys every member in reverse order of
@@ -31,7 +31,7 @@ NoteEditor *DestructSoundEditorScene(NoteEditor *editor) {
     editor->vtable = gNoteEditorVtable;
     editor->vtable30548 = vtable_CGTSEditor_0220803c;
     editor->vtable38 = vtable_CGTSEditor;
-    ReleaseSoundEditorResources_021e47a4(editor);
+    ReleaseSoundEditorResources(editor);
     DestructSongGenerator(&editor->generator);
     DestructMicInput(editor->micInput);
     DestructBitmapData(editor->imageBuffer);
@@ -109,11 +109,11 @@ NoteEditor *DestructSoundEditorScene(NoteEditor *editor) {
 }
 
 /* The same, followed by OperatorDelete: the deleting destructor. */
-NoteEditor *DeletingDestructSoundEditorScene_021e0fa0(NoteEditor *editor) {
+NoteEditor *DeletingDestructSoundEditorScene(NoteEditor *editor) {
     editor->vtable = gNoteEditorVtable;
     editor->vtable30548 = vtable_CGTSEditor_0220803c;
     editor->vtable38 = vtable_CGTSEditor;
-    ReleaseSoundEditorResources_021e47a4(editor);
+    ReleaseSoundEditorResources(editor);
     DestructSongGenerator(&editor->generator);
     DestructMicInput(editor->micInput);
     DestructBitmapData(editor->imageBuffer);
@@ -187,7 +187,7 @@ NoteEditor *DeletingDestructSoundEditorScene_021e0fa0(NoteEditor *editor) {
     DestructTilemap(&editor->images[1]);
     DestructTilemap(&editor->images[0]);
     DestructSceneBase(editor, target_02207d8c);
-    OperatorDelete_02002878(editor);
+    OperatorDelete(editor);
     return editor;
 }
 

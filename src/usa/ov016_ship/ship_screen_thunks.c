@@ -11,14 +11,14 @@ extern u32 DestructShipScreen(void *object, u32 arg1, u32 arg2, u32 arg3);
 extern u32 DeleteShipScreen(void *object, u32 arg1, u32 arg2, u32 arg3);
 extern u32 StartShipScreen(void *object, u32 arg1, u32 arg2, u32 arg3);
 extern u32 UpdateShipScreen(void *object, u32 arg1, u32 arg2, u32 arg3);
-extern u32 DrawSceneControls_021def6c(void *object, u32 arg1, u32 arg2, u32 arg3);
+extern u32 DrawShipScreenControls(void *object, u32 arg1, u32 arg2, u32 arg3);
 
 u32 Thunk_DeleteShipScreen(void *object, u32 arg1, u32 arg2, u32 arg3) {
     return DeleteShipScreen(ADJUSTED(object, -3), arg1, arg2, arg3);
 }
 
-u32 Thunk_DrawSceneControls_021e413c(void *object, u32 arg1, u32 arg2, u32 arg3) {
-    return DrawSceneControls_021def6c(ADJUSTED(object, -8), arg1, arg2, arg3);
+u32 Thunk_DrawShipScreenControls(void *object, u32 arg1, u32 arg2, u32 arg3) {
+    return DrawShipScreenControls(ADJUSTED(object, -8), arg1, arg2, arg3);
 }
 
 u32 Thunk_UpdateShipScreen(void *object, u32 arg1, u32 arg2, u32 arg3) {

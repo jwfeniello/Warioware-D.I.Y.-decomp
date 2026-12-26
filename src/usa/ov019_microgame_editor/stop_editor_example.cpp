@@ -5,7 +5,7 @@ typedef unsigned char u8;
 extern "C" {
 extern MemberCallbackRecord gMicrogameEditorCallbacks[];  /* the editor's member callbacks */
 void DrawEditorExampleCaption(MicrogameEditor *, int count);
-void LoadEditorPromptTilemap_021f7b18(MicrogameEditor *, int);
+void LoadEditorPromptTilemap(MicrogameEditor *, int);
 }
 /* A callback taken from the table is made a member of the scene control
  * at 0x38: its this adjustment is stored doubled (112 = 2 x 0x38). */
@@ -30,5 +30,5 @@ extern "C" void StopEditorExample(MicrogameEditor *editor) {
   SetControlVisibility(&editor->exampleControls[3], 0);
   SetControlVisibility(&editor->exampleControls[4], 0);
   DrawEditorExampleCaption(editor, 0);
-  LoadEditorPromptTilemap_021f7b18(editor, 0);
+  LoadEditorPromptTilemap(editor, 0);
 }

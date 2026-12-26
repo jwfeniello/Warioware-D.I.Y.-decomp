@@ -18,7 +18,7 @@ void InitEditorLayout();
 /* Touch handler of a prompt button: animates the button with a sound;
  * when nothing may be edited (edit permission 1) lays the editor out again,
  * otherwise blocks the panels and shows a two-answer prompt (message 0x140056, "Exit
- * from AI Assembly?") on tilemap 9 with callbacks 141 (InitEditorLayout) and 140 (CallWithFlagFalse) of the table,
+ * from AI Assembly?") on tilemap 9 with callbacks 141 (InitEditorLayout) and 140 (EnableEditorPanelInput) of the table,
  * probably yes and no.
  *
  * Each callback's this adjustment is reduced by 0x70: the table holds

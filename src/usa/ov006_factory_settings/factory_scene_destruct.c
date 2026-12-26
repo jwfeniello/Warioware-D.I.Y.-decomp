@@ -81,6 +81,6 @@ FactoryScene *DeleteFactoryScene(FactoryScene *scene) {
     DestructTilemap(scene->windowFrames[0]);
     DestructImageBuffer(&scene->windowImage);
     DestructSceneBase(scene, &target_021e18e4);
-    OperatorDelete_02002878(scene);
+    OperatorDelete(scene);
     return scene;
 }

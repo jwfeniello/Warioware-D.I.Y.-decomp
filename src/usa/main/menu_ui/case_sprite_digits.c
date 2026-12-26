@@ -1,7 +1,7 @@
 #include "wwdiy/menu_ui.h"
 #include "wwdiy/save.h"
 
-void PlaceCaseSprite234();
+void PlacePackageNumberCharacter();
 void PlaceCaseDateSprite();
 void PlaceCaseBackDigit();
 extern int GetSlotWeeklySales();
@@ -13,7 +13,7 @@ extern int GetBuiltinWeeklySales();
 
 /* Gives the case sprite `i` of sprites234 (null to take it away) and places
  * it. */
-void SetCaseSprite234(int box, int i, int sprite) {
+void SetPackageNumberCharacter(int box, int i, int sprite) {
     if (i < 0) {
         return;
     }
@@ -24,7 +24,7 @@ void SetCaseSprite234(int box, int i, int sprite) {
     if (sprite == 0) {
         return;
     }
-    PlaceCaseSprite234(box, i, sprite);
+    PlacePackageNumberCharacter(box, i, sprite);
 }
 
 /* Gives the case digit `i` of the date on its back (null to take it away)

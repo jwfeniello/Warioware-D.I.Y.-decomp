@@ -106,15 +106,15 @@
  * but the two page background file names (RTHB0.NSCR, RTHB1.NSCR). */
 #define gRecordHomeHandlers target_021e3440
 enum RecordHomeHandler {
-    HOME_HANDLER_HEADER_SHOWN = 0,    /* 021e1d04 StartAnimationAndSetFrame_021e1d04 */
+    HOME_HANDLER_HEADER_SHOWN = 0,    /* 021e1d04 StartAnimationAndSetFrame */
     HOME_HANDLER_ASK_QUIT_EDITING = 1, /* 021e10ac SetupPrompt_021e10ac */
-    HOME_HANDLER_NAME_CONFIRMED = 2,  /* 021e0ae0 CommitEditedSceneText_021e0ae0 */
+    HOME_HANDLER_NAME_CONFIRMED = 2,  /* 021e0ae0 CommitEditedSceneText */
     HOME_HANDLER_SAVED = 3,           /* 021e1a04 RestoreSaveDataBufferSlot1 */
     HOME_PAGE_BACKGROUND_FILES = 4,   /* not a handler */
     HOME_HANDLER_DELETE = 5,          /* 021e0a10 SetupPrompt_021e0a10, editButtons[1] */
     HOME_HANDLER_MAKE_6 = 6,          /* 021e08d8 ActivatePreviewPageButton, editButtons[0] */
     HOME_HANDLER_LEAVE_NOW = 7,       /* 021e13d8 ShowSaveRestorePrompt */
-    HOME_HANDLER_LEAVE = 8,           /* 021e19b8 ExitSceneAndCommitSave_021e19b8 */
+    HOME_HANDLER_LEAVE = 8,           /* 021e19b8 LeaveRecordHome */
     HOME_HANDLER_NAME = 9,            /* 021e08d8, the title page's button */
     HOME_HANDLER_ASK_DISCARD = 10,    /* 021e1470 SetupPrompt_021e1470 */
     HOME_HANDLER_PLAY_11 = 11,        /* 021e0784 */
@@ -140,7 +140,7 @@ enum RecordHomeHandler {
     HOME_HANDLER_PAGE_TAB = 31,       /* 021e00a0 SwitchRecordHomePage (not matched) */
     HOME_HANDLER_DELETE_CONFIRMED = 32, /* 021e0dc0 ClearEditedSong */
     HOME_HANDLER_ASK_SAVE = 33,       /* 021e116c ShowSceneStatePrompt_021e116c */
-    HOME_HANDLER_OPEN_KEYBOARD = 34,  /* 021e1af8 OpenSceneTextEditor_021e1af8 */
+    HOME_HANDLER_OPEN_KEYBOARD = 34,  /* 021e1af8 OpenSceneTextEditor */
     HOME_HANDLER_PLAY_35 = 35,        /* 021e0784, set by the pause handler */
     HOME_HANDLER_PAUSE = 36,          /* 021e0828 ResetSceneControls_021e0828 */
     HOME_HANDLER_PLAY_37 = 37,        /* 021e0784, set by the rewind handler */
@@ -300,7 +300,7 @@ enum RecordHomeMenuButton {
 /* topSprites. */
 enum RecordHomeTopSprite {
     HOME_TOP_HEADER = 0,           /* slides in; animation 0x4A + page */
-    HOME_TOP_TITLE = 2,            /* the record's title (DrawSpriteText_0203753c) */
+    HOME_TOP_TITLE = 2,            /* the record's title (DrawSubSpriteText) */
     HOME_TOP_3 = 3,                /* entry animation SaveManager.pairSlot[1] (2 when read-only) */
     HOME_TOP_LOCK = 4,             /* entry animation gEditLock */
     HOME_TOP_GOAL = 5,             /* placed after the last pattern played */
@@ -386,7 +386,7 @@ typedef struct RecordHome {
     SceneList barList;             /* 0x2FF0 song page */
     RecordHomeSprite bars[RECORD_HOME_BARS]; /* 0x30C8 MUSIC_PATTERNS bars, then HOME_BAR_* */
     SceneList titleList;           /* 0x5798 title page */
-    RecordHomeSprite titleSprites[2]; /* 0x5870 [0] the title (DrawSpriteText_0203779c) */
+    RecordHomeSprite titleSprites[2]; /* 0x5870 [0] the title (DrawSpacedSpriteText) */
     /* 0x5B50 song page while the song is blank: the Make button alone. */
     SceneList makeList;
     RecordHomeSprite makeButton;   /* 0x5C28 */

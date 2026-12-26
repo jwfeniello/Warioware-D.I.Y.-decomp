@@ -32,7 +32,7 @@ extern u8 str_GTCERollB1_NSCR[];  /* GTCERollB1.NSCR */
 
 /* Loads the sub-screen tilemap GTCERollT0.NSCR and fills the second sub-screen
  * layer with a 28 x 18 tile sequence. */
-void LoadEditorListTilemap_021f7bf8(void) {
+void LoadEditorListTilemap(void) {
     SetRomDirectory(gMicrogameEditorFolder);
     LoadScreenTilemap(&gSubBg0, str_GTCERollT0_NSCR, 0, 0);
     FillTilemapRange(gSubBg3, 0);
@@ -71,7 +71,7 @@ void LoadEditorPanelBackground(void) {
 /* Loads the two halves of the sub-screen tilemap (GTCEPrev1.NSCR, GTCEFill.NSCR),
  * scrolled up 24 pixels, and copies a 24 x 16 tile block of tilemap
  * buffer 2 into it at (4, 4). */
-void LoadEditorPanelTilemaps_021f7a04(MicrogameEditor *editor) {
+void LoadEditorPanelTilemaps(MicrogameEditor *editor) {
     SetRomDirectory(gMicrogameEditorFolder);
     gScreens[SCREEN_SUB].bg3CharBase = 1;
     gScreens[SCREEN_SUB].bgScroll[3][0] = 0;
@@ -84,7 +84,7 @@ void LoadEditorPanelTilemaps_021f7a04(MicrogameEditor *editor) {
 }
 
 /* Loads the main-screen tilemap GTCERollB2.NSCR and fills a 28 x 17 tile sequence. */
-void LoadEditorTimelineTilemapA_021f82e4(void) {
+void LoadEditorTimelineTilemapA(void) {
     SetRomDirectory(gMicrogameEditorFolder);
     FillTilemapRange(gBgLayers, 0);
     LoadScreenTilemap(gBgLayers, str_GTCERollB2_NSCR, 0, 0);
@@ -95,7 +95,7 @@ void LoadEditorTimelineTilemapA_021f82e4(void) {
 }
 
 /* Loads the main-screen tilemap GTCERollB1.NSCR and fills a 28 x 17 tile sequence. */
-void LoadEditorTimelineTilemapB_021f8378(void) {
+void LoadEditorTimelineTilemapB(void) {
     SetRomDirectory(gMicrogameEditorFolder);
     FillTilemapRange(gBgLayers, 0);
     LoadScreenTilemap(gBgLayers, str_GTCERollB1_NSCR, 0, 0);
@@ -126,7 +126,7 @@ void LoadEditorModePanelTilemapB(void) {
 
 /* Loads main-screen tilemap GTCEParam0.NSCR when `option` is set, otherwise
  * GTCEParam1.NSCR, and fills a 28 x 20 tile sequence (palette 11). */
-void LoadEditorOptionTilemap_021f80f8(MicrogameEditor *editor) {
+void LoadEditorOptionTilemap(MicrogameEditor *editor) {
     SetRomDirectory(gMicrogameEditorFolder);
     if (editor->option != 0) {
         LoadScreenTilemap(gBgLayers, str_GTCEParam0_NSCR, 0, 0);
@@ -141,7 +141,7 @@ void LoadEditorOptionTilemap_021f80f8(MicrogameEditor *editor) {
 
 /* Loads the two halves of the sub-screen tilemap (GTCEPrev1.NSCR, GTCEFill.NSCR),
  * scrolled up 24 pixels, and draws tile graphic 1 with `graphic` onto it. */
-void LoadEditorCursorTilemap_021f7950(MicrogameEditor *editor, s32 graphic) {
+void LoadEditorCursorTilemap(MicrogameEditor *editor, s32 graphic) {
     SetRomDirectory(gMicrogameEditorFolder);
     gScreens[SCREEN_SUB].bgScroll[3][0] = 0;
     gScreens[SCREEN_SUB].bgScroll[3][1] = -0x18;
@@ -165,7 +165,7 @@ void LoadEditorModePanelTilemapA(void) {
 
 /* Loads the main-screen tilemap GTCERollB0.NSCR, fills a 28 x 21 tile sequence and
  * scrolls the main layers to (16, -192) and (0, -192). */
-void LoadEditorPanelTilemap_021f7c94(void) {
+void LoadEditorPanelTilemap(void) {
     SetRomDirectory(gMicrogameEditorFolder);
     LoadScreenTilemap(gBgLayers, str_GTCERollB0_NSCR, 0, 0);
     FillTilemapRange(&gMainBg3, 0);

@@ -21,7 +21,7 @@ void JumpObjectMotionToStart();
 void SetControlVisibility();
 void StartMotionDelay();
 void RestartSpriteImageAnimation();
-void ShowPromptPairAlt();
+void ShowPromptPairSecondLit();
 void ShowPromptPlain();
 void SetPromptLayout();
 void HideSongGeneratorPages();
@@ -44,7 +44,7 @@ void ShowSongGeneratorMoodQuestion(SongGeneratorPanel *panel) {
     if (window != NULL) {
         message = GetMessageString(&gMessageBank, panel->messageBase + 1);
         SetPromptLayout(window, 1, 0, 0x1EU, 0x15, 4, 2, 0x18, 4, panel->promptE8, message, (s32) panel->promptE2, 6, 1, 6, 0xB, 0xC);
-        ShowPromptPairAlt(window, (s32) panel->prompt, ShowSongGeneratorMoodQuestion_data_0220c4cc, target_0220c3dc[0x60 / 8], target_0220c3dc[0xA0 / 8], gNoCallback);
+        ShowPromptPairSecondLit(window, (s32) panel->prompt, ShowSongGeneratorMoodQuestion_data_0220c4cc, target_0220c3dc[0x60 / 8], target_0220c3dc[0xA0 / 8], gNoCallback);
         SetControlVisibility(&panel->levelPrompt, 1);
         SetControlVisibility(&panel->summaryList, 1);
         SetControlVisibility(&panel->summary[0], 1);
@@ -76,7 +76,7 @@ void ShowSongGeneratorStyleQuestion(SongGeneratorPanel *panel) {
     if (window != NULL) {
         message = GetMessageString(&gMessageBank, panel->messageBase + 2);
         SetPromptLayout(window, 1, 0, 0x1EU, 0x15, 4, 2, 0x18, 4, panel->promptE8, message, (s32) panel->promptE2, 6, 1, 6, 0xB, 0xC);
-        ShowPromptPairAlt(window, (s32) panel->prompt, ShowSongGeneratorStyleQuestion_data_0220c474, target_0220c3dc[0x90 / 8], target_0220c3dc[0x88 / 8], gNoCallback);
+        ShowPromptPairSecondLit(window, (s32) panel->prompt, ShowSongGeneratorStyleQuestion_data_0220c474, target_0220c3dc[0x90 / 8], target_0220c3dc[0x88 / 8], gNoCallback);
         SetControlVisibility(&panel->stylePrompt, 1);
         SetControlVisibility(&panel->summaryList, 1);
         SetControlVisibility(&panel->summary[0], 1);

@@ -176,6 +176,6 @@ void * DeleteMicrogameMaker(MicrogameMaker *scene) {
     DestructImageBuffer(&scene->promptImage);
     __cxa_vec_cleanup(scene->animationFrames, 4, sizeof(CanvasSurface), DestructImageBuffer);
     DestructSceneBase(scene, &target_021ed184);
-    OperatorDelete_02002878(scene);
+    OperatorDelete(scene);
     return scene;
 }

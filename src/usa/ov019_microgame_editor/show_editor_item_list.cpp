@@ -9,9 +9,9 @@ extern MemberCallbackRecord gMicrogameEditorCallbacks[];  /* the editor's member
 extern MemberCallbackRecord gNoCallback;    /* the empty callback */
 void DrawObjectRulesText(MicrogameEditor *);
 void LoadEditorPanelTiles_Surface25C8(MicrogameEditor *, int, int, int row, int rows),
-    LoadEditorListTilemap_021f7bf8(MicrogameEditor *), LoadObjectViewCornerIcon(MicrogameEditor *);
+    LoadEditorListTilemap(MicrogameEditor *), LoadObjectViewCornerIcon(MicrogameEditor *);
 void SetMicrogameObjectsVisible(EditorDisplay *, int visible),
-    PositionEditorPanel_022041c0(MicrogameEditor *, MemberCallbackRecord onFinish);
+    SlidePreviewPanelBelowList(MicrogameEditor *, MemberCallbackRecord onFinish);
 }
 /* The edited game, read from data_021cad24 + 0xB2C as the retail
  * relocation does (the same word as CurrentGame, 021cb850). */
@@ -33,7 +33,7 @@ extern "C" void ShowEditorItemList(MicrogameEditor *editor) {
     return;
   DrawObjectRulesText(editor);
   LoadEditorPanelTiles_Surface25C8(editor, 39, 1, editor->listScroll, LIST_ROWS);
-  LoadEditorListTilemap_021f7bf8(editor);
+  LoadEditorListTilemap(editor);
   LoadObjectViewCornerIcon(editor);
   SetMicrogameObjectsVisible(&editor->ruleDisplay, 0);
   SetControlVisibility(&editor->panelF370, 0);
@@ -44,6 +44,6 @@ extern "C" void ShowEditorItemList(MicrogameEditor *editor) {
   MemberCallbackRecord cb = gMicrogameEditorCallbacks[ITEM_LIST_UPDATE_CALLBACK];
   cb.encodedThisAdjustment -= THIS_ADJUSTMENT;
   *(MemberCallbackRecord *)&editor->previewPanel.onUpdate = cb;
-  PositionEditorPanel_022041c0(editor, gNoCallback);
+  SlidePreviewPanelBelowList(editor, gNoCallback);
   SetControlVisibility(&editor->previewPanel, 1);
 }

@@ -14,7 +14,7 @@ void PlaySoundEffect(MusicSound *, int), SetArrangementMode(ArrangementScene *, 
     InitTempoTiming(MusicTiming *, int), MoveArrangementPlaybackToSlot(ArrangementScene *, int),
     NotifyArrangementPattern(ArrangementScene *, int), ClearMotion(u8 *),
     SetMotionOffset(MusicWidget *, short, short),
-    RefreshArrangementBarControls_021f3af0(ArrangementScene *);
+    RefreshArrangementBarControls(ArrangementScene *);
 int IsArrangementHighlighting(ArrangementScene *), IsArrangementPlaying(ArrangementScene *),
     IsArrangementBarEditable(ArrangementScene *, int),
     IsPatternInUse(MusicSong *, int), HasBlankPatternSlot(ArrangementScene *);
@@ -149,6 +149,6 @@ extern "C" void SelectArrangementBar(ArrangementScene *scene, MusicWidget *bar) 
     }
   } else {
     SelectArrangementSlot(scene, slot, 0);
-    RefreshArrangementBarControls_021f3af0(scene);
+    RefreshArrangementBarControls(scene);
   }
 }

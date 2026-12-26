@@ -18,7 +18,7 @@ u8 *GetObjectArtName(u8 *, int, int); /* the name of an animation */
 u8 *GetMessageString(u8 *, int);
 }
 
-#define CALLBACK_CLOSE_NAME_EDITOR 43 /* OpenFrameEditorObjectSelector_021fbbbc */
+#define CALLBACK_CLOSE_NAME_EDITOR 43 /* OpenFrameEditorObjectSelector */
 #define PROMPT_NAME_TAKEN 0x100008
 #define SOUND_NAME_SAVED 8
 #define NAME_BUFFER 19                /* 18 characters and the terminator */
@@ -26,7 +26,7 @@ u8 *GetMessageString(u8 *, int);
 /* Confirm callback of the animation name editor (table entry 94): takes
  * the edited name; when no other animation of the object has it, writes
  * it into the animation's name, closes the editor (its animation ends in
- * OpenFrameEditorObjectSelector_021fbbbc), turns off its buttons[1],
+ * OpenFrameEditorObjectSelector), turns off its buttons[1],
  * clears the frame panel and controlC84 callbacks and plays sound 8.
  * Otherwise shows prompt 0x100008 and resets the editor. */
 extern "C" void CommitAnimationName(GraphicsObjectMenu *menu) {

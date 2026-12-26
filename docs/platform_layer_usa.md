@@ -171,7 +171,7 @@ before them, so their area is a best guess.
 | routine | `MI_HBlankDmaCopy16` | 1 | 1 |
 | routine | `MI_HBlankDmaCopy32` | 1 | 1 |
 | routine | `NNS_G2dInitOamManagerModule` | 1 | 1 |
-| routine | `FillWords_02000954` | 1 | 1 |
+| routine | `FillWords` | 1 | 1 |
 | routine | `MIi_CpuClear32` | 1 | 1 |
 | routine | `FreeToHeapA0B70_0209c3a8` | 1 | 1 |
 | routine | `FreeToHeapA0B70_0209c3d8` | 1 | 1 |

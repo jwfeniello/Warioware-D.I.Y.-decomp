@@ -17,7 +17,7 @@ void PlaceCaseTitle(CreationCase *, MenuSprite *);
 void PlaceCaseAuthorLabel(CreationCase *, MenuSprite *);
 void PlaceCaseBrandLabel(CreationCase *, MenuSprite *);
 void PlaceCaseOriginLabel(CreationCase *, MenuSprite *);
-void PlaceCaseSprite234(CreationCase *, int, MenuSprite *);
+void PlacePackageNumberCharacter(CreationCase *, int, MenuSprite *);
 void PlaceCaseDateSprite(CreationCase *, int, MenuSprite *);
 
 #define CASE_KINDS 3               /* enum SaveKind: game, record, comic */
@@ -127,7 +127,7 @@ void SetCaseKind(CreationCase *box, int kind) {
     do {
         sprite234 = box->sprites234[i];
         if (sprite234 != 0) {
-            PlaceCaseSprite234(box, i, sprite234);
+            PlacePackageNumberCharacter(box, i, sprite234);
         }
         i += 1;
     } while (i < CASE_SPRITES_234);

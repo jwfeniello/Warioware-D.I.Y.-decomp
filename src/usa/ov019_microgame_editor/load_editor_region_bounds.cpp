@@ -8,11 +8,11 @@ extern "C" {
 int ReadRuleBits(const void *bits, int start, int width),
     ReadSignedRuleBits(const void *bits, int start, int width),
     target_02206510(MicrogameEditor *, int object, int rule, int item);
-void ShowSlidingEditorControl_022032e4(MicrogameEditor *, EditorPanel *, int reverse, int horizontal),
+void SlideEditorPanelIn(MicrogameEditor *, EditorPanel *, int reverse, int horizontal),
     ShowEditorQuestionButtons(MicrogameEditor *);
 void RestartMicrogameRuntime(MicrogameRuntime *), StartEditorObjectMotionPreview(MicrogameEditor *),
     ShowSetupStagePreview(MicrogameEditor *), UpdateRegionPopupButtons(MicrogameEditor *),
-    QueueTileLayerUpload(u8 *tileGraphic), LoadEditorRegionTilemap_021f81ac(MicrogameEditor *, int),
+    QueueTileLayerUpload(u8 *tileGraphic), LoadEditorRegionTilemap(MicrogameEditor *, int),
     DrawEditorRegionPreviewBox(MicrogameEditor *);
 }
 
@@ -95,7 +95,7 @@ extern "C" void LoadEditorRegionBounds(MicrogameEditor *editor, int refresh) {
     }
   }
   editor->pad2B828 = 0;
-  ShowSlidingEditorControl_022032e4(editor, &editor->areaPanel, refresh, 1);
+  SlideEditorPanelIn(editor, &editor->areaPanel, refresh, 1);
   editor->areaControl.halfWidth = 128;
   editor->areaControl.halfHeight = 96;
   if (editor->state.current == EDITOR_ROAM_AREA) {
@@ -128,7 +128,7 @@ extern "C" void LoadEditorRegionBounds(MicrogameEditor *editor, int refresh) {
   ShowEditorQuestionButtons(editor);
   UpdateRegionPopupButtons(editor);
   QueueTileLayerUpload(editor->tileGraphics[0]);
-  LoadEditorRegionTilemap_021f81ac(editor, 1);
+  LoadEditorRegionTilemap(editor, 1);
   DrawEditorRegionPreviewBox(editor);
   int locked = target_02206510(editor, editor->object,
                                editor->rule, editor->item);

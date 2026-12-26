@@ -13,7 +13,7 @@ extern s32 vtable_CRPlay_021e24fc;
 extern s32 vtable_CRPlay;
 extern s32 vtable_CRPlay_021e25cc;
 s32 DestructSoundPlayer(void *);
-void OperatorDelete_02002878(void *);
+void OperatorDelete(void *);
 void DestroySceneBuffers(RecordDj *);
 
 #define VTABLE_AT(dj, offset) (*(s32 **)((u8 *)(dj) + (offset)))
@@ -58,6 +58,6 @@ void * DestructRecordDj(RecordDj *dj) {
 /* The deleting destructor: the same, then frees the scene. */
 void * DeleteRecordDj(RecordDj *dj) {
     DESTROY_RECORD_DJ_MEMBERS(dj);
-    OperatorDelete_02002878(dj);
+    OperatorDelete(dj);
     return dj;
 }

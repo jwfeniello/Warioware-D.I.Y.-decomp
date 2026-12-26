@@ -25,7 +25,7 @@ void target_021e31d0();
  * the panels and shows a two-answer prompt on tilemap 9: when the check
  * fails, sets data_021a2b62 to 2 and asks message 0x140056 ("Exit
  * from AI Assembly?") with callbacks 156 (InitEditorLayout) and 138
- * (CallWithFlagFalse); otherwise asks 0x140057 ("Submit answer?") with callbacks 137 (InitEditorLayout) and 50 (CallWithFlagFalse).
+ * (EnableEditorPanelInput); otherwise asks 0x140057 ("Submit answer?") with callbacks 137 (InitEditorLayout) and 50 (EnableEditorPanelInput).
  * As in PressEditorExitButton, each callback's this adjustment is
  * reduced by 0x70, and GetMessageString's last two arguments repeat values
  * computed just before. */

@@ -44,7 +44,7 @@ s32 StartDisplayFade(...);
 s32 SetTileLayer(...);
 s32 LoadWholeCreation(...);
 s32 InitializeScenePromptControls(...);
-s32 DrawSpriteText_020375f0(...);
+s32 DrawSpriteText(...);
 s32 StartSceneHelpText(...);
 s32 SetUpEventProcSprite(...);
 s32 ResumeTutorialScript(...);
@@ -298,7 +298,7 @@ extern "C" void SetUpJobEditorScreens(JobEditor *editor) {
     /* The part's label: JOB_MSG_PART_LABELS + job * JOB_PARTS + part, in
      * this order of additions. */
     r = GetMessageString(gMessageBank, gJobSelectedPart + (editor->job * JOB_PARTS + 6 + 0x340000));
-    DrawSpriteText_020375f0(&editor->labelWidgets[1], r);
+    DrawSpriteText(&editor->labelWidgets[1], r);
     UpdateJobDeleteButton(editor);
     JumpObjectMotionToStart(&editor->labelPanel);
     LoadScreenSoundGroup(gSound, 0x10);

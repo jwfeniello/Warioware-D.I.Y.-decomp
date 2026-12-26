@@ -1,6 +1,6 @@
 #include "wwdiy/multiplayer_calls.h"
 
-void OperatorDelete_02002878(void *memory);
+void OperatorDelete(void *memory);
 void __cxa_vec_cleanup(void *array, int count, int size, void *destruct);
 MpSRHandle *DestructMpSysRecvHandle(MpSRHandle *handle); /* CSysRecvHandle's destructor */
 extern void *target_020c09b8[];
@@ -32,6 +32,6 @@ MpSRMgr *DeleteMpSRMgr(MpSRMgr *manager)
                  DestructMpSysRecvHandle);
     DestructMpSRHandleBase(&manager->recordSender14.send.base);
     DestructMpSRHandleBase(&manager->recordSender.send.base);
-    OperatorDelete_02002878(manager);
+    OperatorDelete(manager);
     return manager;
 }

@@ -17,8 +17,8 @@ void RefreshEditorObjectToolbar(MicrogameEditor *, int, int, int);
 void SetMotionReverse(void *control, int active), StartMotionDelay(void *control, int animation);
 void SetEditorTallMapsShifted(MicrogameEditor *);
 EditorPanel *GetEditorModePanel(MicrogameEditor *);
-void SlideEditorControl_02203174(MicrogameEditor *, EditorPanel *, int);
-void SlideEditorControl_022030bc(MicrogameEditor *, EditorPanel *, int);
+void SlideEditorListPanelOut(MicrogameEditor *, EditorPanel *, int);
+void SlideEditorPanelOut(MicrogameEditor *, EditorPanel *, int);
 void ReturnMessageBar(MicrogameEditor *);
 void PlaySoundEffect(void *sound, int effect), StopSoundPlayer(void *sound, int);
 void WriteRuleBits(void *bits, int bit, int width, int value);
@@ -26,7 +26,7 @@ int ReadRuleBits(void *bits, int bit, int width);
 int ClampRuleValue(int value, int low, int high);
 int CountRuleConditions(u8 *rule), CountRuleActions(u8 *rule);
 void ClearEditorControlsDirtyFlag(MicrogameEditor *);
-void PositionEditorPanel_0220421c(MicrogameEditor *, MemberCallbackRecord onFinish);
+void SlidePreviewPanelToBottom(MicrogameEditor *, MemberCallbackRecord onFinish);
 int GetEditorToolbarOffset(MicrogameEditor *);
 void MoveDisplayObjectTo(EditorPanel *, int x, int y, int frames, int curve);
 void PlayMotionWithCallback(EditorPanel *, int, MemberCallbackRecord onFinish);
@@ -79,7 +79,7 @@ extern "C" void PressEditorSetupBack(MicrogameEditor *editor, u32 button) {
         SetEditorTallMapsShifted(editor);
         EditorPanel *panel = GetEditorModePanel(editor);
         if (panel != 0)
-            SlideEditorControl_02203174(editor, panel, 0);
+            SlideEditorListPanelOut(editor, panel, 0);
         SetMotionReverse(&editor->controls2AC8[TOOLBAR_DELETE], 0);
         SetMotionReverse(&editor->controls2AC8[TOOLBAR_MOVE_UP], 0);
         SetMotionReverse(&editor->controls2AC8[TOOLBAR_MOVE_DOWN], 0);
@@ -93,14 +93,14 @@ extern "C" void PressEditorSetupBack(MicrogameEditor *editor, u32 button) {
         editor->control.flags |= CONTROL_BUSY;
         EditorPanel *panel = GetEditorModePanel(editor);
         if (panel != 0)
-            SlideEditorControl_02203174(editor, panel, 1);
+            SlideEditorListPanelOut(editor, panel, 1);
         break;
     }
     default: {
         editor->control.flags |= CONTROL_BUSY;
         EditorPanel *panel = GetEditorModePanel(editor);
         if (panel != 0)
-            SlideEditorControl_022030bc(editor, panel, 1);
+            SlideEditorPanelOut(editor, panel, 1);
         break;
     }
     }
@@ -154,16 +154,16 @@ extern "C" void PressEditorSetupBack(MicrogameEditor *editor, u32 button) {
 
     switch (editor->state.current) {
     case EDITOR_START_ART:
-        PositionEditorPanel_0220421c(editor, gNoCallback);
+        SlidePreviewPanelToBottom(editor, gNoCallback);
         DISABLE_SLOT(2);
         break;
     case EDITOR_PICK_CONDITION:
-        PositionEditorPanel_0220421c(editor, gNoCallback);
+        SlidePreviewPanelToBottom(editor, gNoCallback);
         if ((editor->newRule == 0 && editor->newItem == 0) || editor->conditionIndex < conditions)
             DISABLE_SLOT(2);
         break;
     case EDITOR_PICK_ACTION: {
-        PositionEditorPanel_0220421c(editor, gNoCallback);
+        SlidePreviewPanelToBottom(editor, gNoCallback);
         u8 newRule = editor->newRule;
         if ((newRule == 0 && editor->newItem == 0) || editor->actionIndex < actions) {
             if (newRule == 0)
@@ -183,7 +183,7 @@ extern "C" void PressEditorSetupBack(MicrogameEditor *editor, u32 button) {
     case EDITOR_ART_ACTION:
     case EDITOR_SOUND_CATEGORY:
     case EDITOR_STAGE_EFFECT:
-        PositionEditorPanel_0220421c(editor, gNoCallback);
+        SlidePreviewPanelToBottom(editor, gNoCallback);
         DISABLE_SLOT(1);
         break;
     case EDITOR_GO_START_KIND:
@@ -191,7 +191,7 @@ extern "C" void PressEditorSetupBack(MicrogameEditor *editor, u32 button) {
     case EDITOR_SWAP_OBJECT:
     case EDITOR_ROAM_STYLE:
     case EDITOR_TARGET_OBJECT:
-        PositionEditorPanel_0220421c(editor, gNoCallback);
+        SlidePreviewPanelToBottom(editor, gNoCallback);
         DISABLE_SLOT(0);
         break;
     case EDITOR_START_POINT_OR_AREA:
@@ -226,12 +226,12 @@ extern "C" void PressEditorSetupBack(MicrogameEditor *editor, u32 button) {
     case EDITOR_TARGET_SPEED:
     case EDITOR_ART_ACTION_ART:
     case EDITOR_WIN_SWITCH_TEST:
-        PositionEditorPanel_0220421c(editor, gNoCallback);
+        SlidePreviewPanelToBottom(editor, gNoCallback);
         break;
     case EDITOR_START_ART_PLAYBACK:
     case EDITOR_ART_ACTION_PLAYBACK:
     case EDITOR_EDIT_ACTION:
-        PositionEditorPanel_0220421c(editor, gNoCallback);
+        SlidePreviewPanelToBottom(editor, gNoCallback);
         switch (ClampRuleValue(ReadRuleBits(action, RULE_KIND_BIT, 4), 0, 7)) {
         case ACTION_MOVE:
             if (ClampRuleValue(ReadRuleBits(action, ACTION_MOVE_MODE_BIT, 4), 0, 5) == MOVE_STOP)

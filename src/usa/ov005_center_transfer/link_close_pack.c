@@ -259,7 +259,7 @@ void *DestructWfcSettingsScene(void *utility)
 void *DeletingDestructWfcSettingsScene(void *utility)
 {
     DestructCompositeInPlace(utility, &gWifiUtilityBaseVtables);
-    OperatorDelete_02002878(utility);
+    OperatorDelete(utility);
     return utility;
 }
 
@@ -267,6 +267,6 @@ void *DeletingDestructWfcSettingsScene(void *utility)
 MenuList *DeletingDestructCenterList(MenuList *list)
 {
     DestructDisplayContainerBase(list);
-    OperatorDelete_02002878(list);
+    OperatorDelete(list);
     return list;
 }

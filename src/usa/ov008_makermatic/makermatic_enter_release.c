@@ -4,12 +4,12 @@
 
 void StartSceneBase(void);
 void SetUpMakerMaticScreen(MakerMatic *scene);
-void ReleaseSceneResources_021dfc30(MakerMatic *scene);
+void ReleaseMakerMaticResources(MakerMatic *scene);
 
 
 /* Releases the screen's resources (the scene's release entry). */
-void CallReleaseSceneResources_021dfc30(MakerMatic *scene) {
-    ReleaseSceneResources_021dfc30(scene);
+void CallReleaseMakerMaticResources(MakerMatic *scene) {
+    ReleaseMakerMaticResources(scene);
 }
 
 /* The scene's first entry when the screen opens from the studio: clears the

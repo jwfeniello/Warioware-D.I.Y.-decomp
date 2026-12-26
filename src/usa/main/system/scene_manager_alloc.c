@@ -7,7 +7,7 @@
 
 void abort(void);
 void *OperatorNew(unsigned int size);
-void OperatorDelete_02002878(void *block);
+void OperatorDelete(void *block);
 void DestructPointerVector(PointerVector *vector);
 void SeedMicrogameRandomState(RandomState *random, unsigned int seed);
 extern const char gAllocationErrorText[]; /* "Memory allocation failure" */
@@ -15,7 +15,7 @@ extern const char gAllocationErrorText[]; /* "Memory allocation failure" */
 /* Functions of this file under the link names the calls use. */
 void **target_02001e74(unsigned int *allocator, unsigned int count, int hint);
 unsigned int target_02002700(void);          /* DisableInterrupts */
-unsigned int target_02002718(void);          /* EnableInterrupts_02002718 */
+unsigned int target_02002718(void);          /* EnableInterrupts */
 RandomState *target_02002bcc(RandomState *random, unsigned int seed); /* ConstructRandomState */
 
 /* ---- Pointer vectors (update lists) ---- */
@@ -65,7 +65,7 @@ Composite *target_02002090(Composite *object, BaseVtables *vtables); /* Destruct
 Composite *DeleteScene(Composite *scene)
 {
   target_02002090(scene, &gSceneConstructionVtables);
-  OperatorDelete_02002878(scene);
+  OperatorDelete(scene);
   return scene;
 }
 
@@ -175,7 +175,7 @@ unsigned int DisableInterrupts(void)
 }
 
 /* The other way round. */
-unsigned int EnableInterrupts_02002718(void)
+unsigned int EnableInterrupts(void)
 {
   unsigned int enabled = REG_IME;
 

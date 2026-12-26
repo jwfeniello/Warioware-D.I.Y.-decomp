@@ -6,7 +6,7 @@ extern u8 gMpMgr[];   /* the session object pointer (MpMgr *) */
 extern void ReleaseChannelSlotByPointer();
 extern void ReleaseAllChannelSlots();
 extern void ResetChannelSlots();
-extern void FreeChannelBuffers_0201a950();
+extern void FreeChannelBuffers();
 extern void FreeMpPeers();
 extern void ReleaseMpBuffer();
 
@@ -29,6 +29,6 @@ void ResetChannelManagerSlots(MpSRMgr *manager)
   manager->workBufferSize = 0;
   manager->workBufferStride = 0;
   FreeMpPeers(manager);
-  FreeChannelBuffers_0201a950(manager);
+  FreeChannelBuffers(manager);
   return;
 }

@@ -52,7 +52,7 @@ extern "C" void OpenInstrumentPickerPrompt(NoteEditor *editor,
   int instrument = (u8)EDIT_PATTERN.instrument[gMusicEditTrack];
   ShowButtonHint(editor, button, instrument + (gMusicEditTrack == MUSIC_RHYTHM_TRACK ? PICKER_RHYTHM_ICONS : 0));
   LoadUpperScoreBackground(editor);
-  SetSoundEditorPanelFlags_021e6f48(editor, 1);
+  SetSoundEditorPanelFlags(editor, 1);
   editor->list43FC.flags &= ~128;
   editor->picker.instrument = instrument;
   ResetInstrumentPickerSprites(&editor->picker);

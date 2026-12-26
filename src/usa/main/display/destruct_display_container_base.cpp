@@ -2,7 +2,7 @@
 #include "wwdiy/decls/main_graphics.h"
 #include "wwdiy/decls/main_system.h"
 
-extern "C" void DestroyVectorStorage_02001dd4(DisplayChildVector *children);
+extern "C" void FreePointerVectorStorageCopy(DisplayChildVector *children);
 
 /* CDisplayObjectContainer's vtable (gDisplayContainerVtable). */
 #define gDisplayContainerVtable target_020c085c
@@ -16,7 +16,7 @@ extern "C" DisplayContainer *DestructDisplayContainerBase(DisplayContainer *cont
 {
   container->object.methods = gDisplayContainerVtable;
   DISPLAY_VIRTUAL(container)->RemoveAll();
-  DestroyVectorStorage_02001dd4(&container->children);
+  FreePointerVectorStorageCopy(&container->children);
   DestructSoundPlayer(container->object.sound);
   DestructMotion(container->object.motion);
   return container;

@@ -28,28 +28,28 @@ extern "C" void SpawnTargetBurstParticles(StaffRoll *scene, short x, short y, in
     PARTICLE.y = y << 12;
     switch (made % 6) {
     case 0:
-      PARTICLE.dx = RandomRangeInclusive_01ff80b4(gRandom, -BURST_SPEED, 0);
-      PARTICLE.dy = RandomRangeInclusive_01ff80b4(gRandom, -BURST_SPEED, 0);
+      PARTICLE.dx = RandomRangeInclusiveCopy(gRandom, -BURST_SPEED, 0);
+      PARTICLE.dy = RandomRangeInclusiveCopy(gRandom, -BURST_SPEED, 0);
       break;
     case 1:
-      PARTICLE.dx = RandomRangeInclusive_01ff80b4(gRandom, 0, BURST_SPEED);
-      PARTICLE.dy = RandomRangeInclusive_01ff80b4(gRandom, -BURST_SPEED, 0);
+      PARTICLE.dx = RandomRangeInclusiveCopy(gRandom, 0, BURST_SPEED);
+      PARTICLE.dy = RandomRangeInclusiveCopy(gRandom, -BURST_SPEED, 0);
       break;
     case 2:
-      PARTICLE.dx = RandomRangeInclusive_01ff80b4(gRandom, 0, BURST_SPEED);
-      PARTICLE.dy = RandomRangeInclusive_01ff80b4(gRandom, 0, BURST_SPEED);
+      PARTICLE.dx = RandomRangeInclusiveCopy(gRandom, 0, BURST_SPEED);
+      PARTICLE.dy = RandomRangeInclusiveCopy(gRandom, 0, BURST_SPEED);
       break;
     case 3:
-      PARTICLE.dx = RandomRangeInclusive_01ff80b4(gRandom, -BURST_SPEED, 0);
-      PARTICLE.dy = RandomRangeInclusive_01ff80b4(gRandom, 0, BURST_SPEED);
+      PARTICLE.dx = RandomRangeInclusiveCopy(gRandom, -BURST_SPEED, 0);
+      PARTICLE.dy = RandomRangeInclusiveCopy(gRandom, 0, BURST_SPEED);
       break;
     case 4:
     default:
-      PARTICLE.dx = RandomRangeInclusive_01ff80b4(gRandom, -STAFF_FX_ONE, STAFF_FX_ONE);
-      PARTICLE.dy = RandomRangeInclusive_01ff80b4(gRandom, -STAFF_FX_ONE, STAFF_FX_ONE);
+      PARTICLE.dx = RandomRangeInclusiveCopy(gRandom, -STAFF_FX_ONE, STAFF_FX_ONE);
+      PARTICLE.dy = RandomRangeInclusiveCopy(gRandom, -STAFF_FX_ONE, STAFF_FX_ONE);
       break;
     }
-    short animation = RandomRangeInclusive_01ff80b4(gRandom, 0, 2) + STAFF_ANIM_PARTICLE;
+    short animation = RandomRangeInclusiveCopy(gRandom, 0, 2) + STAFF_ANIM_PARTICLE;
     /* burstSprites[i], indexed from the sparks as the retail code does */
     MenuSprite *sprite = &STAFF_SPRITES(scene->sparks)[i + STAFF_SPARKS];
     SetSpriteAnimationIndex(sprite->image, animation);

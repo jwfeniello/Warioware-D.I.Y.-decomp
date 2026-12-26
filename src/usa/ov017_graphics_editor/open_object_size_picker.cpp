@@ -10,7 +10,7 @@ extern u8 target_021a0b20[]; /* the tilemap the background's window frame is dra
 /* (n + 1) squared: the 16x16 cells of one frame of an object of size n. */
 u8 *GetMessageString(u8 *, int);
 void DrawPromptTextLayer(GraphicsObjectMenu *, GraphicsSurface *, u8 *),
-    DrawFrameSizePickerTilemap_021fe378(GraphicsObjectMenu *),
+    DrawFrameSizePickerTilemap(GraphicsObjectMenu *),
     QueueTileLayerUpload(GraphicsTileLayer *),
     MapTileLayerToBg(GraphicsTileLayer *, int, int, int, int, int, int),
     DrawTiledWindow(u8 *, int, int, int, int, GraphicsImageC *),
@@ -41,7 +41,7 @@ extern "C" void OpenObjectSizePicker(GraphicsObjectMenu *menu) {
       SetEntryAnimation(&menu->sizePickerWidgets[i], 1, 0);
   }
   DrawPromptTextLayer(menu, &menu->promptImage, GetMessageString(gMessageBank, PROMPT_CHOOSE_SIZE));
-  DrawFrameSizePickerTilemap_021fe378(menu);
+  DrawFrameSizePickerTilemap(menu);
   if (!(*owner)[GAME_NO_BACKGROUND]) {
     QueueTileLayerUpload(&menu->backgroundLayer);
     MapTileLayerToBg(&menu->backgroundLayer, 4, 4, 1, 1, 0, 0);

@@ -71,7 +71,7 @@ struct SpriteVirtuals {
 #define STEP_ROWS(member) ((signed char (*)[MUSIC_STEPS])gMusicEditSong->member)
 
 extern "C" {
-void ReleaseSoundEditorResources_021e47a4(NoteEditor *);
+void ReleaseSoundEditorResources(NoteEditor *);
 void InitializeScenePromptControls(NoteEditor *);
 void SaveUndoPattern(NoteEditor *);
 void ResetScreenSettings(ScreenSettings *);
@@ -132,16 +132,16 @@ void ConfigureScoreWindow(NoteEditor *);
 void SelectRadioButton(MusicButtonGroup *, short index);
 void CopySoundTrackIcon(MusicInstrumentPicker *, MusicWidget *);
 void UploadDrumPreviewTiles(MusicInstrumentPicker *);
-void DrawSpriteText_0203753c(MusicWidget *, const u8 *text);
+void DrawSubSpriteText(MusicWidget *, const u8 *text);
 void LoadScoreBackgroundForTrack(NoteEditor *);
 void RefreshScoreNoteSprites(NoteEditor *);
 void RefreshReferenceNoteSprites(NoteEditor *);
 void RefreshPatternOverview(NoteEditor *);
 void UpdateTrackSelectorSprite(NoteEditor *);
-void SetMusicSettingSpriteFrame107(NoteEditor *, int);
+void ShowTrackVolumeFrame(NoteEditor *, int);
 void SetMusicSettingSpriteFrame10C(NoteEditor *, int);
 void PositionOverviewFrame(NoteEditor *);
-void UpdateNoteSelectionHighlight_021eaf3c(NoteEditor *);
+void UpdateNoteSelectionHighlight(NoteEditor *);
 void HideScoreControlsWhileBusy(NoteEditor *);
 void UpdateTrackIndicatorSprite(NoteEditor *);
 void LoadScreenSoundGroup(void *sound, int group);
@@ -219,7 +219,7 @@ static inline void PlaceKey(MusicWidget *key, u8 shape, int slot) {
  * pattern index, that pattern's current track is first copied into the pattern
  * being edited. */
 extern "C" void InitNoteEditorScene(NoteEditor *editor) {
-  ReleaseSoundEditorResources_021e47a4(editor);
+  ReleaseSoundEditorResources(editor);
   InitializeScenePromptControls(editor);
   LoadMessageBank(gMessageBank, 0x12);
   LoadMessageBank(gMessageBank, 0x13);
@@ -676,16 +676,16 @@ extern "C" void InitNoteEditorScene(NoteEditor *editor) {
   /* The game's name, 24 characters at most. */
   u8 *game = gMusicEditGame;
   game[0x34] = 0;
-  DrawSpriteText_0203753c(&editor->widgets5374[2], game + 0x1c);
+  DrawSubSpriteText(&editor->widgets5374[2], game + 0x1c);
   LoadScoreBackgroundForTrack(editor);
   RefreshScoreNoteSprites(editor);
   RefreshReferenceNoteSprites(editor);
   RefreshPatternOverview(editor);
   UpdateTrackSelectorSprite(editor);
-  SetMusicSettingSpriteFrame107(editor, 0);
+  ShowTrackVolumeFrame(editor, 0);
   SetMusicSettingSpriteFrame10C(editor, 0);
   PositionOverviewFrame(editor);
-  UpdateNoteSelectionHighlight_021eaf3c(editor);
+  UpdateNoteSelectionHighlight(editor);
   HideScoreControlsWhileBusy(editor);
   UpdateTrackIndicatorSprite(editor);
   StartDisplayFade(&editor->listControl22B34, SCENE_FADE_IN, 16, 1, 1);

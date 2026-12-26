@@ -286,7 +286,7 @@ typedef struct JobTitleEditor {
     SceneCallback onConfirm;       /* 0xB630 */
     SceneCallback onCancel;        /* 0xB638 */
     unsigned char padB640[0xB648 - 0xB640];
-    void (*pickHint)(void);        /* 0xB648 PickRandomMessageFromBank29 */
+    void (*pickHint)(void);        /* 0xB648 PickRandomGameTitle */
 } JobTitleEditor;
 JOB_EDITOR_FIELD(JobTitleEditor, receiver, 0x58);
 JOB_EDITOR_FIELD(JobTitleEditor, done, 0xB4);

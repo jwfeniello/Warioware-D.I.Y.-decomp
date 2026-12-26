@@ -9,7 +9,7 @@
 
 extern u8 target_020b7d00[];               /* gCreationMagic, "DSMIO_S" */
 
-void OperatorDelete_02002878(void *object);
+void OperatorDelete(void *object);
 TouchSample *GetTouchPosition(TouchInput *input);
 int WasTouchPressed(TouchInput *input);
 void DestructSoundPlayer(u8 *sound);
@@ -134,7 +134,7 @@ DisplayObject *DeleteDisplaySprite(DisplayObject *sprite)
 {
     DestructSoundPlayer(sprite->sound);
     DestructMotion(sprite->motion);
-    OperatorDelete_02002878(sprite);
+    OperatorDelete(sprite);
     return sprite;
 }
 
@@ -274,6 +274,6 @@ void QueueObjectTiles(MicrogameDisplay *display, int target)
 /* IPetitImp's deleting destructor. */
 void *DeleteDisplayBase(void *display)
 {
-    OperatorDelete_02002878(display);
+    OperatorDelete(display);
     return display;
 }

@@ -8,7 +8,7 @@ extern "C" {
 /* data_021cad24 + 0xB2C is the game being edited (CurrentGame). */
 extern u8 gSaveManagerHigh[];
 int ReadRuleBits(const void *bits, int start, int width);
-void ShowSlidingEditorControl_022032e4(MicrogameEditor *, EditorPanel *, int reverse, int horizontal),
+void SlideEditorPanelIn(MicrogameEditor *, EditorPanel *, int reverse, int horizontal),
     ShowEditorQuestionButtons(MicrogameEditor *),
     LoadEditorFrameTilemap(MicrogameEditor *);
 /* Byte 0x15 of the art's entry: its speed. */
@@ -78,7 +78,7 @@ extern "C" void OpenEditorArtChoice(MicrogameEditor *editor, int refresh) {
       GetObjectArtRate(EDITED_GAME, editor->object,
                       editor->chosenArt);
   editor->control.flags |= CONTROL_BUSY;
-  ShowSlidingEditorControl_022032e4(editor, &editor->artPanel, refresh, 1);
+  SlideEditorPanelIn(editor, &editor->artPanel, refresh, 1);
   if (!((EnabledBit *)&editor->previewPanel.inputFlags)->enabled) {
     editor->areaLeft = 180;
     editor->areaTop = -19;

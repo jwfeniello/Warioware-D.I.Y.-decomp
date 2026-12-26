@@ -5,7 +5,7 @@ typedef unsigned char u8;
 extern "C" {
 extern MemberCallbackRecord gMicrogameEditorCallbacks[];  /* the editor's member callbacks */
 void LoadEditorPanelTiles_Surface25A0(MicrogameEditor *, int, int, int row, int rows);
-void LoadEditorPanelTilemap_021f7c94(MicrogameEditor *);
+void LoadEditorPanelTilemap(MicrogameEditor *);
 void MovePositionIntoMotion(EditorPanel *);
 }
 /* A callback taken from the table is made a member of the scene control
@@ -19,7 +19,7 @@ void MovePositionIntoMotion(EditorPanel *);
  * becomes callback 30 and pad2B854 is flipped. */
 extern "C" void AnimateEditorPanel(MicrogameEditor *editor) {
   LoadEditorPanelTiles_Surface25A0(editor, 23, 1, editor->listScroll + 11, 21);
-  LoadEditorPanelTilemap_021f7c94(editor);
+  LoadEditorPanelTilemap(editor);
   editor->previewPanel.inputFlags &= ~CONTROL_ENABLED;
   MovePositionIntoMotion(&editor->previewPanel);
   short y = editor->previewPanel.originY;

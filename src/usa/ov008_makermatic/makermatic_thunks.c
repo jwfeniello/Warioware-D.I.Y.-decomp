@@ -11,14 +11,14 @@ extern u32 DestructMakerMaticScene(void *object, u32 arg1, u32 arg2, u32 arg3);
 extern u32 DestructMakerMaticSceneDeleting(void *object, u32 arg1, u32 arg2, u32 arg3);
 extern u32 EnterMakerMatic(void *object, u32 arg1, u32 arg2, u32 arg3);
 extern u32 UpdateMakerMaticFrame(void *object, u32 arg1, u32 arg2, u32 arg3);
-extern u32 DrawSceneControls_021ded20(void *object, u32 arg1, u32 arg2, u32 arg3);
+extern u32 DrawMakerMaticControls(void *object, u32 arg1, u32 arg2, u32 arg3);
 
 u32 Thunk_DestructMakerMaticSceneDeleting(void *object, u32 arg1, u32 arg2, u32 arg3) {
     return DestructMakerMaticSceneDeleting(ADJUSTED(object, -3), arg1, arg2, arg3);
 }
 
-u32 Thunk_DrawSceneControls_021e3758(void *object, u32 arg1, u32 arg2, u32 arg3) {
-    return DrawSceneControls_021ded20(ADJUSTED(object, -8), arg1, arg2, arg3);
+u32 Thunk_DrawMakerMaticControls(void *object, u32 arg1, u32 arg2, u32 arg3) {
+    return DrawMakerMaticControls(ADJUSTED(object, -8), arg1, arg2, arg3);
 }
 
 u32 Thunk_UpdateMakerMaticFrame(void *object, u32 arg1, u32 arg2, u32 arg3) {

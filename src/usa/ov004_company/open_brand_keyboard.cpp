@@ -66,7 +66,7 @@ extern "C" void OpenBrandKeyboard(CompanyScene *s) {
   SetControlVisibility(&s->keyboard, 1);
   ResetKeyboardResult(&s->keyboard);
   SetKeyboardText(&s->keyboard, s->brand);
-  s->keyboard.randomText = (void (*)(unsigned char *))PickRandomMessageFromBank55;
+  s->keyboard.randomText = (void (*)(unsigned char *))PickRandomBrandName;
   StartDisplayFade(&s->fade, SCENE_FADE_IN, COMPANY_FADE_FRAMES, 1, 1);
   s->fade.done = gNoCallback;
 }

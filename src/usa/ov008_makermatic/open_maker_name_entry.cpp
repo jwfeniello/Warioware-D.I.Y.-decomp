@@ -8,8 +8,8 @@ extern u8 gSaveManagerHigh[];
 void LoadMakerNameEntryBackgrounds(MakerMatic *),
     ResetKeyboardResult(Keyboard *), SetKeyboardPage(Keyboard *, int),
     SetKeyboardOriginalText(Keyboard *, u8 *),
-    ShowKeyboardRandomButton(Keyboard *, int), PickRandomMessageFromBank29(),
-    PickRandomMessageFromBank30(), PickRandomComicTitle(),
+    ShowKeyboardRandomButton(Keyboard *, int), PickRandomGameTitle(),
+    PickRandomSongTitle(), PickRandomComicTitle(),
     DrawPromptTextLayer(MakerMatic *, CanvasSurface *, int);
 }
 #define HIGH_WRITE_RECORD 0xb2c   /* SaveManagerHigh.writeRecord (wwdiy/save.h) */
@@ -59,10 +59,10 @@ extern "C" void OpenMakerNameEntry(MakerMatic *scene) {
   SetMotionReverse(&scene->keyboard.randomButton, 1);
   switch (gMakerMaticKind) {
   case MAKERMATIC_KIND_GAME:
-    *(void (**)())&scene->keyboard.randomText = PickRandomMessageFromBank29;
+    *(void (**)())&scene->keyboard.randomText = PickRandomGameTitle;
     break;
   case MAKERMATIC_KIND_RECORD:
-    *(void (**)())&scene->keyboard.randomText = PickRandomMessageFromBank30;
+    *(void (**)())&scene->keyboard.randomText = PickRandomSongTitle;
     break;
   case MAKERMATIC_KIND_COMIC:
     *(void (**)())&scene->keyboard.randomText = PickRandomComicTitle;

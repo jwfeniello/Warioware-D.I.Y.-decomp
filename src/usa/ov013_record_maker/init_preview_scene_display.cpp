@@ -13,7 +13,7 @@ typedef unsigned int u32;
 typedef int s32;
 
 extern "C" {
-void ReleaseSceneResources_021dffd4(RecordHome *home);
+void ReleaseRecordHomeResources(RecordHome *home);
 void InitializeScenePromptControls(RecordHome *home);
 void LoadMessageBank(void *a, int b);
 void SetRomDirectory(void *a);
@@ -129,7 +129,7 @@ struct SceneClass : SceneHead, SceneControlBase {};
  * menu music and the fade in. */
 extern "C" void InitPreviewSceneDisplay(RecordHome *home)
 {
-    ReleaseSceneResources_021dffd4(home);
+    ReleaseRecordHomeResources(home);
     InitializeScenePromptControls(home);
     LoadMessageBank(gMessageBank, RECORD_HOME_PROMPT_BANK);
     LoadMessageBank(gMessageBank, RECORD_HOME_HELP_BANK);

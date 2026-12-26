@@ -27,7 +27,7 @@ void *DestructTilemap(void *tilemap); /* 0x02008c44 */
 void SetTilemapFormatAndSize(void *a, int b, int c); /* 0x02008ddc */
 void FillTilemapRange(void *a, int b); /* 0x02008e20 */
 void FillTilemapCells(void *map, int offset, unsigned short value, unsigned short size); /* 0x02008e38 */
-void FillTileRect_02008ec0(u8 *, int, int, int, int, int); /* 0x02008ec0 */
+void FillTileRect(u8 *, int, int, int, int, int); /* 0x02008ec0 */
 void CopyTilemap(void *dst, s32 x, s32 y, void *src); /* 0x02008fe0 */
 void FillTilemapSequence(void *map, int x, int y, int tile, int width, int height); /* 0x02009770 */
 void ResetBackgroundLayers(void *a); /* 0x02009b20 */

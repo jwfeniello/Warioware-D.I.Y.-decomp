@@ -18,7 +18,7 @@ void * ConstructDisplayFade(void *);
 void * ConstructSceneBase(void *, void *);
 void * DestructSceneBase(void *, void *);
 void ConstructTask(void *);
-void OperatorDelete_02002878(void *);
+void OperatorDelete(void *);
 void ConstructTilemap(void *);
 void __cxa_vec_ctor(void *, int, int, void *, void *);
 void __cxa_vec_cleanup(void *, int, int, void *);
@@ -97,6 +97,6 @@ DiyData * DeleteDiyData(DiyData *data) {
     DestructDisplayContainer(&data->buttonList);
     DestructTilemap(data->windowTilemap);
     DestructSceneBase(data, &target_021e1d14);
-    OperatorDelete_02002878(data);
+    OperatorDelete(data);
     return data;
 }

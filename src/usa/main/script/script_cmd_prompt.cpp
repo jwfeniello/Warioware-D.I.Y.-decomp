@@ -26,7 +26,7 @@ extern "C" int ScriptCmdPrompt(EventProc *proc) {
       if (notes) {
         LoadUpperScoreBackground(notes);
         OpenScriptTextWindow(notes, 0);
-        SetSoundEditorPanelFlags_021e6f48(notes, 1);
+        SetSoundEditorPanelFlags(notes, 1);
       }
     }
     {

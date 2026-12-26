@@ -82,7 +82,7 @@ void SetCaseAuthorSprite(ShipCase *, ShipSprite *);
 void SetCaseTitleMark(ShipCase *, ShipSprite *);
 void SetCaseBrandSprite(ShipCase *, ShipSprite *);
 void SetCaseOriginSprite(ShipCase *, ShipSprite *);
-void SetCaseSprite234(ShipCase *, int index, ShipSprite *);
+void SetPackageNumberCharacter(ShipCase *, int index, ShipSprite *);
 void SetCaseDateSprite(ShipCase *, int index, ShipSprite *);
 void SetCaseLengthDigits(ShipCase *, ShipSprite *, ShipSprite *, ShipSprite *);
 void DrawCreationCase(ShipCase *, int kind, void *creation, int, int);
@@ -293,7 +293,7 @@ extern "C" void SetUpShipScreen(ShipScreen *ship) {
     SetCaseBrandSprite(&ship->packageCase, &ship->caseSprites[4]);
     SetCaseOriginSprite(&ship->packageCase, &ship->caseSprites[3]);
     for (int i = 8; i <= 22; i++)
-      SetCaseSprite234(&ship->packageCase, i - 8, &ship->caseSprites[i]);
+      SetPackageNumberCharacter(&ship->packageCase, i - 8, &ship->caseSprites[i]);
     for (int i = 23; i <= 28; i++)
       SetCaseDateSprite(&ship->packageCase, i - 23, &ship->caseSprites[i]);
     SetCaseLengthDigits(&ship->packageCase, &ship->caseSprites[5], &ship->caseSprites[6],

@@ -5,7 +5,7 @@ typedef unsigned char u8;
 
 extern "C" {
 extern MemberCallbackRecord gObjectMenuCallbacks[]; /* the object screen's callback table */
-void SetScrollValueBottom_021fb984(GraphicsTextEditor *, int),
+void SetScrollValueBottom(GraphicsTextEditor *, int),
     ShowObjectNameScreen(GraphicsObjectMenu *),
     SlideObjectNameLabel(GraphicsObjectMenu *, int);
 }
@@ -20,7 +20,7 @@ void SetScrollValueBottom_021fb984(GraphicsTextEditor *, int),
  * editor panel. */
 extern "C" void SetUpObjectNameEditor(GraphicsObjectMenu *menu) {
   menu->controlFlags &= ~GRAPHICS_SCENE_BUSY;
-  SetScrollValueBottom_021fb984(&menu->nameEditor, 2);
+  SetScrollValueBottom(&menu->nameEditor, 2);
   JumpObjectMotionToStart(&menu->nameEditor.buttons[0]);
   JumpObjectMotionToStart(&menu->nameEditor.buttons[1]);
   {

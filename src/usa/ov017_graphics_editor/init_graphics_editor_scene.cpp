@@ -31,7 +31,7 @@ enum PaintCallback {
   PAINT_CB_SCRIPT_2E0 = 92,              /* EnableGraphicsEditorLayerFlags */
   PAINT_CB_SCRIPT_2F8 = 93,              /* ProcessFieldB318 */
   PAINT_CB_UPDATE_HIGHLIGHT = 94,        /* UpdateGraphicsEditorControlVisibility */
-  PAINT_CB_HIDE_CURSOR = 95,             /* HideControlAndSetEntryAnimation_021eecfc */
+  PAINT_CB_HIDE_CURSOR = 95,             /* FinishGraphicsToolChange */
   PAINT_CB_DRAW_ANIMATION_NAME = 96,     /* DrawPickerAnimationName */
   PAINT_CB_PICK_FRAME = 97,              /* SelectFramePickerFrame */
   PAINT_CB_SHOW_MODE_ICON = 98,          /* SetWidgetAnimationForEditorMode */
@@ -43,7 +43,7 @@ enum PaintCallback {
   PAINT_CB_PREVIOUS_TOOL_PAGE = 104,     /* PreviousToolListPage */
   PAINT_CB_SELECT_PAGE_ITEM = 105,       /* SelectGraphicsPageItem */
   PAINT_CB_SELECT_COLOR = 106,           /* SelectGraphicsColor */
-  PAINT_CB_SELECT_TOOL_9_OPTION = 107,   /* OnGraphicsMode9OptionSelected */
+  PAINT_CB_SELECT_TOOL_9_OPTION = 107,   /* PressGraphicsTool9Option */
   PAINT_CB_SELECT_SELECTION_OPTION = 112, /* CommitGraphicsEditorLayer */
   PAINT_CB_SELECT_TOOL = 121,            /* ApplyGraphicsEditorToolMode */
   PAINT_CB_SELECT_TEXT_OPTION = 129,     /* OnTextOptionSelected */
@@ -182,8 +182,8 @@ void LoadRecordFramePart(GraphicsEditor *, int source, int object, int animation
 void ClampCanvasScrollAndUpdateArrows(GraphicsEditor *);
 void DrawSelectionFrame(GraphicsEditor *);
 void ShowEditedImageOnSubScreen(GraphicsEditor *);
-void DrawSpriteText_0203753c(GraphicsWidget *, const u8 *text);
-void DrawSpriteText_020375f0(GraphicsWidget *, const void *text);
+void DrawSubSpriteText(GraphicsWidget *, const u8 *text);
+void DrawSpriteText(GraphicsWidget *, const void *text);
 void DrawEditedAnimationName(GraphicsEditor *);
 void LoadBackgroundBehindObject(GraphicsEditor *);
 void RenderPreviousFrameOnionSkin(GraphicsEditor *);
@@ -826,11 +826,11 @@ extern "C" void InitGraphicsEditorScene(GraphicsEditor *editor) {
   ShowEditedImageOnSubScreen(editor);
   switch (gGraphicsEditTarget) {
   case GRAPHICS_EDIT_BACKGROUND:
-    DrawSpriteText_0203753c(&editor->slideWidgets[4], TitleOf(gSaveManager.EditedGame()));
+    DrawSubSpriteText(&editor->slideWidgets[4], TitleOf(gSaveManager.EditedGame()));
     break;
   case GRAPHICS_EDIT_OBJECT:
-    DrawSpriteText_0203753c(&editor->slideWidgets[4], TitleOf(gSaveManager.EditedGameSlot()));
-    DrawSpriteText_020375f0(&editor->slideWidgets[2],
+    DrawSubSpriteText(&editor->slideWidgets[4], TitleOf(gSaveManager.EditedGameSlot()));
+    DrawSpriteText(&editor->slideWidgets[2],
                             GetObjectName(gSaveManager.EditedGameSlot(), gGraphicsEditObject));
     DrawEditedAnimationName(editor);
     LoadBackgroundBehindObject(editor);
@@ -845,13 +845,13 @@ extern "C" void InitGraphicsEditorScene(GraphicsEditor *editor) {
   case GRAPHICS_EDIT_COMIC_PANEL:
   case GRAPHICS_EDIT_COMIC_PANEL_PART:
     (gSaveManager.EditedGameSlot() + gGraphicsEditFrame)[COMIC_PANEL_STARTED] = 1;
-    DrawSpriteText_0203753c(&editor->slideWidgets[4], TitleOf(gSaveManager.EditedGameSlot()));
+    DrawSubSpriteText(&editor->slideWidgets[4], TitleOf(gSaveManager.EditedGameSlot()));
     break;
   case GRAPHICS_EDIT_BACKGROUND_PART:
   case GRAPHICS_EDIT_OBJECT_PART:
-    DrawSpriteText_0203753c(&editor->slideWidgets[4], TitleOf(gSaveManager.EditedGame()));
+    DrawSubSpriteText(&editor->slideWidgets[4], TitleOf(gSaveManager.EditedGame()));
     SetAnimation(&editor->slideWidgets[1], 0xC0);
-    DrawSpriteText_020375f0(&editor->slideWidgets[2],
+    DrawSpriteText(&editor->slideWidgets[2],
                             GetMessageString(gMessageBank, gGraphicsPartNameMessage));
     break;
   }

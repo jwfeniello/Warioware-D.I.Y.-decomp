@@ -69,27 +69,27 @@ and `SetUpSongGeneratorControls`.
 | `0xC84` | `object0C84` | Base class; its animation is turned on and off |
 | `0x24C4` | `flag24C4` | Cleared by `ResetSoundPanelVisibility`, which then shows widgets314C[1] |
 | `0x24C8`-`0x24D4` | palette/texture handles and files | `LoadAndRegister*File`, `FreeHeapLocked`; the texture file is also the animation table |
-| `0x24D8` | `handles24D8[2]` | Two more heap blocks freed by `ReleaseSoundEditorResources_021e47a4` |
+| `0x24D8` | `handles24D8[2]` | Two more heap blocks freed by `ReleaseSoundEditorResources` |
 | `0x24E8` | `images[13]` | `ConstructSceneControlBase`; [0]/[1] prompt frames, [3]/[6] melodic score backgrounds, [4]/[7] rhythm ones, [9]/[10] grid tilemaps, [11] reveal animation tiles (also redrawn for the microphone tool) |
 | `0x25EC` / `0x26D4` | `toolGroup` / 4 tool buttons | `toolGroup.selected` at 0x26C2: 0 draw, 1 erase, 2 select, 3 microphone (`enum NoteTool`). Bit 0 of the buttons' motionFlags enables them. |
 | `0x314C` | `widgets314C[13]` | [1] active only while `flag2B779` is 0, animation = `flag2B778` (`SetSoundPanelButtonState`); [3]-[5] the track settings sprites (instrument icon [3], volume [4], pan [5]); [8] the score page button (`UpdateScorePageButton`: animation 0 and handler 28 on the first page, 1 and 107 on the last); [9] the undo button (animation 0xAF once undo is available, 0xB0 after an undo); [10]-[12] the selection panel buttons (placed at y = 32 when a selection is made; bit 0 of motionFlags enables them) |
 | `0x44D4` | `widgets44D4[4]` | [1] probably the play button (the stop handler resets it); [3] hidden while a prompt is open |
 | `0x4B6C` | `panelWidgets[5]` | Bit 0 of motionFlags of [0]-[2]: sub panel open (`ToggleSoundSubPanel`); [3].busy blocks the toggle; [0].held (bit 6 of 0x4B8D) blocks score touches; [2] moves to y = (track + shift) * 13 - 12; [3].image the panel icon; [4].image is the track icon (animation 0x114 + 3 * track) |
 | `0x529C` | `list529C` | Slid to y = -32 and back to 0 |
-| `0x613C` / `0x6214` | `overviewList` / `overview[54]` | The pattern overview: [1] the track selector (slides to y = track * 24), [2] the overview playhead (frame 0/3/6 when stopped, +1 when playing; bit 2 of motionFlags while stopped or paused), [44]-[48] hidden on stop and on a track change, [49] the track indicator (`UpdateTrackIndicatorSprite`: animation 0xAB at y = 58 + 24 * track, or 0x99 at y = 0x72), [51] the selection highlight (animation 154 + width in steps, half scale), [52] the selected tool's icon (`HideControlAndSetEntryAnimation_021e96cc`, from the 64-byte records at `021FB3A0`); [52]/[53] hidden while the pattern is locked |
+| `0x613C` / `0x6214` | `overviewList` / `overview[54]` | The pattern overview: [1] the track selector (slides to y = track * 24), [2] the overview playhead (frame 0/3/6 when stopped, +1 when playing; bit 2 of motionFlags while stopped or paused), [44]-[48] hidden on stop and on a track change, [49] the track indicator (`UpdateTrackIndicatorSprite`: animation 0xAB at y = 58 + 24 * track, or 0x99 at y = 0x72), [51] the selection highlight (animation 154 + width in steps, half scale), [52] the selected tool's icon (`FinishNoteEditorToolChange`, from the 64-byte records at `021FB3A0`); [52]/[53] hidden while the pattern is locked |
 | `0xAFB4` / `0xB08C` | note sprite list / `noteSprites[128]` | List x is the score scroll (120 - first visible step * 12). Index step + row * 32. |
 | `0x16964`, `0x1BB3C`, `0x1D034` | beat widgets [8], drum icons [14], keys [25] | Each after its list |
 | `0x1A3BC`-`0x1BA64` | microphone tool controls | list1A3BC shown while stopped; list1A774, widgets1A84C and widgets1AC04[0] while recording; widgets1A84C[1].imageFC the tempo ratio |
 | `0x1CF5C` / `0x1F424` | keyboard list / `flyingNotesList` + `flyingNotes[10]` | `StartAnimatedSoundNotes` hides the keyboard and shows the ten flying notes, which appear at random points and then fly to x 12, y from the table at `021FB10A` (150, 138, ... 18) |
 | `0x2035C` / `0x20FB4` | `volumePicker` / `panPicker` (each after its list) | Options at [2 + index], cursor at [7]. The volume picker's [0] shows animation `02208398[4]` + volume and [1] (hidden at volume 0) `02208398[36]` + volume - 1 (`RefreshTrackVolumeSprite`); the pan picker's [1] takes the chosen option's x. `AnimateTrackSliderTowardValue` walks a pan figure 2 px per call toward `panPicker[2 + pan]`: animations 0x7A/0x7B idle, 0x7C/0x7D idle while playing, 0x7E/0x7F walking, 0x80/0x81 walking while playing (even facing left, odd right) |
-| `0x21C0C`, `0x22B34` | list controls (`MusicListControl`) | 0x21C0C probably the grid's touch control (see `MusicListControl`); 0x22B34 is shown with table callback 135 (`StopPlaybackAndShowControl`, after sound 0xAE) or 65 (`ShowSoundEditorControl_021e77e4`), both of which stop sequence players 11-15 |
+| `0x21C0C`, `0x22B34` | list controls (`MusicListControl`) | 0x21C0C probably the grid's touch control (see `MusicListControl`); 0x22B34 is shown with table callback 135 (`StopPlaybackAndShowControl`, after sound 0xAE) or 65 (`ShowSoundEditorControl`), both of which stop sequence players 11-15 |
 | `0x21D9C` | `noteLabel` | Note label shown over the sprite being drawn: animation 0x124 + (note + 7) % 12; hidden when the touch ends or the note scrolls out |
 | `0x221EC` | `particles[2][3]` (`MusicParticle`) | Started by the frame update when microphone recording starts |
 | `0x2347C` / `0x23484` / `0x2348C` | sound effects / `sound23484` / track sounds [5] | `PlaySoundEffect`; the destructor frees track sounds [0]-[3] as an array |
 | `0x234B4` | `picker` | `MusicInstrumentPicker`; `picker.track` at 0x2B724 |
 | `0x2B740` | `playState` | 0 after `StopSongPlayback`, 1 after composing; `OpenSongGenerator` tests for 1 or 2. The playback buttons set 0 (stop), 1 (play, resume) and 2 (probably pause). |
 | `0x2B744` | `selectState` | 1 stretching, 2 selected, 3 moving, 4 cleared (`enum NoteSelectState`) |
-| `0x2B748` | `savedTool` (short) | `SelectSoundPanelEntry_021e50c4` selects this tool again; probably the tool used before |
+| `0x2B748` | `savedTool` (short) | `SelectSoundPanelEntry` selects this tool again; probably the tool used before |
 | `0x2B74C` | `firstVisibleStep` | 16 steps visible, 12 px each |
 | `0x2B750` | `value2B750` | Only cleared by the constructor so far |
 | `0x2B754` / `0x2B758` | `drawStep` / `drawSprite` | -1 for none |
@@ -153,7 +153,7 @@ so `patterns[0]` lands at +0xB961, the microgame's one pattern.
 | `0x1C604`-`0x1C61C` | select slot, drag slot, drop slot, end marker start/count, grab x/y | `selectSlot` is the copy source of a pattern copy (`BeginPatternCopySelection`, `PasteCopiedSoundPattern`). `dropSlot` is set on every bar touch and by the bar drag (-1 for none); `MoveArrangementPattern` moves the pattern from `dragSlot` to it. The end marker drag records `pattern_count` in both and writes the count back on drop. Grab x/y is the touch offset inside the grabbed widget. |
 | `0x1C620` | `beatMasks[5][192]` | Per track and beat (8 per pattern): bit n set for step n of the beat (`BuildSoundPatternBeatMasks`, not matched) |
 | `0x1C9E0` | `beatMarkX` | x of the first beat mark column, 20.12 (47 px) |
-| `0x1C9E4` | `otherSongShown` | Set by `EnterSongArrangementScene` when the previous scene (last entry of the scene manager's history, +0x4C with the count at +0x6C) is 10: the scene then shows the song of the record at `021A5D24` (song at `021A5E24`) in mode 5, with tempo `021A2B6A` (6) and option `021A2B60` (0). Cleared by `RestoreSongEditorAfterTransfer_021ed4a0`. Read unsigned. |
+| `0x1C9E4` | `otherSongShown` | Set by `EnterSongArrangementScene` when the previous scene (last entry of the scene manager's history, +0x4C with the count at +0x6C) is 10: the scene then shows the song of the record at `021A5D24` (song at `021A5E24`) in mode 5, with tempo `021A2B6A` (6) and option `021A2B60` (0). Cleared by `RestoreSongEditorAfterTransfer`. Read unsigned. |
 | `0x1C9E8` / `0x1E9E8` | undo / redo song | `MI_CpuCopy8(source, destination, MUSIC_SONG_SIZE)` |
 | `0x209E8` / `0x209E9` | undo / redo available | Read unsigned |
 | `0x209EC` / `0x209F0` | `pickerTrack` / `pickerKind` | Kind: `enum ArrangementPicker`. The track is set by `SelectArrangementPickerTrack`. `ResetArrangementPickerCursors` resets both to 0. |
@@ -203,7 +203,7 @@ over the bars above, 240 px per row of 12 patterns.
 ## Instrument picker
 
 `MusicInstrumentPicker` (functions `021de4fc`-`021e01e4`), built by
-`ConstructSoundMenuControl_021de6f0`. Instruments and kits are numbered
+`ConstructSoundMenuControl`. Instruments and kits are numbered
 group * 8 + item (6 groups of 8).
 
 | Offset | Field | Evidence |
@@ -218,7 +218,7 @@ group * 8 + item (6 groups of 8).
 | `0x8274` | `instrument` | Chosen instrument; group * 8 after a tab press. Set by the note editor when the picker opens. Read unsigned. |
 | `0x8275` | `instrument8275` | Same encoding; read by `AnimateSelectedSoundSlot` and `PositionSoundTrackSelection`. *Writer not found yet.* |
 | `0x8276` | `demoPlaying` | Constructor 1; the note editor sets it while `playState` is not 1 |
-| `0x8278` | `demoStep` | Step of the 16-step demo phrase (`AdvanceInstrumentDemoPlayback_021dfc94`); 16 (`PICKER_DEMO_STEPS`) stops it, set by key previews and resets |
+| `0x8278` | `demoStep` | Step of the 16-step demo phrase (`AdvanceInstrumentDemoPlayback`); 16 (`PICKER_DEMO_STEPS`) stops it, set by key previews and resets |
 | `0x827C` / `0x8284` | `onInstrumentSelect` / `onGroupSelect` | Called on `base.owner` by `SelectTrackInstrument` and `HandleInstrumentGroupTab` |
 
 ## Song generator
@@ -244,7 +244,7 @@ ids count up from `messageBase`:
 `UpdateSongGeneratorState` steps by `randomOptions[2].value`: 0 picks a
 random style and level and shows prompt 3, 1 shows the level prompt,
 anything else hands the parent back (`LinkCastChildToSelfAndResetPos`).
-`SelectSongGeneratorOptionButton1`-`3` are the option handlers of the
+`PressSongGeneratorRandomOption`-`3` are the option handlers of the
 first three prompts: they swap the old and new option's animation
 (`animBase`, `animBase + 1`), store the value in the cursor, slide the
 cursor and play sound 14. `ConfirmGeneratorOptionsAndRandomize` plays
@@ -271,7 +271,7 @@ prompt chose random.
 | `0x3511` | `melodyRhythms[8]` | Melody rhythm per chord; in style 5, [0] the preset group's melody |
 | `0x3519` | `accompaniment` | Bass rhythm and drum pattern index; in style 5 the preset bass and drums |
 | `0x351A` / `0x351B` | `lowestNote` / `highestNote` | Range of the notes generated so far; the transposition keeps it within 5-21 (0-24 in style 5) |
-| `0x351C` | `chords[8]` | `GenerateChordSequence_021f9a60` |
+| `0x351C` | `chords[8]` | `GenerateChordSequence` |
 | `0x3554`-`0x355D` | phrase output | `BuildGeneratorMelodicPhrase` (not matched) leaves the note count and notes here |
 | `0x3560`-`0x356C` | `chordTable`, `melodyRhythmTable`, `bassRhythmTable`, `drumTable` | Style tables: `02200BF0 + style * 49`, `022004D0[style]`, `02200488[style]`, `022004A0[style]` |
 | `0x3580` | `phraseTable` | `022004B8[style]` (`FindMatchingGeneratorPhrases`) |
@@ -282,7 +282,7 @@ prompt chose random.
 `ComposeGeneratedSong(panel, patterns, count, style, level)` composes one
 pattern (it returns for count * 4 >= 8). For styles 0-4:
 
-1. `GenerateChordSequence_021f9a60` picks the chords
+1. `GenerateChordSequence` picks the chords
    (`ChooseWeightedChord`). Chord bits group into tonic (0x25),
    subdominant (0x0A) and dominant (0x50) chords *(probable reading:
    I, iii, vi / ii, IV / V, vii)*; after a tonic any chord may follow,
@@ -352,7 +352,7 @@ chord.
 | --- | --- |
 | `020C0B57` | Editor mode flag toggled by `ToggleSoundEditorMode`; while set, `UpdateTrackIndicatorSprite` places the indicator on the edited track and `SelectMusicEditorTrack` stops the old track's player. *Meaning not known.* |
 | `020C0B60` | tempo index, or -1 for 120 BPM |
-| `020C94F4` | Background layer settings (see [microgame_editor.md](microgame_editor.md)). The arrangement scene scrolls the beat strip with +0x1F4 (sub screen x); +0x258 (byte) set skips the strip's background copy. The note editor writes a window there: rectangle at +0xE4..+0xF0, layers and effect flags inside (+0xFC, +0x100) and outside (+0x10C, +0x110), +0x114 probably the enabled windows, colour effect mode and layers at +0x118..+0x120 (`ConfigureScoreWindow`); the same block for the other screen is 0x128 bytes on (`UpdateNoteSelectionHighlight_021eaf3c`, rectangle +0x1FC). *Field meanings probable.* |
+| `020C94F4` | Background layer settings (see [microgame_editor.md](microgame_editor.md)). The arrangement scene scrolls the beat strip with +0x1F4 (sub screen x); +0x258 (byte) set skips the strip's background copy. The note editor writes a window there: rectangle at +0xE4..+0xF0, layers and effect flags inside (+0xFC, +0x100) and outside (+0x10C, +0x110), +0x114 probably the enabled windows, colour effect mode and layers at +0x118..+0x120 (`ConfigureScoreWindow`); the same block for the other screen is 0x128 bytes on (`UpdateNoteSelectionHighlight`, rectangle +0x1FC). *Field meanings probable.* |
 | `021A0B5C` | Tilemap of the beat strip (`CopyTilemapRectangle` called as a method) |
 | `021A2B60` / `021A2B6A` | Option / tempo shown in mode 5 for another record's song (`GetShownSongOption` / `Byte`) |
 | `021A2B6B` | Set by `BeginSoundSelection` when another record's song is shown |
@@ -422,7 +422,7 @@ General shapes kept for matching, each with a comment in its source:
 - Byte offsets kept where the member form compiles differently:
   `CompareTrackPhrase` (`referencePatterns`), `AnimateArrangementPanFigure`
   (`panPicker[pickerPan].x`), `ScrollArrangementBeatStrip` (beat mark x and
-  y), `GenerateChordSequence_021f9a60` (the chord writes),
+  y), `GenerateChordSequence` (the chord writes),
   `GenerateMelodyPhraseNotes` (the lowestNote / highestNote stores),
   `SetUpSongGeneratorControls` (motionFlags through the motion pointer),
   `ApplySoundPattern*Values` and `SetSoundSlot*` (the pattern bytes).

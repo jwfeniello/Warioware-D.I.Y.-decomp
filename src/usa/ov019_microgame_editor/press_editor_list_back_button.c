@@ -5,8 +5,8 @@ typedef unsigned char u8;
 void PlaySoundEffect();
 void SetMotionReverse();
 void ShowButtonStateAndPlaySound();
-void SlideEditorControl_022030bc();
-void PositionEditorPanel_02204278();
+void SlideEditorPanelOut();
+void SlidePreviewPanelOut();
 void SetEditorWideMaps();
 void SetEditorTallMaps();
 extern EditorCallback gNoCallback;   /* the empty callback */
@@ -36,11 +36,11 @@ void PressEditorListBackButton(MicrogameEditor *editor, EditorControl *button) {
     switch (state) {
     case EDITOR_OBJECT_RULE:
         SetEditorTallMaps(editor);
-        SlideEditorControl_022030bc(editor, &editor->rulePanel, 0);
+        SlideEditorPanelOut(editor, &editor->rulePanel, 0);
         break;
     case EDITOR_WIN_GROUP:
         SetEditorWideMaps(editor);
-        SlideEditorControl_022030bc(editor, &editor->rulePanel, 1);
+        SlideEditorPanelOut(editor, &editor->rulePanel, 1);
         break;
     }
     SetMotionReverse(&editor->controls2AC8[TOOLBAR_WIN_CONDITIONS], 1);
@@ -62,6 +62,6 @@ void PressEditorListBackButton(MicrogameEditor *editor, EditorControl *button) {
     SetMotionReverse(&editor->controls2AC8[TOOLBAR_LESSON_HINT_1], 1);
     SetMotionReverse(&editor->controls2AC8[TOOLBAR_LESSON_HINT_2], 1);
     SetMotionReverse(&editor->panel55E8, 1);
-    PositionEditorPanel_02204278(editor, gNoCallback);
+    SlidePreviewPanelOut(editor, gNoCallback);
     PlaySoundEffect(editor->soundEffects, 6);
 }

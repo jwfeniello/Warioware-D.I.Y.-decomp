@@ -70,6 +70,6 @@ void *DeleteMainMenuScene(MainMenu *menu) {
     __cxa_vec_cleanup(menu->pictureTilemaps, MAIN_MENU_OPTIONS, sizeof(MainMenuTilemap), DestructTilemap);
     __cxa_vec_cleanup(menu->pictures, MAIN_MENU_OPTIONS, sizeof(CanvasSurface), DestructImageBuffer);
     DestructSceneBase(menu, &target_021e0690);
-    OperatorDelete_02002878(menu);
+    OperatorDelete(menu);
     return menu;
 }

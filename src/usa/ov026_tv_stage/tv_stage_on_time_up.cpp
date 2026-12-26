@@ -3,7 +3,7 @@
 #include "wwdiy/decls/main_system.h"
 
 extern "C" {
-int IsPlayedGameWon(TvStage *stage), IsSceneVariantSoundEnabled(TvStage *stage);
+int IsPlayedGameWon(TvStage *stage), IsPlayedGameLosable(TvStage *stage);
 }
 
 /* onTimeUp (slot 54): the jingle of the result, won or lost, of the series'
@@ -12,7 +12,7 @@ extern "C" void TvStage_OnTimeUp(TvStage *stage) {
   if (!IsSaveFlag2ClearOrEditLocked())
     return;
   int won = IsPlayedGameWon(stage);
-  if (!IsSceneVariantSoundEnabled(stage))
+  if (!IsPlayedGameLosable(stage))
     won = 1;
   switch (stage->series) {
   case TV_SERIES_DIY:

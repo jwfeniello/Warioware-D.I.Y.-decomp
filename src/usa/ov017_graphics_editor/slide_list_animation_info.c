@@ -42,6 +42,6 @@ void RefreshSelectedObjectAnimationInfo(GraphicsObjectMenu *menu) {
 
 /* Calls ReleaseObjectMenuResources with the arguments this
  * function received (they stay in the registers). */
-void CallReleaseGraphicsEditorResources_021f88f8(void) {
+void CallReleaseObjectMenuResources(void) {
     ReleaseObjectMenuResources();
 }

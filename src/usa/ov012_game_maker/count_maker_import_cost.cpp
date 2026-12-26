@@ -8,7 +8,7 @@ extern "C" {
 extern u8 gMakerWorkGame[], gSaveManagerHigh[];
 u16 GetFreeObjectTileCount(u8 *game);
 int CountArtBlocks(u8 *game, int object, int animation);
-void DrawNumberAlt(void *layer, int x, int y, int value, int digits, int palette),
+void DrawTwoRowNumber(void *layer, int x, int y, int value, int digits, int palette),
     DrawNumber(void *layer, int x, int y, int value, int digits, int palette);
 }
 
@@ -32,7 +32,7 @@ extern "C" int CountMakerImportCost(MicrogameMaker *scene, MakerList *counter) {
     moved = cost;
   BgLayer *layer = &gBgLayers[1]; /* gMainBg1 */
   CopyTilemap(layer, COUNT_X, COUNT_Y, &scene->spendTiles);
-  DrawNumberAlt(layer, COUNT_POINTS, COUNT_ROW, points - moved, 3, COUNT_PALETTE);
+  DrawTwoRowNumber(layer, COUNT_POINTS, COUNT_ROW, points - moved, 3, COUNT_PALETTE);
   DrawNumber(layer, COUNT_COST, COUNT_ROW, cost - moved, 3, COUNT_PALETTE);
   DrawNumber(layer, COUNT_RESULT, COUNT_ROW, points - cost, 3, COUNT_PALETTE);
   return counter->timer >= (cost + COUNT_END_FRAMES) * 4096;

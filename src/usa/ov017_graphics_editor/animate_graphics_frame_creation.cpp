@@ -15,7 +15,7 @@ unsigned short GetFreeObjectTileCount(u8 *), GetObjectFrameTileCount(u8 *, int);
 int GetObjectArtFrameCount(u8 *, int, int);
 u8 *GetGraphicsEditTargetData(GraphicsEditor *, int, int);
 void PlaySoundEffect(GraphicsSound *, int), CopyTilemap(u8 *, int, int, GraphicsImageC *),
-    DrawNumberAlt(u8 *, int, int, int, int, int),
+    DrawTwoRowNumber(u8 *, int, int, int, int, int),
     DrawNumber(u8 *, int, int, int, int, int), CopyCanvasLayerBuffer(GraphicsCanvas *, GraphicsCanvas *),
     UploadTileLayer(GraphicsTileLayer *), ReadPackedTileRegion(GraphicsCanvas *, u8 *),
     AppendAnimationFrame(u8 *, int, int), ResetGraphicsCanvasForAssetType(GraphicsEditor *, int, u8 *),
@@ -41,7 +41,7 @@ extern "C" int AnimateGraphicsFrameCreation(GraphicsEditor *editor, StepTimer *s
   if (paid > cost)
     paid = cost;
   CopyTilemap(layer, 3, 5, &editor->tilemaps[12]);
-  DrawNumberAlt(layer, 9, 7, have - paid, 3, 15);
+  DrawTwoRowNumber(layer, 9, 7, have - paid, 3, 15);
   DrawNumber(layer, 17, 7, cost - paid, 3, 15);
   DrawNumber(layer, 25, 7, have - cost, 3, 15);
   if (step->elapsed >= (cost + 30) * 4096) {

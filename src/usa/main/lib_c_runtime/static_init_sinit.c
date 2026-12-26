@@ -8,7 +8,7 @@ extern void __register_global_object(void *object, void (*destructor)(), void *e
 extern void ConstructBackupDevice();
 extern void ConstructTouchInput();
 extern void ConstructSaveManager();
-extern void ConstructEmptyObject_021a0ac0();
+extern void ConstructEmptyObject();
 extern void InitSoundManager();
 extern void ConstructBgLayers();
 extern void ConstructGameApp();
@@ -72,7 +72,7 @@ void __sinit_020b716c(void) {
 }
 
 void __sinit_020b70ac(void) {
-    ConstructEmptyObject_021a0ac0(gEmptyObject);
+    ConstructEmptyObject(gEmptyObject);
 }
 
 void __sinit_020b7014(void) {

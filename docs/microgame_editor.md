@@ -126,7 +126,7 @@ animation.
 | `0x1D460` | `timeRangePanel`, `timeRangeControls[6]`, `rangeStartCounter`, `rangeEndCounter` and their controls | Probably a time range: `[4]`/`[5]` the cursors at `areaLeft`/`areaRight`; `rangeEndCounter` takes touches only while the range is at least 7 (14 long) |
 | `0x1EDE8` | `positionPanel`, `positionControls[3]` (was `panel1EDE8`, `controls1EEC0`) | `[0]` busy when the item is locked, `[1]` the reference object's size, `[2]` the object's size |
 | `0x1F310` | `positionSprite` (was `sprite1F310`) | The selected object with `previewArt` at the area position + 32; its old x/y decide the drag sound 0x2F |
-| `0x1F428` | `referenceSprite` (was `sprite1F428`, `dragCursor`) | The reference object of a relative position; layer 2 or 1 by `IsObjectInFrontOf`. Its visibility, inverted, is the `drawGraphic` argument of `ResetEditorStageControls` and `LoadEditorRegionTilemap_021f81ac` |
+| `0x1F428` | `referenceSprite` (was `sprite1F428`, `dragCursor`) | The reference object of a relative position; layer 2 or 1 by `IsObjectInFrontOf`. Its visibility, inverted, is the `drawGraphic` argument of `ResetEditorStageControls` and `LoadEditorRegionTilemap` |
 | `0x1F540` | `areaPanel`, `areaControl` (was `panel1F540`, `control1F618`) | `areaControl` covers the screen and is busy when the item is locked |
 | `0x1F788` | `directionPanel`, `sprite1F860`, `directionButtons[11]` | Probably: the id touched becomes `angle`, `[10]` the cursor |
 | `0x20948` | `speedPanel`, `speedButtons[6]` | Probably: the id touched becomes `chosenSpeed`, `[5]` the cursor; labels 0x1400cd-d1 |

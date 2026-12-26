@@ -12,7 +12,7 @@ void BuildTextToolImage(GraphicsEditor *, s32);
 
 /* Callback: clears the button's callback, updates its animation timer and
  * clears the scene's busy flag. */
-void ResetAnimationAndClearSceneFlag_021eec68(GraphicsEditor *editor, GraphicsWidget *button) {
+void FinishGraphicsButtonMotion(GraphicsEditor *editor, GraphicsWidget *button) {
     button->callbackA4 = gNoCallback;
     ClearMotion(button->motion);
     editor->controlFlags &= ~GRAPHICS_SCENE_BUSY;

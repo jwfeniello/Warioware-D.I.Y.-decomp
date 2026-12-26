@@ -114,13 +114,13 @@ draw the message into BG1 characters, show the prompt list, play
 | Function | Address | Window | Step |
 | --- | --- | --- | --- |
 | `ShowPromptPair` | `0x0203812C` | pair, button 1 animation 0 | 34 `OpenPromptPairWindow` |
-| `ShowPromptPairAlt` | `0x0203822C` | pair, button 1 animation 1 | 34 |
+| `ShowPromptPairSecondLit` | `0x0203822C` | pair, button 1 animation 1 | 34 |
 | `ShowPromptChoice2` | `0x02038290` | choice, two buttons | 25 `OpenPromptChoice2Window` |
 | `ShowPromptChoice3` | `0x02038340` | choice, three buttons | 32 |
 | `ShowPromptChoice` | `0x020383E8` | common part of the two above: `closeSound` 12, unlocks buttons 2-4 | its argument |
 | `ShowPromptSingleA` / `ShowPromptSingleB` | `0x02038514` / `0x02038600` | single, button 5 or 6, no `promptControl` | 31 / 26 |
 | `ShowPromptPlain` | `0x020386EC` | plain (no buttons; the saving window) | 29 |
-| `CancelPromptWindow` | `0x020387D4` | closes at once: hides `promptControl` and buttons 0, 1, 2, 3, 5, 6 | 7 `ClosePromptSingleAlt` |
+| `CancelPromptWindow` | `0x020387D4` | closes at once: hides `promptControl` and buttons 0, 1, 2, 3, 5, 6 | 7 `CloseCancelledPrompt` |
 
 `CancelPromptWindow` is the user of `gSceneSteps[7]` that scene.h had not
 found (`MENU_SCENE_STEP_CLOSE_SINGLE_ALT`).
@@ -265,7 +265,7 @@ Use from a scene:
 4. `ShowKeyboardRandomButton(kb, visible)`.
 5. `SetKeyboardText(kb, text)` or `SetKeyboardOriginalText`: the starting text.
 6. Store `onConfirm`, `onCancel`, `onChange` (table entries with the
-   adjustment lowered by 0x70) and `randomText` (`PickRandomMessageFromBank29`,
+   adjustment lowered by 0x70) and `randomText` (`PickRandomGameTitle`,
    `30`, `54`, `55` or `PickRandomComicTitle` (bank 31): 12 cells of a random
    entry 0-99 of that bank).
 7. Show the keyboard (`SetControlVisibility`).
@@ -342,7 +342,7 @@ save record and stores the source and the selection).
 | `0x8524` / `0x8694` | `slotCursor`, `originMark` | animations 141, 142 |
 | `0x8804` | `strip` | the items' list, scrolled to -page * 216 |
 | `0x88DC` / `0x89B4` | `buttonList`, `buttons[8]` | 0-4 page tabs, 5 tab marker, 6 previous, 7 next (enum `ShelfButton`; layouts `gShelfButtonLayouts`) |
-| `0x9534` | `sprite9534` | animation 147, order 255; `SwingShelfSprite9534`, `MoveShelfSprite9534ToTouch` |
+| `0x9534` | `sprite9534` | animation 147, order 255; `SwingShelfExtraSlot`, `MoveShelfSprite9534ToTouch` |
 | `0x96A4` | `extraSlotButton` | at (32, 34) |
 | `0x9984` | `kind` | |
 | `0x9988` | `source` | 1 = built-in rows |
@@ -371,10 +371,10 @@ Handlers (`gShelfHandlers`, `0x020C1BF4`, enum `ShelfHandler`):
 | --- | --- |
 | 0 | `UpdateShelfStrip` |
 | 2, 4, 6, 13, 16 | `PressShelfPageTab` |
-| 3 | `SwingShelfSprite9534` |
+| 3 | `SwingShelfExtraSlot` |
 | 5, 7, 15, 19 | `WaitShelfLoad` |
 | 8 | `StartShelfLoad` |
-| 9, 12 | `FollowShelfSprite9534` (the step of the item in the extra slot) |
+| 9, 12 | `FollowShelfExtraSlot` (the step of the item in the extra slot) |
 | 10, 18 / 25 | `ShowPreviousShelfPage` / `ShowNextShelfPage` |
 | 11 | `WaitShelfLoadQuietly` |
 | 14, 17, 27 | `RequestShelfLoad` (*probably* starts the load) |
@@ -422,7 +422,7 @@ screen's package are cases. Its size is unknown; the known fields reach
 | `0x1CC` | `dateSource` | 2 at construction; 1 = date obtained |
 | `0x1D0`-`0x1D3` | `color`, `accentColor`, `design`, `sticker` | header `0xA8` % 8, `0xA9` % 8, `0xA6` % 9, `0xA7` % 8; shape 8 sets all four to 8 |
 | `0x1D4` | `text[0x4C]` | `DrawCaseText` |
-| `0x220`-`0x2AC` | sprite pointers | title label `0x224` (`PlaceCaseAuthorLabel`), date sprites (`PlaceCaseDateSprite`), a record's length digits `0x288`, `sprites234[15]` (`PlaceCaseSprite234`) |
+| `0x220`-`0x2AC` | sprite pointers | title label `0x224` (`PlaceCaseAuthorLabel`), date sprites (`PlaceCaseDateSprite`), a record's length digits `0x288`, `sprites234[15]` (`PlacePackageNumberCharacter`) |
 | `0x2B0` / `0x2B4` | `receiver`, `onScroll` | |
 
 Callbacks: `gCaseCallbacks` (`0x020C1FF8`). `DrawOutlinedText` draws a

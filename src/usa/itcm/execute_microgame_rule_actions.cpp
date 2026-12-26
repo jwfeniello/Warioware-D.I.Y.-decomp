@@ -27,7 +27,7 @@ enum MoveMode {
 };
 
 extern "C" {
-int RandomRangeInclusive_01ff80b4(RandomState *, int low, int high);  // inclusive
+int RandomRangeInclusiveCopy(RandomState *, int low, int high);  // inclusive
 int _s32_div_f(int, int);
 int FX_Atan2(int y, int x);  // NitroSDK: in 4.12 radians
 int ComputeObjectVectorLength(int, int);
@@ -109,7 +109,7 @@ extern "C" void ExecuteMicrogameRuleActions(MicrogameRuntime *runtime, int objec
         case 1: {
           int direction = action->args[8];
           if (action->args[5] == 1)
-            direction = RandomRangeInclusive_01ff80b4(&runtime->random, 0, 7);
+            direction = RandomRangeInclusiveCopy(&runtime->random, 0, 7);
           // A target 4096 pixels away stands in for "keep going".
           switch (direction) {
           case 1:

@@ -12,8 +12,8 @@ struct CShelf {
 
   Step GetStep() const { return step; }
 
-  void UpdateShelfStrip(), ShowNextShelfPage(), PressShelfPageTab(), SwingShelfSprite9534(), WaitShelfLoad(),
-      StartShelfLoad(), FollowShelfSprite9534(), ShowPreviousShelfPage(), WaitShelfLoadQuietly();
+  void UpdateShelfStrip(), ShowNextShelfPage(), PressShelfPageTab(), SwingShelfExtraSlot(), WaitShelfLoad(),
+      StartShelfLoad(), FollowShelfExtraSlot(), ShowPreviousShelfPage(), WaitShelfLoadQuietly();
 
   /* CodeWarrior keeps the member-pointer literals of a source file in one
    * table, in the order it meets them: first those of a class's inline
@@ -22,13 +22,13 @@ struct CShelf {
   static Step Literal0() { return &CShelf::UpdateShelfStrip; }
   static Step Literal1() { return &CShelf::ShowNextShelfPage; }
   static Step Literal2() { return &CShelf::PressShelfPageTab; }
-  static Step Literal3() { return &CShelf::SwingShelfSprite9534; }
+  static Step Literal3() { return &CShelf::SwingShelfExtraSlot; }
   static Step Literal4() { return &CShelf::PressShelfPageTab; }
   bool IsWaitingForLoad() const { return GetStep() == &CShelf::WaitShelfLoad; }
   static Step Literal6() { return &CShelf::PressShelfPageTab; }
   static Step Literal7() { return &CShelf::WaitShelfLoad; }
   static Step Literal8() { return &CShelf::StartShelfLoad; }
-  static Step Literal9() { return &CShelf::FollowShelfSprite9534; }
+  static Step Literal9() { return &CShelf::FollowShelfExtraSlot; }
   static Step Literal10() { return &CShelf::ShowPreviousShelfPage; }
 };
 

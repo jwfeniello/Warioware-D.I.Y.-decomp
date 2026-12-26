@@ -24,7 +24,7 @@ typedef unsigned char u8;
 /* Positions are kept within +-511 pixels. */
 #define POSITION_LIMIT 0x1FF
 
-void ClampS16_021eb858(s16 *, s32, s16);
+void ClampS16(s16 *, s32, s16);
 void SetEditorObjectPositionClamped(MicrogameEditor *, s16 x, s16 y, s32);
 void ResetEditorStageControls(MicrogameEditor *, s32);
 
@@ -106,8 +106,8 @@ void NudgeEditorObjectPositionWithDpad(MicrogameEditor *editor, EditorPanel *pan
         editor->areaLeft = (editor->areaLeft + 4) & ~7;
         editor->areaTop = (editor->areaTop + 4) & ~7;
     }
-    ClampS16_021eb858(&editor->areaLeft, -POSITION_LIMIT, (s16) (0xFFFFFE01U >> 0x17));
-    ClampS16_021eb858(&editor->areaTop, -POSITION_LIMIT, (s16) (0xFFFFFE01U >> 0x17));
+    ClampS16(&editor->areaLeft, -POSITION_LIMIT, (s16) (0xFFFFFE01U >> 0x17));
+    ClampS16(&editor->areaTop, -POSITION_LIMIT, (s16) (0xFFFFFE01U >> 0x17));
     SetEditorObjectPositionClamped(editor, editor->areaLeft, editor->areaTop, 1);
     if (KEYS_ENABLED != 0) {
         heldAfter = KEYS_HELD;

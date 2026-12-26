@@ -50,7 +50,7 @@ typedef void (Secondary::*BaseCallback)();
  * lays it out (880, 9, 104, 52), refuses a blank name, shows the random
  * button, sets the cancel button's animation to 2 and hides it, sets the
  * keyboard's confirm callback to WriteEditedTextAndShowControl_Ov002
- * (step 147) and its random names to PickRandomMessageFromBank54, opens it
+ * (step 147) and its random names to PickRandomPlayerName, opens it
  * on editedName and fades the screen in. */
 extern "C" void OpenNameKeyboard(u8 *s) {
   SetRomDirectory(str_Menu_Factory_ov002);
@@ -73,7 +73,7 @@ extern "C" void OpenNameKeyboard(u8 *s) {
   SetControlVisibility(KEYBOARD, 1);
   ResetKeyboardResult(KEYBOARD);
   SetKeyboardText(KEYBOARD, EDITED_NAME);
-  *(void (**)())RANDOM_TEXT = PickRandomMessageFromBank54;
+  *(void (**)())RANDOM_TEXT = PickRandomPlayerName;
   StartDisplayFade(FADE, 1, 16, 1, 1);
   *(MemberCallbackRecord *)FADE_DONE = gNoCallback;
 }

@@ -4,8 +4,8 @@ DestructStaffRoll kind:function(arm,size=0x210) addr:0x021de864
 DestructStaffRollDeleting kind:function(arm,size=0x218) addr:0x021dea74
 StartStaffRoll kind:function(arm,size=0x18) addr:0x021dec8c
 UpdateStaffRoll kind:function(arm,size=0xbfc) addr:0x021deca4
-DrawSceneControls_021df8a0 kind:function(arm,size=0x14) addr:0x021df8a0
-CallFreeSceneResources_021e0324 kind:function(arm,size=0xc) addr:0x021df8b4
+DrawStaffRollControls kind:function(arm,size=0x14) addr:0x021df8a0
+CallFreeStaffRollResources kind:function(arm,size=0xc) addr:0x021df8b4
 ReloadStaffRoll kind:function(arm,size=0xc) addr:0x021df8c0
 SetupStaffRoll kind:function(arm,size=0xa4c) addr:0x021df8cc
 SetStaffSpritePosition kind:function(arm,size=0xc) addr:0x021e0318
@@ -16,7 +16,7 @@ PressStaffContinue kind:function(arm,size=0x78) addr:0x021e04c0
 ResumeStaffRoll kind:function(arm,size=0x40) addr:0x021e0538
 PressStaffQuit kind:function(arm,size=0x80) addr:0x021e0578
 FadeOutStaffRollQuit kind:function(arm,size=0x70) addr:0x021e05f8
-ExitSceneAndCommitSave_021e0668 kind:function(arm,size=0x50) addr:0x021e0668
+LeaveStaffRoll kind:function(arm,size=0x50) addr:0x021e0668
 SetupStaffSection kind:function(arm,size=0x4bc) addr:0x021e06b8
 UpdateStaffTarget kind:function(arm,size=0x87c) addr:0x021e0b74
 PositionStaffTargetSprites kind:function(arm,size=0xc8) addr:0x021e13f0
@@ -43,12 +43,12 @@ RaiseHangingFigure kind:function(arm,size=0xac) addr:0x021e2aa8
 UpdateStaffBoard kind:function(arm,size=0x63c) addr:0x021e2b54
 SetStaffRollPaused kind:function(arm,size=0x2a0) addr:0x021e3190
 Thunk_DestructStaffRollDeleting kind:function(arm,size=0x10) addr:0x021e3430
-Thunk_DrawSceneControls_021e3440 kind:function(arm,size=0x10) addr:0x021e3440
+Thunk_DrawStaffRollControls kind:function(arm,size=0x10) addr:0x021e3440
 Thunk_UpdateStaffRoll kind:function(arm,size=0x10) addr:0x021e3450
 Thunk_StartStaffRoll kind:function(arm,size=0x10) addr:0x021e3460
 Thunk_DestructStaffRoll kind:function(arm,size=0x10) addr:0x021e3470
-Thunk_DestructOverlay11SceneDeleting_021e3480 kind:function(arm,size=0x10) addr:0x021e3480
-Thunk_DestructOverlay11Scene_021e3490 kind:function(arm,size=0x10) addr:0x021e3490
+ControlThunk_DestructStaffRollDeleting kind:function(arm,size=0x10) addr:0x021e3480
+ControlThunk_DestructStaffRoll kind:function(arm,size=0x10) addr:0x021e3490
 gStaffBurstCounts kind:data(any) addr:0x021e34e0
 gStaffCreatureOffsets kind:data(any) addr:0x021e34fc
 data_ov011_021e3560 kind:data(any) addr:0x021e3560

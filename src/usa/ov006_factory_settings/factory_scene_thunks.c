@@ -11,14 +11,14 @@ extern u32 DestructFactoryScene(void *object, u32 arg1, u32 arg2, u32 arg3);
 extern u32 DeleteFactoryScene(void *object, u32 arg1, u32 arg2, u32 arg3);
 extern u32 StartFactoryScene(void *object, u32 arg1, u32 arg2, u32 arg3);
 extern u32 UpdateFactoryScene(void *object, u32 arg1, u32 arg2, u32 arg3);
-extern u32 DrawSceneControls_021deb18(void *object, u32 arg1, u32 arg2, u32 arg3);
+extern u32 DrawFactoryControls(void *object, u32 arg1, u32 arg2, u32 arg3);
 
 u32 Thunk_DeleteFactoryScene(void *object, u32 arg1, u32 arg2, u32 arg3) {
     return DeleteFactoryScene(ADJUSTED(object, -3), arg1, arg2, arg3);
 }
 
-u32 Thunk_DrawSceneControls_021e130c(void *object, u32 arg1, u32 arg2, u32 arg3) {
-    return DrawSceneControls_021deb18(ADJUSTED(object, -8), arg1, arg2, arg3);
+u32 Thunk_DrawFactoryControls(void *object, u32 arg1, u32 arg2, u32 arg3) {
+    return DrawFactoryControls(ADJUSTED(object, -8), arg1, arg2, arg3);
 }
 
 u32 Thunk_UpdateFactoryScene(void *object, u32 arg1, u32 arg2, u32 arg3) {

@@ -11,14 +11,14 @@ extern u32 DestructStudioScene(void *object, u32 arg1, u32 arg2, u32 arg3);
 extern u32 DeleteStudioScene(void *object, u32 arg1, u32 arg2, u32 arg3);
 extern u32 EnterStudio(void *object, u32 arg1, u32 arg2, u32 arg3);
 extern u32 UpdateStudioScene(void *object, u32 arg1, u32 arg2, u32 arg3);
-extern u32 DrawSceneControls_021de7b8(void *object, u32 arg1, u32 arg2, u32 arg3);
+extern u32 DrawStudioControls(void *object, u32 arg1, u32 arg2, u32 arg3);
 
 u32 Thunk_DeleteStudioScene(void *object, u32 arg1, u32 arg2, u32 arg3) {
     return DeleteStudioScene(ADJUSTED(object, -3), arg1, arg2, arg3);
 }
 
-u32 Thunk_DrawSceneControls_021df510(void *object, u32 arg1, u32 arg2, u32 arg3) {
-    return DrawSceneControls_021de7b8(ADJUSTED(object, -8), arg1, arg2, arg3);
+u32 Thunk_DrawStudioControls(void *object, u32 arg1, u32 arg2, u32 arg3) {
+    return DrawStudioControls(ADJUSTED(object, -8), arg1, arg2, arg3);
 }
 
 u32 Thunk_UpdateStudioScene(void *object, u32 arg1, u32 arg2, u32 arg3) {

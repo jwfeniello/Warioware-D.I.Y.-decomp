@@ -4,7 +4,7 @@ extern "C" {
 void TickDisplayContainer(DisplayMessage *message, int delta);
 void ChildVectorRBegin(DisplayReverseIterator *it, DisplayChildVector *children);
 void GetChildrenREnd(DisplayReverseIterator *it, DisplayChildVector *children);
-int IteratorNotEqual_0200ffa0(DisplayReverseIterator *a, DisplayReverseIterator *b);
+int DisplayIteratorsDiffer(DisplayReverseIterator *a, DisplayReverseIterator *b);
 DisplayObject **DereferenceChildReverseIterator(DisplayReverseIterator *it);
 void ChildReverseIteratorPostIncrement(DisplayReverseIterator *previous, DisplayReverseIterator *it, int postfix);
 }
@@ -23,7 +23,7 @@ extern "C" void ApplyWidgetWaveOffsets(DisplayMessage *message, int delta) {
   if (message->effect == DISPLAY_MESSAGE_WAVE) {
     DisplayReverseIterator it, previous, end;
     ChildVectorRBegin(&it, &message->container.children);
-    while ((GetChildrenREnd(&end, &message->container.children), IteratorNotEqual_0200ffa0(&it, &end))) {
+    while ((GetChildrenREnd(&end, &message->container.children), DisplayIteratorsDiffer(&it, &end))) {
       DisplayObject *child = *DereferenceChildReverseIterator(&it);
       SetMotionOffset(child, gMessageWaveOffsets[step][0], gMessageWaveOffsets[step][1]);
       step = (step + 2) & (DISPLAY_WAVE_STEPS - 1);

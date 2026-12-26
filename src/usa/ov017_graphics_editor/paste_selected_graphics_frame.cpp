@@ -9,7 +9,7 @@ extern "C" {
 extern GraphicsAppState gSaveManagerHigh;
 extern int gGraphicsEditAnimation, gGraphicsEditObject; /* animation, frame, object being edited */
 extern MemberCallbackRecord gPaintScreenCallbacks[];
-u8 *GetObjectFrameTiles_02031498(u8 *, int, int, int);
+u8 *GetObjectFrameTiles(u8 *, int, int, int);
 int GetCanvasClearColor(GraphicsEditor *); /* the blank colour of the canvas */
 void ShowButtonStateAndPlaySound(GraphicsEditor *, GraphicsWidget *, int, int, int),
     CommitCanvasRectFill(GraphicsEditor *),
@@ -46,7 +46,7 @@ extern "C" void PasteSelectedGraphicsFrame(GraphicsEditor *editor,
         gGraphicsEditFrame == editor->pickerFrame)) {
     WritePackedTileRegion(
         &editor->canvas[gGraphicsEditFrame][editor->canvasBuffer],
-        GetObjectFrameTiles_02031498(gSaveManagerHigh.game, gGraphicsEditObject,
+        GetObjectFrameTiles(gSaveManagerHigh.game, gGraphicsEditObject,
                         editor->pickerAnimation, editor->pickerFrame));
     CopyCanvasLayerBuffer(&editor->framesWithoutSelection[gGraphicsEditFrame],
                     &editor->canvas[gGraphicsEditFrame][editor->canvasBuffer]);

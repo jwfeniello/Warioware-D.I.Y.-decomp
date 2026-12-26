@@ -16,11 +16,11 @@ extern s32 gGraphicsMenuObject; /* object chosen on the object screen */
 extern s32 gGraphicsEditFrame; /* frame the paint screen edits */
 extern s32 gGraphicsEditAnimation; /* animation the paint screen edits */
 extern s32 gGraphicsEditTarget; /* enum GraphicsEditTarget */
-s32 GetObjectFrameTiles_02031498();
+s32 GetObjectFrameTiles();
 u32 CountArtBlocks();
 
 /* Plays sound effect 0x24. */
-void PlaySoundEffect24(GraphicsObjectMenu *menu) {
+void PlayAnimationDeleteSound(GraphicsObjectMenu *menu) {
     PlaySoundEffect(&menu->soundEffects, 0x24);
 }
 
@@ -38,13 +38,13 @@ void DrawObjectFrameTilePreview(GraphicsWidget *widget, GraphicsSurface *image, 
     if (widget == 0) {
         return;
     }
-    WritePackedTileRegion(image, GetObjectFrameTiles_02031498(gSaveManagerHigh.game, object, animation, frame));
+    WritePackedTileRegion(image, GetObjectFrameTiles(gSaveManagerHigh.game, object, animation, frame));
     UploadSpriteTilesToVram(GRAPHICS_SPRITE_VRAM, image->pixels, (u32) (GetSpriteTileNumber(widget->image) << 0x10) >> 9, image->size, 0);
 }
 
 /* Animation end callback: clears the busy flag and opens the frame size
  * picker. */
-void ClearFlagAndRefresh_021fc49c(GraphicsObjectMenu *menu) {
+void ClearFlagAndRefresh(GraphicsObjectMenu *menu) {
     menu->controlFlags &= ~GRAPHICS_SCENE_BUSY;
     OpenObjectSizePicker(menu);
 }

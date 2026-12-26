@@ -65,6 +65,6 @@ ComicPlayer *DeleteComicPlayer(ComicPlayer *scene) {
     DestructTilemap(scene->frameTilemap);
     DestructImageBuffer(&scene->canvas);
     DestructSceneBase(scene, &target_021dfaac);
-    OperatorDelete_02002878(scene);
+    OperatorDelete(scene);
     return scene;
 }

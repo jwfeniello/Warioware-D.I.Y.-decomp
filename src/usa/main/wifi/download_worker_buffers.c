@@ -101,9 +101,9 @@ void DeleteTransferWorker(void)
         worker = *holder;
         if (worker != 0) {
             ReleaseWorkerResources(worker);
-            OperatorDelete_02002878(worker);
+            OperatorDelete(worker);
         }
-        OperatorDelete_02002878(holder);
+        OperatorDelete(holder);
     }
     gTransferWorkerHolder = 0;
 }

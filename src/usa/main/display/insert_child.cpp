@@ -12,7 +12,7 @@ VectorAllocator *MemClear(VectorAllocator *, unsigned size);
 unsigned GetPointerVectorCapacity(DisplayChildVector *, unsigned extra);
 void AllocPointerVectorStorage(DisplayChildVector *, unsigned capacity, VectorAllocator);
 void memmove(void *to, const void *from, unsigned bytes);
-void OperatorDelete_02002878(void *);
+void OperatorDelete(void *);
 }
 
 #pragma always_inline on
@@ -80,7 +80,7 @@ static inline void Insert(DisplayChildVector *vector, DisplayIterator position, 
         if (old != 0) {
             DisplayObject **gap = Copy(old, old + index, vector->data);
             Copy(old + index, old + vector->size, gap + 1);
-            OperatorDelete_02002878(old);
+            OperatorDelete(old);
         }
         ++vector->size;
     }

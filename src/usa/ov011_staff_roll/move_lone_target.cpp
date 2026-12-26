@@ -45,7 +45,7 @@ extern "C" void MoveLoneTarget(StaffRoll *scene, int i) {
     }
     break;
   case STAFF_LONE_WANDER: {
-    scene->lone.turn += RandomRangeInclusive_01ff80b4(gRandom, -128, 128);
+    scene->lone.turn += RandomRangeInclusiveCopy(gRandom, -128, 128);
     scene->lone.angle += scene->lone.turn;
     while (scene->lone.angle > FULL_TURN - 1)
       scene->lone.angle -= FULL_TURN;
@@ -80,8 +80,8 @@ extern "C" void MoveLoneTarget(StaffRoll *scene, int i) {
   case STAFF_LONE_JUMP:
     if (target->timer < target->stayFrames - STAFF_LEAVE_WARNING &&
         target->timer % STAFF_LONE_JUMP_FRAMES == 0) {
-      int x = RandomRangeInclusive_01ff80b4(gRandom, STAFF_LONE_LEFT, STAFF_LONE_RIGHT);
-      int y = RandomRangeInclusive_01ff80b4(gRandom, top, STAFF_LONE_BOTTOM);
+      int x = RandomRangeInclusiveCopy(gRandom, STAFF_LONE_LEFT, STAFF_LONE_RIGHT);
+      int y = RandomRangeInclusiveCopy(gRandom, top, STAFF_LONE_BOTTOM);
       scene->lone.x = STAFF_FX(x);
       scene->lone.y = STAFF_FX(y);
     }

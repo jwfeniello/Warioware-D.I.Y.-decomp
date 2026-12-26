@@ -9,7 +9,7 @@ void RestoreUndoPattern(NoteEditor *);
 void SaveRedoPattern(NoteEditor *);
 void RestoreRedoPattern(NoteEditor *);
 void RefreshScoreNoteSprites(NoteEditor *);
-void SetMusicSettingSpriteFrame107(NoteEditor *, int);
+void ShowTrackVolumeFrame(NoteEditor *, int);
 void SetMusicSettingSpriteFrame10C(NoteEditor *, int);
 }
 
@@ -40,7 +40,7 @@ extern "C" void HandleNoteEditorUndoButton(NoteEditor *editor, MusicWidget *butt
   UploadDrumPreviewTiles(&editor->picker);
   RefreshScoreNoteSprites(editor);
   RefreshPatternOverview(editor);
-  SetMusicSettingSpriteFrame107(editor, 0);
+  ShowTrackVolumeFrame(editor, 0);
   SetMusicSettingSpriteFrame10C(editor, 0);
   PlaySoundEffect(&editor->soundEffects, (editor->undone != 0 ? SOUND_UNDO : SOUND_REDO));
 }

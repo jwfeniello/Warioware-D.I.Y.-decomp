@@ -13,7 +13,7 @@ void PlaySoundEffect(u8 *sound, int id), SetMotionReverse(void *control, int rev
     DuplicateMicrogameObject(u8 *game, int from, int to),
     CopyMicrogameObjectRules(u8 *game, int from, int to),
     ShowArtCapacityDigits(MicrogameMaker *, int blocks),
-    ShowArtCapacityDigitsAlt(MicrogameMaker *, int blocks),
+    ShowPreviewCapacityDigits(MicrogameMaker *, int blocks),
     LayoutMakerAnimationPreviews(MicrogameMaker *, int object, int),
     DrawMakerObjectIcons(MicrogameMaker *), RefreshMakerPartButtons(MicrogameMaker *),
     RefreshMakerArtButtons(MicrogameMaker *), DrawGameStartPictures(MicrogameMaker *);
@@ -34,7 +34,7 @@ extern "C" void StepMakerObjectCopy(MicrogameMaker *scene, MakerWidget *widget) 
     PlaySoundEffect(scene->sound, MAKER_SOUND_COUNT);
   if (counted > cost)
     counted = cost;
-  ShowArtCapacityDigitsAlt(scene, GetFreeObjectTileCount(gSaveManager.EditedGame()) - counted);
+  ShowPreviewCapacityDigits(scene, GetFreeObjectTileCount(gSaveManager.EditedGame()) - counted);
   if (widget->timer < ((cost + 30) << 12))
     return;
   MAKER_BASE_WIDGET_FLAGS(scene) &= ~MAKER_ACTIVE;

@@ -12,9 +12,9 @@ int CountRuleConditions(SavedRule *);  /* the rule's conditions */
 void LoadRuleCornerIcon(MicrogameEditor *),
     DrawEditedRuleText(MicrogameEditor *, int, int rows, int);
 void LoadEditorPanelTiles_Surface25C8(MicrogameEditor *, int, int, int row, int rows),
-    LoadEditorListTilemap_021f7bf8(MicrogameEditor *);
+    LoadEditorListTilemap(MicrogameEditor *);
 void SetMicrogameObjectsVisible(EditorDisplay *, int visible),
-    PositionEditorPanel_02204164(MicrogameEditor *, MemberCallbackRecord onFinish);
+    SlidePreviewPanelToTop(MicrogameEditor *, MemberCallbackRecord onFinish);
 }
 /* The edited game, read from data_021cad24 + 0xB2C as the retail
  * relocation does (the same word as CurrentGame, 021cb850). */
@@ -55,7 +55,7 @@ extern "C" void ShowRuleTextPage(MicrogameEditor *editor) {
   editor->panel117F0.originY = -row * 8;
   editor->panel11A38.originY = -row * 8;
   LoadEditorPanelTiles_Surface25C8(editor, 39, 1, row, LIST_ROWS);
-  LoadEditorListTilemap_021f7bf8(editor);
+  LoadEditorListTilemap(editor);
   SetMicrogameObjectsVisible(&editor->ruleDisplay, 0);
   SetControlVisibility(&editor->panelF370, 0);
   SetControlVisibility(&editor->panelF7E8, 0);
@@ -65,7 +65,7 @@ extern "C" void ShowRuleTextPage(MicrogameEditor *editor) {
   MemberCallbackRecord cb = gMicrogameEditorCallbacks[RULE_TEXT_UPDATE_CALLBACK];
   cb.encodedThisAdjustment -= THIS_ADJUSTMENT;
   *(MemberCallbackRecord *)&editor->previewPanel.onUpdate = cb;
-  PositionEditorPanel_02204164(editor, gNoCallback);
+  SlidePreviewPanelToTop(editor, gNoCallback);
   editor->control118C8.imageF4 = 1;
   editor->control11B10.imageF4 = 1;
 }

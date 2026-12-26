@@ -24,8 +24,8 @@ Thunk_DrawDiyData kind:function(arm,size=0x10) addr:0x021e0050
 Thunk_UpdateDiyData kind:function(arm,size=0x10) addr:0x021e0060
 Thunk_StartDiyData kind:function(arm,size=0x10) addr:0x021e0070
 Thunk_DestructDiyData kind:function(arm,size=0x10) addr:0x021e0080
-Thunk_DestructSceneDeleting_ov010_021e0090 kind:function(arm,size=0x10) addr:0x021e0090
-Thunk_DestructScene_ov010_021e00a0 kind:function(arm,size=0x10) addr:0x021e00a0
+ControlThunk_DeleteDiyData kind:function(arm,size=0x10) addr:0x021e0090
+ControlThunk_DestructDiyData kind:function(arm,size=0x10) addr:0x021e00a0
 gMedalRewardIcons kind:data(any) addr:0x021e00b0
 SetUpDiyData_data_021e0128 kind:data(any) addr:0x021e0128
 SetUpDiyData_data_021e0328 kind:data(any) addr:0x021e0328

@@ -13,7 +13,7 @@ extern u8 gObjectMenuDirectory[], gBgLayers[], str_GTOE1_NSCR[], target_021a0b0c
 extern MemberCallbackRecord gObjectMenuCallbacks[], gNoCallback;
 /* The size of an object and the frame count of animation (object, animation). */
 int GetObjectSize(u8 *, int), GetObjectArtFrameCount(u8 *, int, int);
-int GetSpriteTileNumber(u8 *), GetObjectFrameTiles_02031498(u8 *, int, int, int);
+int GetSpriteTileNumber(u8 *), GetObjectFrameTiles(u8 *, int, int, int);
 /* Returns 1 when animation (object, animation) may not be edited; the first
  * argument is not used. */
 int IsObjectAnimationEditLocked(void *, int, int);
@@ -23,7 +23,7 @@ u8 *GetMessageString(u8 *, int);
 void ConstructImageBuffer(GraphicsSurface *), InitObjectFrameCanvas(GraphicsSurface *, int),
     SetSpriteAnimationIndex(u8 *, short), SetEntryAnimation(GraphicsWidget *, int, int),
     WritePackedTileRegion(GraphicsSurface *, int), FillCanvas(GraphicsSurface *, int),
-    CopyToVram(int, u8 *, int, int), DrawSpriteText_020376c4(GraphicsWidget *, u8 *, int),
+    CopyToVram(int, u8 *, int, int), DrawColoredSpriteText(GraphicsWidget *, u8 *, int),
     SetControlVisibility(GraphicsWidget *, int), PlaceDisplayObjectAt(GraphicsWidget *, GraphicsWidget *),
     SetRomDirectory(u8 *), LoadScreenTilemap(u8 *, u8 *, int, int), FillTilemapRange(u8 *, int),
     ShowObjectArtScreen(GraphicsObjectMenu *),
@@ -86,7 +86,7 @@ extern "C" void PopulateObjectAnimationSelector(GraphicsObjectMenu *menu, int ob
       unsigned short tile = GetSpriteTileNumber(icon->image);
       /* `count` is known to be nonzero here; the retail code tests it again. */
       if (count)
-        WritePackedTileRegion(&image, GetObjectFrameTiles_02031498((*activeRecord), gGraphicsSelectorObject, i, 0));
+        WritePackedTileRegion(&image, GetObjectFrameTiles((*activeRecord), gGraphicsSelectorObject, i, 0));
       else
         FillCanvas(&image, 0);
       CopyToVram(VRAM_OBJ_TILES, image.pixels, tile * 128, image.size);
@@ -109,7 +109,7 @@ extern "C" void PopulateObjectAnimationSelector(GraphicsObjectMenu *menu, int ob
     icon->imagePalette = 0;
     u8 *name = count ? GetObjectArtName((*activeRecord), gGraphicsSelectorObject, i)
                      : GetMessageString(gMessageBank, MESSAGE_NO_ANIMATION);
-    DrawSpriteText_020376c4(&menu->animationWidgets[ANIMATION_NAMES + i], name, 1);
+    DrawColoredSpriteText(&menu->animationWidgets[ANIMATION_NAMES + i], name, 1);
   } while (++i < 4);
   SetControlVisibility(&menu->animationWidgets[ANIMATION_MARK], menu->animation != -1);
   SetControlVisibility(&menu->animationWidgets[ANIMATION_CURSOR], menu->animation != -1);

@@ -190,7 +190,7 @@ routine	memory	NNS_FndFreeToExpHeap	main	02087ef8	2	1
 routine	memory	MI_HBlankDmaCopy16	main	02095468	1	1
 routine	memory	MI_HBlankDmaCopy32	main	02095408	1	1
 routine	memory	NNS_G2dInitOamManagerModule	main	02088a40	1	1
-routine	memory	FillWords_02000954	main	02000954	1	1
+routine	memory	FillWords	main	02000954	1	1
 routine	memory	MIi_CpuClear32	main	02095524	1	1
 routine	memory	FreeToHeapA0B70_0209c3a8	main	0209c3a8	1	1
 routine	memory	FreeToHeapA0B70_0209c3d8	main	0209c3d8	1	1

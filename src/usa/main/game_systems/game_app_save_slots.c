@@ -21,7 +21,7 @@ void DrawGameAppSelf(void)
 GameApp *DeleteGameApp(GameApp *app)
 {
     DestructCompositeInPlace(app, gGameAppConstructionVtables);
-    OperatorDelete_02002878(app);
+    OperatorDelete(app);
     return app;
 }
 
@@ -42,7 +42,7 @@ SceneObjectBase *DestructBootScene(SceneObjectBase *scene)
 SceneObjectBase *DeleteBootScene(SceneObjectBase *scene)
 {
     DestructCompositeInPlace(scene, gBootSceneBaseVtables);
-    OperatorDelete_02002878(scene);
+    OperatorDelete(scene);
     return scene;
 }
 

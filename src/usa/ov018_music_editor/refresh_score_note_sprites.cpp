@@ -5,8 +5,8 @@ extern "C" {
 extern MusicSong *gMusicEditSong;
 extern int gMusicEditPatternIndex, gMusicEditTrack;
 extern u8 gMessageBank[];
-void ConfigureScoreWindow(u8 *), SetMusicSettingSpriteFrame107(u8 *, int), SetMusicSettingSpriteFrame10C(u8 *, int),
-    ShowBarTextThenDefault(u8 *, int), SetSoundEditorPanelFlags_021e6f48(u8 *, int), SaveUndoPattern(u8 *),
+void ConfigureScoreWindow(u8 *), ShowTrackVolumeFrame(u8 *, int), SetMusicSettingSpriteFrame10C(u8 *, int),
+    ShowBarTextThenDefault(u8 *, int), SetSoundEditorPanelFlags(u8 *, int), SaveUndoPattern(u8 *),
     MarkNoteEditorEdited(u8 *);
 int GetMessageString(u8 *, int);
 }

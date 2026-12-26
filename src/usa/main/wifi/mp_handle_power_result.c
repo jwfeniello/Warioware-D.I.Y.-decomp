@@ -63,7 +63,7 @@ void ResetMpSysSendHandle(MpSysSendHandle *sender)
 MpSRHandle *DeleteMpSimpleRecvHandle(MpSRHandle *handle)
 {
   DestructMpSRHandleBase(handle);
-  OperatorDelete_02002878(handle);
+  OperatorDelete(handle);
   return handle;
 }
 
@@ -87,7 +87,7 @@ MpSRHandle *DestructMpSimpleRecvHandle(MpSRHandle *handle)
 MpSRHandle *DeleteMpRecvHandle(MpSRHandle *handle)
 {
   DestructMpSRHandleBase(handle);
-  OperatorDelete_02002878(handle);
+  OperatorDelete(handle);
   return handle;
 }
 
@@ -101,7 +101,7 @@ MpSRHandle *DestructMpRecvHandle(MpSRHandle *handle)
 MpSRHandle *DeleteMpSimpleSendHandle(MpSRHandle *handle)
 {
   DestructMpSRHandleBase(handle);
-  OperatorDelete_02002878(handle);
+  OperatorDelete(handle);
   return handle;
 }
 
@@ -125,7 +125,7 @@ MpSRHandle *DestructMpSimpleSendHandle(MpSRHandle *handle)
 MpSRHandle *DeleteMpSendHandle(MpSRHandle *handle)
 {
   DestructMpSRHandleBase(handle);
-  OperatorDelete_02002878(handle);
+  OperatorDelete(handle);
   return handle;
 }
 
@@ -139,14 +139,14 @@ MpSRHandle *DestructMpSendHandle(MpSRHandle *handle)
 MpSRHandle *DeleteMpSysSendHandle(MpSRHandle *handle)
 {
   DestructMpSRHandleBase(handle);
-  OperatorDelete_02002878(handle);
+  OperatorDelete(handle);
   return handle;
 }
 
 MpSRHandle *DeleteMpSysRecvHandle(MpSRHandle *handle)
 {
   DestructMpSRHandleBase(handle);
-  OperatorDelete_02002878(handle);
+  OperatorDelete(handle);
   return handle;
 }
 

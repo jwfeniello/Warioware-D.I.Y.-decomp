@@ -13,7 +13,7 @@ extern MemberCallbackRecord gObjectMenuCallbacks[]; /* the object screen's callb
 void PopulateObjectAnimationSelector(GraphicsObjectMenu *, int, int),
     RenderResizedAnimationFrames(GraphicsObjectMenu *, int, int, int),
     SetUpAnimationPlayer(GraphicsObjectMenu *, int),
-    SetObjectCapacitySprite_021ff348(GraphicsObjectMenu *, int),
+    SetObjectCapacitySprite(GraphicsObjectMenu *, int),
     PlayMotionWithCallback(void *, int, MemberCallbackRecord);
 }
 
@@ -46,7 +46,7 @@ extern "C" int AnimateAnimationDeletion(GraphicsObjectMenu *menu, GraphicsWidget
     frame = cost;
   u8 *const layer = gMainBg1;
   CopyTilemap(layer, 3, 5, &menu->tilemaps[4]);
-  DrawNumberAlt(layer, 9, 7, available + frame, 3, 15);
+  DrawTwoRowNumber(layer, 9, 7, available + frame, 3, 15);
   DrawNumber(layer, 17, 7, cost - frame, 3, 15);
   DrawNumber(layer, 25, 7, available + cost, 3, 15);
   if (clock->timer < (cost + COST_END_DELAY) * 4096)
@@ -57,7 +57,7 @@ extern "C" int AnimateAnimationDeletion(GraphicsObjectMenu *menu, GraphicsWidget
   menu->selectorObject = gGraphicsMenuObject;
   RenderResizedAnimationFrames(menu, size, 0, 0);
   SetUpAnimationPlayer(menu, size);
-  SetObjectCapacitySprite_021ff348(menu, GetFreeObjectTileCount(*game));
+  SetObjectCapacitySprite(menu, GetFreeObjectTileCount(*game));
   MemberCallbackRecord cb0 = gObjectMenuCallbacks[CALLBACK_RESET_FRAME_PANEL];
   cb0.encodedThisAdjustment -= 112;
   PlayMotionWithCallback(&menu->framePanel, 0, cb0);

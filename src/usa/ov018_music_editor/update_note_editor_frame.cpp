@@ -59,7 +59,7 @@ void SetEntryAnimation(MusicWidget *, int frame, int animation);
 void ClearMotion(void *motion);
 void PushShownMotionKeyframe(void *motion, u16 time, short animation, short x, short y, u8 curve);
 void PushAnimationChangeKeyframe(void *motion, u16 time, short animation);
-void SelectSoundPanelEntry_021e50c4(NoteEditor *, MusicWidget *);
+void SelectSoundPanelEntry(NoteEditor *, MusicWidget *);
 void ShowMessageBarText(NoteEditor *, const char *text);
 const char *GetMessageString(void *bank, int message);
 void ShowTimedBarText(NoteEditor *, const char *text, int hold);
@@ -67,7 +67,7 @@ void CopyTilemapRectangle(BgLayer *, unsigned x, unsigned y, unsigned width, uns
                           unsigned sourceX, unsigned sourceY);
 void NNS_SndPlayerSetVolume(MusicSound *, int volume);
 u8 GetSungNote(void *mic, unsigned frames);
-int RandomRangeInclusive_01ff80b4(void *random, int low, int high);
+int RandomRangeInclusiveCopy(void *random, int low, int high);
 void RefreshScoreNoteSprites(NoteEditor *);
 void RefreshPatternOverview(NoteEditor *);
 void PlayMelodicTrackNote(NoteEditor *, int player, int track, int note, u8 animate, u8 solo);
@@ -304,7 +304,7 @@ extern "C" void UpdateNoteEditorFrame(NoteEditor *editor) {
         PushShownMotionKeyframe(editor->overview[PLAYHEAD_GHOST].motion, 0, -1, 0, 0, 1);
         PushShownMotionKeyframe(editor->overview[PLAYHEAD_GHOST].motion, 90, -1, 72, 0, 0);
         if (TOOL == NOTE_TOOL_MICROPHONE) {
-          SelectSoundPanelEntry_021e50c4(editor, &editor->widgets314C[2]);
+          SelectSoundPanelEntry(editor, &editor->widgets314C[2]);
           ShowMessageBarText(editor, 0);
           ShowTimedBarText(editor, GetMessageString(gMessageBank, MESSAGE_HUMMING_RECORDED), 0);
         }
@@ -371,7 +371,7 @@ extern "C" void UpdateNoteEditorFrame(NoteEditor *editor) {
                 editor->lastSungNote = note;
                 SetEntryAnimation(&editor->widgets1AC04[1], 0, 1);
                 int light = STEP;
-                int color = RandomRangeInclusive_01ff80b4(gRandom, 0, 1);
+                int color = RandomRangeInclusiveCopy(gRandom, 0, 1);
                 SetEntryAnimation(&editor->widgets1AC04[light % 8 + MIC_LIGHTS], 1, color);
               } else {
                 PATTERN.notes[gMusicEditTrack][step] = MUSIC_NO_NOTE;

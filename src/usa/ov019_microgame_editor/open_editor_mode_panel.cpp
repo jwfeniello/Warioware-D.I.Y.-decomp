@@ -30,9 +30,9 @@ extern int gEditLock;
 extern u8 *gSaveWriteRecord;
 int DrawObjectRuleList(u8 *);
 int LoadRuleCornerIcon(u8 *);
-int LoadEditorPanelTiles1180(u8 *);
-int LoadEditorPanelTiles1400(u8 *);
-int LoadEditorPanelTiles3480(u8 *);
+int ShowEditorSlotIcon7(u8 *);
+int ShowEditorSlotIcon8(u8 *);
+int ShowEditorSlotIcon21(u8 *);
 int LoadWinGroupCornerIcon(u8 *);
 int LoadEditorModePanelTilemapA(u8 *);
 int RefreshObjectSlotEditButtons(u8 *);
@@ -41,7 +41,7 @@ int OpenEditorListPanel(u8 *, int);
 int LoadEditorChoiceGrid(u8 *, int);
 int OpenEditorObjectChoice(u8 *, int);
 int OpenEditorArtChoice(u8 *, int);
-int ShowSlidingEditorControl_02203498(u8 *, u8 *, int, int);
+int SlideRulePanelIn(u8 *, u8 *, int, int);
 int ShowEditorModeButtons(u8 *);
 int SetEditorTallMaps(u8 *);
 int IsFirstEmptyConditionItem(u8 *, int);
@@ -204,7 +204,7 @@ extern "C" void OpenEditorModePanel(u8 *editor, u8 *panel) {
     PlaceDisplayObjectAt(
         AT(ruleButtons[6]),
         (u8 *)((ED->rule * sizeof(EditorControl)) + (s32)AT(ruleButtons)));
-    ShowSlidingEditorControl_02203498(editor, AT(rulePanel), 0, 0);
+    SlideRulePanelIn(editor, AT(rulePanel), 0, 0);
     if (IsNewRuleLocked(editor) == 0) {
       SetMessageArg(AT(textBuffer), 2, GetObjectName((*game), ED->object));
       ExpandTextMarkers(AT(textBuffer), GetMessageString(&gMessageBank, 0x150004));
@@ -249,7 +249,7 @@ extern "C" void OpenEditorModePanel(u8 *editor, u8 *panel) {
         }
       }
       LoadRuleCornerIcon(editor);
-      LoadEditorPanelTiles3480(editor);
+      ShowEditorSlotIcon21(editor);
       ED->nextState = 3;
       AdvanceStepSequence(AT(state), 0);
       OpenEditorArtChoice(editor, 0);
@@ -262,7 +262,7 @@ extern "C" void OpenEditorModePanel(u8 *editor, u8 *panel) {
       ED->actionChanged = 0;
       ED->conditionIndex = 0;
       LoadRuleCornerIcon(editor);
-      LoadEditorPanelTiles1180(editor);
+      ShowEditorSlotIcon7(editor);
       ED->nextState = EDITOR_PICK_CONDITION;
       AdvanceStepSequence(AT(state), 0);
       LoadEditorChoiceGrid(editor, 0);
@@ -324,9 +324,9 @@ extern "C" void OpenEditorModePanel(u8 *editor, u8 *panel) {
     ED->startX = ReadSignedRuleBits(startRule + START_POSITION_ACTION, 0x11, 0xA);
     ED->startY = ReadSignedRuleBits(startRule + START_POSITION_ACTION, 0x1B, 0xA);
     if ((s32)ED->item < EDITOR_FIRST_ACTION_ITEM) {
-      LoadEditorPanelTiles1180(editor);
+      ShowEditorSlotIcon7(editor);
     } else {
-      LoadEditorPanelTiles1400(editor);
+      ShowEditorSlotIcon8(editor);
     }
     if ((s32)ED->item < EDITOR_FIRST_ACTION_ITEM) {
       nextState = EDITOR_PICK_CONDITION;

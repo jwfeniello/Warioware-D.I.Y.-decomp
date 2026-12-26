@@ -25,10 +25,10 @@ int target_0202dde8(SavedRule *);
 int DrawEditedRuleText(MicrogameEditor *, int, int rows, int);
 int DrawWinGroupText(MicrogameEditor *, int, int rows, int);
 int LoadEditorPanelTiles_Surface25A0(MicrogameEditor *, int, int, int row, int rows);
-int LoadEditorTimelineTilemapA_021f82e4(MicrogameEditor *);
-int LoadEditorTimelineTilemapB_021f8378(MicrogameEditor *);
+int LoadEditorTimelineTilemapA(MicrogameEditor *);
+int LoadEditorTimelineTilemapB(MicrogameEditor *);
 int PlaceEditorListPanels(MicrogameEditor *, int, int);
-int ShowSlidingEditorControl_022033b4(MicrogameEditor *, EditorPanel *, int reverse, int horizontal);
+int SlideEditorListPanelIn(MicrogameEditor *, EditorPanel *, int reverse, int horizontal);
 /* Probably IsRuleItemLocked / IsWinConditionsLocked (renames file). */
 int target_02206510(MicrogameEditor *, int object, int rule, int item);
 int target_02206698(MicrogameEditor *);
@@ -207,7 +207,7 @@ extern "C" void OpenEditorSetupConfirmation(MicrogameEditor *editor, s32 refresh
     LoadEditorPanelTiles_Surface25A0(editor, 0x17, 1,
                     editor->listScroll,
                     LIST_ROWS);
-    LoadEditorTimelineTilemapA_021f82e4(editor);
+    LoadEditorTimelineTilemapA(editor);
     break;
   case EDITOR_EDIT_CONDITION:
     if ((editor->newRule == 0) &&
@@ -223,7 +223,7 @@ extern "C" void OpenEditorSetupConfirmation(MicrogameEditor *editor, s32 refresh
       LoadEditorPanelTiles_Surface25A0(editor, 0x17, 1,
                       editor->listScroll,
                       SHORT_LIST_ROWS);
-      LoadEditorTimelineTilemapB_021f8378(editor);
+      LoadEditorTimelineTilemapB(editor);
     } else {
     fullConditionList:
       DrawEditedRuleText(editor, 0, LIST_ROWS, 0);
@@ -235,7 +235,7 @@ extern "C" void OpenEditorSetupConfirmation(MicrogameEditor *editor, s32 refresh
       LoadEditorPanelTiles_Surface25A0(editor, 0x17, 1,
                       editor->listScroll,
                       LIST_ROWS);
-      LoadEditorTimelineTilemapA_021f82e4(editor);
+      LoadEditorTimelineTilemapA(editor);
     }
     break;
   case EDITOR_EDIT_ACTION:
@@ -254,7 +254,7 @@ extern "C" void OpenEditorSetupConfirmation(MicrogameEditor *editor, s32 refresh
       LoadEditorPanelTiles_Surface25A0(editor, 0x17, 1,
                       editor->listScroll,
                       SHORT_LIST_ROWS);
-      LoadEditorTimelineTilemapB_021f8378(editor);
+      LoadEditorTimelineTilemapB(editor);
     } else {
     fullActionList:
       DrawEditedRuleText(editor, 0, LIST_ROWS, 0);
@@ -269,7 +269,7 @@ extern "C" void OpenEditorSetupConfirmation(MicrogameEditor *editor, s32 refresh
       LoadEditorPanelTiles_Surface25A0(editor, 0x17, 1,
                       editor->listScroll,
                       LIST_ROWS);
-      LoadEditorTimelineTilemapA_021f82e4(editor);
+      LoadEditorTimelineTilemapA(editor);
     }
     break;
   case EDITOR_EDIT_WIN_CONDITION:
@@ -286,7 +286,7 @@ extern "C" void OpenEditorSetupConfirmation(MicrogameEditor *editor, s32 refresh
       LoadEditorPanelTiles_Surface25A0(editor, 0x17, 1,
                       editor->listScroll,
                       SHORT_LIST_ROWS);
-      LoadEditorTimelineTilemapB_021f8378(editor);
+      LoadEditorTimelineTilemapB(editor);
     } else {
     fullWinConditionList:
       DrawWinGroupText(editor, 0, LIST_ROWS, 0);
@@ -298,7 +298,7 @@ extern "C" void OpenEditorSetupConfirmation(MicrogameEditor *editor, s32 refresh
       LoadEditorPanelTiles_Surface25A0(editor, 0x17, 1,
                       editor->listScroll,
                       LIST_ROWS);
-      LoadEditorTimelineTilemapA_021f82e4(editor);
+      LoadEditorTimelineTilemapA(editor);
     }
     break;
   }
@@ -348,7 +348,7 @@ extern "C" void OpenEditorSetupConfirmation(MicrogameEditor *editor, s32 refresh
     SetControlVisibility(&editor->ROW_MARKER_B, 0);
     break;
   }
-  ShowSlidingEditorControl_022033b4(editor, &editor->confirmPanel, refresh, 1);
+  SlideEditorListPanelIn(editor, &editor->confirmPanel, refresh, 1);
   QueueTileLayerUpload(editor->tileGraphics[1]);
   PlaceEditorListPanels(editor, 0, 0);
 }

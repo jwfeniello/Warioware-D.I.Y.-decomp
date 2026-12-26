@@ -6,8 +6,8 @@ extern "C" {
 extern MemberCallbackRecord gMicrogameEditorCallbacks[];  /* the editor's member callbacks */
 extern MemberCallbackRecord gNoCallback;    /* the empty callback */
 void SetMicrogameObjectsVisible(EditorDisplay *, int visible),
-    PositionEditorPanel_02204164(MicrogameEditor *, MemberCallbackRecord onFinish);
-void LoadEditorPanelTilemaps_021f7a04(MicrogameEditor *);
+    SlidePreviewPanelToTop(MicrogameEditor *, MemberCallbackRecord onFinish);
+void LoadEditorPanelTilemaps(MicrogameEditor *);
 void LoadEditorComparisonPreview(MicrogameEditor *);
 }
 /* A callback taken from the table is made a member of the scene control
@@ -26,9 +26,9 @@ extern "C" void ShowRulePreviewPage(MicrogameEditor *editor) {
   SetControlVisibility(&editor->panelFE28, 0);
   SetControlVisibility(&editor->examplePanel, 0);
   SetControlVisibility(&editor->panel117F0, 0);
-  LoadEditorPanelTilemaps_021f7a04(editor);
+  LoadEditorPanelTilemaps(editor);
   LoadEditorComparisonPreview(editor);
-  PositionEditorPanel_02204164(editor, gNoCallback);
+  SlidePreviewPanelToTop(editor, gNoCallback);
   {
     MemberCallbackRecord p = {
         gMicrogameEditorCallbacks[RULE_PREVIEW_UPDATE_CALLBACK].functionAddress,

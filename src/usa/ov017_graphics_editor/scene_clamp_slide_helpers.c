@@ -24,7 +24,7 @@ void ClampInt_021e4664(s32 *value, s32 low, s32 high) {
 }
 
 /* Button press: activates the touched button and plays its sound. */
-void ShowPrompt_021e7c58(GraphicsEditor *editor, GraphicsWidget *button) {
+void PressGraphicsPlainButton(GraphicsEditor *editor, GraphicsWidget *button) {
     ShowButtonStateAndPlaySound(editor, button, 0, 1, 0);
 }
 

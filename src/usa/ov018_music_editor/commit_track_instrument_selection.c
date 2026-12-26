@@ -30,5 +30,5 @@ void CommitTrackInstrumentSelection(NoteEditor *editor) {
         isRhythm = 0;
     }
     ShowBarTextThenDefault(editor, (s32)GetMessageString(&gMessageBank, isRhythm + 0x130040));
-    SetSoundEditorPanelFlags_021e6f48(editor, 0);
+    SetSoundEditorPanelFlags(editor, 0);
 }

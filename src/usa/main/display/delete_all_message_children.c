@@ -2,7 +2,7 @@
 
 extern DisplayChildVector *CopyPointerVector(DisplayChildVector *copy, DisplayChildVector *children);
 extern DisplayObject *GetDisplayChild(DisplayMessage *message, unsigned int index);
-extern void **DestroyVectorStorage_02001dd4(DisplayChildVector *children);
+extern void **FreePointerVectorStorageCopy(DisplayChildVector *children);
 extern void ClearPointerVector(DisplayChildVector *children);
 extern void SwapPointerVectors(DisplayChildVector *a, DisplayChildVector *b);
 
@@ -30,6 +30,6 @@ void DeleteAllMessageChildren(DisplayMessage *message)
     ClearPointerVector(&message->container.children);
     CopyPointerVector(&empty, &message->container.children);
     SwapPointerVectors(&empty, &message->container.children);
-    DestroyVectorStorage_02001dd4(&empty);
+    FreePointerVectorStorageCopy(&empty);
     return;
 }

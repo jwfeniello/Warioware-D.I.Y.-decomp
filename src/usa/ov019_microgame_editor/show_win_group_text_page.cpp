@@ -11,9 +11,9 @@ int IsWinConditionGroupUsed(u8 *game, int group);
 void DrawWinGroupText(MicrogameEditor *, int, int rows, int),
     LoadWinGroupCornerIcon(MicrogameEditor *);
 void LoadEditorPanelTiles_Surface25C8(MicrogameEditor *, int, int, int row, int rows),
-    LoadEditorListTilemap_021f7bf8(MicrogameEditor *);
+    LoadEditorListTilemap(MicrogameEditor *);
 void SetMicrogameObjectsVisible(EditorDisplay *, int visible),
-    PositionEditorPanel_02204164(MicrogameEditor *, MemberCallbackRecord onFinish);
+    SlidePreviewPanelToTop(MicrogameEditor *, MemberCallbackRecord onFinish);
 }
 /* The edited game, read from data_021cad24 + 0xB2C as the retail
  * relocation does (the same word as CurrentGame, 021cb850). */
@@ -46,7 +46,7 @@ extern "C" void ShowWinGroupTextPage(MicrogameEditor *editor) {
   editor->panel117F0.originY = -row * 8;
   editor->panel11A38.originY = -row * 8;
   LoadEditorPanelTiles_Surface25C8(editor, 39, 1, row, LIST_ROWS);
-  LoadEditorListTilemap_021f7bf8(editor);
+  LoadEditorListTilemap(editor);
   if (editor->state.current == EDITOR_WIN_GROUP)
     LoadWinGroupCornerIcon(editor);
   SetMicrogameObjectsVisible(&editor->ruleDisplay, 0);
@@ -55,7 +55,7 @@ extern "C" void ShowWinGroupTextPage(MicrogameEditor *editor) {
   SetControlVisibility(&editor->panelFE28, 0);
   SetControlVisibility(&editor->examplePanel, 0);
   SetControlVisibility(&editor->panel117F0, 1);
-  PositionEditorPanel_02204164(editor, gNoCallback);
+  SlidePreviewPanelToTop(editor, gNoCallback);
   MemberCallbackRecord cb = gMicrogameEditorCallbacks[WIN_TEXT_UPDATE_CALLBACK];
   cb.encodedThisAdjustment -= THIS_ADJUSTMENT;
   *(MemberCallbackRecord *)&editor->previewPanel.onUpdate = cb;

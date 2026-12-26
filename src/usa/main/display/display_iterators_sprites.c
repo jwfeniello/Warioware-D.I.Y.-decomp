@@ -8,7 +8,7 @@ extern void *const gBitmapDataVtable[];          /* CBitmapData's vtable */
 
 void ConstructImageBufferBase(CanvasSurface *surface);
 void FreeHeapLocked(void *block);
-void OperatorDelete_02002878(void *object);
+void OperatorDelete(void *object);
 void DestructSoundPlayer(unsigned char *sound);
 void DestructImageBufferB(CanvasSurface *surface);
 void InitSpriteImage(unsigned char *image);
@@ -112,7 +112,7 @@ DisplayObject *DeleteDisplayObject(DisplayObject *object)
 {
     DestructSoundPlayer(object->sound);
     DestructMotion(object->motion);
-    OperatorDelete_02002878(object);
+    OperatorDelete(object);
     return object;
 }
 
@@ -134,7 +134,7 @@ DisplayRadioGroup *DestructRadioButtonContainer(DisplayRadioGroup *group)
 DisplayRadioGroup *DeleteRadioButtonContainer(DisplayRadioGroup *group)
 {
     DestructDisplayContainerBase(group);
-    OperatorDelete_02002878(group);
+    OperatorDelete(group);
     return group;
 }
 
@@ -151,7 +151,7 @@ DisplayFade *DeleteDisplayFade(DisplayFade *fade)
 {
     DestructSoundPlayer(fade->object.sound);
     DestructMotion(fade->object.motion);
-    OperatorDelete_02002878(fade);
+    OperatorDelete(fade);
     return fade;
 }
 
@@ -225,7 +225,7 @@ CanvasBitmap *DeleteBitmapData(CanvasBitmap *canvas)
     FREE_BUFFER(canvas, 0)
     FREE_BUFFER(canvas, 1)
     DestructImageBufferB(&canvas->surface);
-    OperatorDelete_02002878(canvas);
+    OperatorDelete(canvas);
     return canvas;
 }
 

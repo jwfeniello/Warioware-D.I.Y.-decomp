@@ -4,7 +4,7 @@
 extern "C" SceneCallback gCenterStepDoNothing_3;
 #define kRefuseRequest gCenterSteps[487]  /* 021e79d8 */
 #define kGiveProduct gCenterSteps[412]  /* 021e7924 */
-#define kDoNothing_021e552c gCenterStepDoNothing_3  /* 021e552c */
+#define kCenterStep55_Wait gCenterStepDoNothing_3  /* 021e552c */
 extern "C" void ReplaceBoxChoiceByShelf(CenterScene *);
 
 /* The partner's wish is known: shows the shelf with that product, its case
@@ -36,5 +36,5 @@ extern "C" void AskToGiveProduct(CenterScene *scene) {
   const char *speech = GetMessageString(gMessageBank, CENTER_MESSAGE(0x00));
   ExpandTextMarkers(&scene->textBuffer, speech);
   ShowHint(scene, scene->textBuffer.text, 1);
-  StartLinkStep(scene, kDoNothing_021e552c);
+  StartLinkStep(scene, kCenterStep55_Wait);
 }

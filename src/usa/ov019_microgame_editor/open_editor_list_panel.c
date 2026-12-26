@@ -21,12 +21,12 @@ void MoveDisplayObjectTo(EditorPanel *, s32 x, s32 y, u32, u8);
 s32 DrawEditedRuleText(MicrogameEditor *, s32, s32, s32);
 void DrawWinGroupText(MicrogameEditor *, s32, s32, s32);
 void LoadEditorPanelTiles_Surface25A0(MicrogameEditor *, s32, s32, s32 row, s32 rows);
-void LoadEditorTimelineTilemapA_021f82e4(void *);
+void LoadEditorTimelineTilemapA(void *);
 void RefreshEditorRecordButtons(MicrogameEditor *);
 void PlaceEditorListPanels(MicrogameEditor *, s32, s32);
 void RefreshEditorListEntryButtons(MicrogameEditor *);
-void ShowSlidingEditorControl_022033b4(MicrogameEditor *, EditorPanel *, s32 reverse, s32 horizontal);
-void PositionEditorPanel_0220421c(MicrogameEditor *, EditorCallback onFinish);
+void SlideEditorListPanelIn(MicrogameEditor *, EditorPanel *, s32 reverse, s32 horizontal);
+void SlidePreviewPanelToBottom(MicrogameEditor *, EditorCallback onFinish);
 void SetEditorWideMaps(void *);
 void SetEditorTallMaps(void *);
 
@@ -55,7 +55,7 @@ void OpenEditorListPanel(MicrogameEditor *editor, s32 reverse) {
     offset = GetEditorToolbarOffset(editor);
     MoveDisplayObjectTo(&editor->objectInfoPanel, 0x100, (s32) offset, 8U, 4);
     PlayMotionWithCallback(&editor->objectInfoPanel, 0, gNoCallback);
-    PositionEditorPanel_0220421c(editor, gNoCallback);
+    SlidePreviewPanelToBottom(editor, gNoCallback);
     switch (editor->state.current) {
     case EDITOR_RULE_ITEM:
         DrawPromptTextLayer(editor, editor->images[1], (s32) GetMessageString(&gMessageBank, RULE_ITEMS_TITLE));
@@ -81,16 +81,16 @@ void OpenEditorListPanel(MicrogameEditor *editor, s32 reverse) {
         DrawWinGroupText(editor, 0, LIST_ROWS, 1);
         break;
     }
-    LoadEditorTimelineTilemapA_021f82e4(editor);
+    LoadEditorTimelineTilemapA(editor);
     editor->listScroll = editor->savedListScroll;
     editor->listScrollTarget = editor->savedListScroll;
     LoadEditorPanelTiles_Surface25A0(editor, 0x17, 1, (s32) editor->listScroll, LIST_ROWS);
     if (reverse != 0) {
         SetEditorWideMaps(editor);
-        ShowSlidingEditorControl_022033b4(editor, &editor->ruleItemPanel, reverse, 1);
+        SlideEditorListPanelIn(editor, &editor->ruleItemPanel, reverse, 1);
     } else {
         SetEditorTallMaps(editor);
-        ShowSlidingEditorControl_022033b4(editor, &editor->ruleItemPanel, reverse, 0);
+        SlideEditorListPanelIn(editor, &editor->ruleItemPanel, reverse, 0);
     }
     PlaceEditorListPanels(editor, 0, 0);
     switch (editor->state.current) {

@@ -16,7 +16,7 @@ extern "C" void BuildRecordPlayOrder(RecordPlayer *player, u8 shuffle) {
   BuildRecordBankPlaylist(player, player->selectedBank);
   if (shuffle) {
     for (int i = 0; i < player->playlistCount; i++) {
-      int idx = RandomRangeInclusive_01ff80b4(gRandom, 0, player->playlistCount - 1);
+      int idx = RandomRangeInclusiveCopy(gRandom, 0, player->playlistCount - 1);
       /* Written as byte offsets and pointer arithmetic, as the retail code
        * computes them; &player->playlist[i] compiles differently. */
       RecordEntry *a = (RecordEntry *)((u8 *)player + i * sizeof(RecordEntry) +

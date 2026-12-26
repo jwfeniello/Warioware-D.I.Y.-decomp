@@ -56,6 +56,6 @@ MpMgr *DeleteMpMgr(MpMgr *session)
     target_0201d6b4(session->scanBufferSpace);
     DestructMpParentParam(session->parentParamBuffer);
     DestructMpSRMgr(&session->sr);
-    OperatorDelete_02002878(session);
+    OperatorDelete(session);
     return session;
 }

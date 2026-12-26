@@ -18,8 +18,8 @@ extern "C" void UpdateStaffExplosions(StaffRoll *scene) {
     if (!scene->explosions[i].active)
       continue;
     if (scene->explosions[i].frames % STAFF_EXPLOSION_PERIOD == 0) {
-      x = scene->explosions[i].x + RandomRangeInclusive_01ff80b4(gRandom, -24, 24);
-      short y = scene->explosions[i].y + RandomRangeInclusive_01ff80b4(gRandom, -16, 16);
+      x = scene->explosions[i].x + RandomRangeInclusiveCopy(gRandom, -24, 24);
+      short y = scene->explosions[i].y + RandomRangeInclusiveCopy(gRandom, -16, 16);
       SpawnStaffSpark(scene, x, y, 1);
     }
     if (++scene->explosions[i].frames > STAFF_EXPLOSION_FRAMES)

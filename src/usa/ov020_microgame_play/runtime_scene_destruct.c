@@ -153,6 +153,6 @@ MicrogamePlay * DestructMicrogameRuntimeSceneDeleting(MicrogamePlay *play) {
     DestructImageBuffer(&play->surfaces[1]);
     DestructImageBuffer(&play->surfaces[0]);
     DestructSceneBase(play, &target_021e78cc);
-    OperatorDelete_02002878(play);
+    OperatorDelete(play);
     return play;
 }

@@ -78,7 +78,7 @@ int CountActiveMicrogameObjects(u8 *game); /* 0x020313b4 */
 int CountObjectArts(u8 *game, int object); /* 0x02031408 */
 /* Returns the frame count of animation (object, animation). */
 int GetObjectArtFrameCount(u8 *game, int object, int art); /* 0x02031458 */ /* frame count of an animation */
-u8 *GetObjectFrameTiles_02031498(u8 *game, int object, int art, int frame); /* 0x02031498 */
+u8 *GetObjectFrameTiles(u8 *game, int object, int art, int frame); /* 0x02031498 */
 int GetGameSongVolume(u8 *game, int track); /* 0x02031560 */
 u8 GetGameSongPan(u8 *game, int track); /* 0x02031570 */
 int GetGameSongInstrument(u8 *game, int track); /* 0x02031580 */
@@ -101,9 +101,9 @@ int IsTutorialScriptDone(u8 *script); /* 0x02034e88 */
 void ReturnFromTutorialFile(void *); /* 0x0203502c */
 void *DestructSceneBase(void *scene, void *vtables); /* 0x0203553c */
 void DrawWorkCreationTitle(u8 *label); /* 0x02037518 */
-void DrawSpriteText_0203779c(void *sprite, void *text, void *font, int width, int height, int x); /* 0x0203779c */
+void DrawSpacedSpriteText(void *sprite, void *text, void *font, int width, int height, int x); /* 0x0203779c */
 void DrawNumber(u8 *, int, int, int, int, int); /* 0x02037970 */
-void DrawNumberAlt(u8 *map, int x, int y, int value, int digits, int palette); /* 0x02037ad4 */
+void DrawTwoRowNumber(u8 *map, int x, int y, int value, int digits, int palette); /* 0x02037ad4 */
 void ShowButtonStateAndPlaySound(void *scene, void *button, unsigned char state, int animation, int soundOffset); /* 0x02037bd4 */
 void ShowTimedButtonHint(void *scene, void *button, s32 index, s32 hold); /* 0x02037cf8 */
 // message into BG1 characters.

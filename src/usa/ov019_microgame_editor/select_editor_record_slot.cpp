@@ -12,7 +12,7 @@ int IsWinConditionGroupUsed(u8 *game, int group),
     IsNewRuleLocked(MicrogameEditor *),
     IsWinConditionsLocked(MicrogameEditor *);
 void LoadEditingRule(MicrogameEditor *),
-    PositionEditorPanel_02204278(MicrogameEditor *, MemberCallbackRecord),
+    SlidePreviewPanelOut(MicrogameEditor *, MemberCallbackRecord),
     RefreshObjectSlotEditButtons(MicrogameEditor *),
     RefreshWinGroupToolbar(MicrogameEditor *),
     ResetEditorIdleTimer(MicrogameEditor *);
@@ -68,17 +68,17 @@ extern "C" void SelectEditorRecordSlot(MicrogameEditor *editor,
     if (!empty) {
       MemberCallbackRecord c = gMicrogameEditorCallbacks[99];
       c.encodedThisAdjustment -= 112;
-      PositionEditorPanel_02204278(editor, c);
+      SlidePreviewPanelOut(editor, c);
     } else
-      PositionEditorPanel_02204278(editor, gNoCallback);
+      SlidePreviewPanelOut(editor, gNoCallback);
     break;
   case EDITOR_WIN_GROUP:
     if (!empty) {
       MemberCallbackRecord c = gMicrogameEditorCallbacks[98];
       c.encodedThisAdjustment -= 112;
-      PositionEditorPanel_02204278(editor, c);
+      SlidePreviewPanelOut(editor, c);
     } else
-      PositionEditorPanel_02204278(editor, gNoCallback);
+      SlidePreviewPanelOut(editor, gNoCallback);
     break;
   }
   switch (editor->state.current) {

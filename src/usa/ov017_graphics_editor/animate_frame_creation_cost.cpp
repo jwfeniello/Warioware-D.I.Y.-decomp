@@ -10,8 +10,8 @@ extern "C" {
 extern GraphicsAppState gSaveManagerHigh;
 /* The object screen's callback table and the empty callback. */
 extern MemberCallbackRecord gObjectMenuCallbacks[], gNoCallback;
-void SetFrameCopySprite_021ff414(GraphicsObjectMenu *, int),
-    SetObjectCapacitySprite_021ff348(GraphicsObjectMenu *, int),
+void SetFrameCopySprite(GraphicsObjectMenu *, int),
+    SetObjectCapacitySprite(GraphicsObjectMenu *, int),
     PlayMotionWithCallback(GraphicsWidgetList *, int, MemberCallbackRecord);
 }
 
@@ -38,7 +38,7 @@ extern "C" void AnimateFrameCreationCost(GraphicsObjectMenu *menu) {
   u8 **game = &gSaveManagerHigh.game;
   if (used > cost)
     used = cost;
-  SetFrameCopySprite_021ff414(menu, cost + GetFreeObjectTileCount(*game) - used);
+  SetFrameCopySprite(menu, cost + GetFreeObjectTileCount(*game) - used);
   if (menu->controlTimer >= (cost + FRAMES_AFTER_COUNT) * 4096) {
     *(MemberCallbackRecord *)&menu->updateCallback = gNoCallback;
     gGraphicsMenuAnimation = menu->animation;
@@ -49,7 +49,7 @@ extern "C" void AnimateFrameCreationCost(GraphicsObjectMenu *menu) {
       cb.encodedThisAdjustment -= 112;
       *(MemberCallbackRecord *)&menu->animationEndCallback = cb;
     }
-    SetObjectCapacitySprite_021ff348(menu, cost + GetFreeObjectTileCount(*game) - used);
+    SetObjectCapacitySprite(menu, cost + GetFreeObjectTileCount(*game) - used);
     SetMotionReverse(&menu->menuButtons[0], 0);
     SetMotionReverse(&menu->menuButtons[6], 0);
     PlayMotionWithCallback(&menu->framePanel, 0, gNoCallback);

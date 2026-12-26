@@ -10,7 +10,7 @@ extern s32 LoadFile(s32, s32);
 extern s32 SetRomDirectory(s32);
 extern s32 FreeHeapLocked(s32);
 extern s32 ClearGame(s32);
-extern s32 GetObjectFrameTiles_02031498(s32, u32, u32, s32);
+extern s32 GetObjectFrameTiles(s32, u32, u32, s32);
 extern s32 gGraphicsPartY, gGraphicsPartHeight, gGraphicsPartX, gGraphicsPartWidth; /* part y, height, x, width (tiles) */
 extern s32 gGraphicsEditFrame; /* frame being edited */
 extern u8 target_02205520[];
@@ -56,7 +56,7 @@ void LoadRecordFramePart(GraphicsEditor *editor, int source, int object, int ani
   ConstructImageBuffer(&image);
   i = (editor->objectSize + 1) * 2; /* object size in tiles */
   InitCanvasSurface(&image, i, i);
-  tiles = (u8 *)GetObjectFrameTiles_02031498((int)editor->loadedRecord, object, animation, frame);
+  tiles = (u8 *)GetObjectFrameTiles((int)editor->loadedRecord, object, animation, frame);
   WritePackedTileRegion(&image, tiles);
   CopyCanvasLayerBuffer(&editor->loadedFrames[0], editor->canvas[gGraphicsEditFrame]);
   CopySurfacePixelRegion(&editor->loadedFrames[0], 0, 0, gGraphicsPartWidth << 3, gGraphicsPartHeight << 3, &image,

@@ -20,7 +20,7 @@ void LoadWinConditionsCornerIcon(MicrogameEditor *);
 void LoadWinGroupCornerIcon(MicrogameEditor *);
 void LoadEditorMenuRowsTilemap(MicrogameEditor *);
 void RefreshWinGroupToolbar(MicrogameEditor *);
-void ShowSlidingEditorControl_02203498(MicrogameEditor *, EditorPanel *, s32 reverse, s32 horizontal);
+void SlideRulePanelIn(MicrogameEditor *, EditorPanel *, s32 reverse, s32 horizontal);
 void SetEditorWideMaps(MicrogameEditor *);
 
 #define EDITED_GAME (*(s32 *)(gSaveManagerHigh + 0xb2c))
@@ -44,7 +44,7 @@ void OpenWinConditionGroupList(MicrogameEditor *editor, s32 reverse) {
     SetControlVisibility(&editor->GROUP_CURSOR, 1);
     button = &editor->ruleButtons[editor->rule];
     PlaceDisplayObject(&editor->GROUP_CURSOR, button->x, button->y);
-    ShowSlidingEditorControl_02203498(editor, &editor->rulePanel, reverse, 1);
+    SlideRulePanelIn(editor, &editor->rulePanel, reverse, 1);
     SetMotionReverse(&editor->TOOLBAR(2), 1);
     SetMotionReverse(&editor->TOOLBAR(3), IsWinConditionGroupUsed(EDITED_GAME, editor->rule));
     SetMotionReverse(&editor->TOOLBAR(4), 0);

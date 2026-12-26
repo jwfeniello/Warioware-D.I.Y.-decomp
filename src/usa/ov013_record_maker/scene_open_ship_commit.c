@@ -19,7 +19,7 @@ extern signed char gShipShowIntro;
 /* The handler of the third menu button after the fade
  * (HOME_HANDLER_OPEN_SCENE_25): calls scene mode 25, keeping this screen
  * on the scene stack. */
-void OpenScene25(RecordHome *home) {
+void OpenRecordDj(RecordHome *home) {
     RequestSceneMode(home->base.manager, RECORD_HOME_SCENE_25);
 }
 
@@ -52,7 +52,7 @@ int GetSpeedScaledValue(void) {
 /* Leaves the screen (HOME_HANDLER_LEAVE): returns to the screen below,
  * resets the record work buffer (InitBlankRecord), clears the busy flag
  * and writes the save if it is dirty. */
-void ExitSceneAndCommitSave_021e19b8(RecordHome *home) {
+void LeaveRecordHome(RecordHome *home) {
     ReturnToPreviousScene(home->base.manager);
     InitBlankRecord(&gSaveWorkBuffer);
     target_0219f010[HOME_SYSTEM_BUSY] = 0;

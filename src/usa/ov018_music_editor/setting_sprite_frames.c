@@ -14,7 +14,7 @@ void SetEntryAnimation(void *, s32, s32, s32);
 
 /* Sets widgets314C[4] to frame `first + 2 * volume`, where volume is the
  * edited track's volume index in the edited pattern. */
-void SetMusicSettingSpriteFrame107(NoteEditor *editor, s32 first) {
+void ShowTrackVolumeFrame(NoteEditor *editor, s32 first) {
     u8 *base;
 
     base = EDIT_PATTERN_BASE();

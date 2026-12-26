@@ -1,7 +1,7 @@
 #include "wwdiy/display.h"
 
 int *CopyPointerVector();                   /* (to, from) */
-void DestroyVectorStorage_02001dd4();
+void FreePointerVectorStorageCopy();
 void ClearPointerVector();
 void SwapPointerVectors();
 
@@ -14,5 +14,5 @@ void RemoveAllDisplayChildren(DisplayContainer *container) {
     ClearPointerVector(&container->children);
     CopyPointerVector(&empty, &container->children);
     SwapPointerVectors(&empty, &container->children);
-    DestroyVectorStorage_02001dd4(&empty);
+    FreePointerVectorStorageCopy(&empty);
 }

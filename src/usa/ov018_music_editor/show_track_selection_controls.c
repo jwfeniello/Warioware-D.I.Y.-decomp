@@ -3,7 +3,7 @@ typedef int s32;
 typedef unsigned char u8;
 #include "wwdiy/music_editor.h"
 
- UpdateNoteSelectionHighlight_021eaf3c();
+ UpdateNoteSelectionHighlight();
 
 /* When a selection exists: marks an edit as pending, clears bit 0
  * of motionFlags of selection panel button widgets314C[10] and sets it on
@@ -16,5 +16,5 @@ void ShowTrackSelectionControls(NoteEditor *editor) {
     editor->widgets314C[10].motionFlags = (u8) (editor->widgets314C[10].motionFlags & ~1);
     editor->widgets314C[11].motionFlags = (u8) ((editor->widgets314C[11].motionFlags & ~1) | 1);
     editor->widgets314C[12].motionFlags = (u8) ((editor->widgets314C[12].motionFlags & ~1) | 1);
-    UpdateNoteSelectionHighlight_021eaf3c(editor);
+    UpdateNoteSelectionHighlight(editor);
 }

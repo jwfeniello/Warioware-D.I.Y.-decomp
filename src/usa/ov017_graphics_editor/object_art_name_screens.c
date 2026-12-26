@@ -26,7 +26,7 @@ void MoveDisplayObjectTo(void *control, int x, int y, int frames, int curve);
 void SetHelpText(void *helpText, const char *text);
 void MapTitleTextToMainBg2(GraphicsObjectMenu *menu);
 void SetUpObjectNameEditor(GraphicsObjectMenu *menu);
-void ShowFramePromptText_021fdc40(GraphicsObjectMenu *menu);
+void ShowArtNamePrompt(GraphicsObjectMenu *menu);
 void target_021fe2b8(GraphicsObjectMenu *menu);
 void UpdateObjectMenuButtons(GraphicsObjectMenu *menu);
 void SetFrameEditorAnimation(GraphicsObjectMenu *menu, int place, int slot);
@@ -57,7 +57,7 @@ void ReturnToObjectNameEditor(GraphicsObjectMenu *menu)
  * the object's name. */
 void ShowArtNameScreen(GraphicsObjectMenu *menu)
 {
-    ShowFramePromptText_021fdc40(menu);
+    ShowArtNamePrompt(menu);
     target_021fe2b8(menu);
     SetFrameEditorAnimation(menu, 1, 0);
     SetSpriteAnimationIndex(menu->previewSpeedIcon.image, SPEED_ICON_NONE);

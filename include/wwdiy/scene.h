@@ -215,7 +215,7 @@ typedef union SceneCallback {
 enum SceneStep {
     SCENE_STEP_UPDATE_BAR = 2,           /* 02037438 UpdateMessageBar */
     SCENE_STEP_PRESS_THIRD = 3,          /* 02036108: three-button window, button 3 */
-    /* 02037180 ClosePromptSingleAlt, a copy of SCENE_STEP_CLOSE_SINGLE;
+    /* 02037180 CloseCancelledPrompt, a copy of SCENE_STEP_CLOSE_SINGLE;
      * CancelPromptWindow (0x020387d4) starts it
      * (MENU_SCENE_STEP_CLOSE_SINGLE_ALT in wwdiy/menu_ui.h). */
     SCENE_STEP_CLOSE_SINGLE_ALT = 7,

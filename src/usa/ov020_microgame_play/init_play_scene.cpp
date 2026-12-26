@@ -149,7 +149,7 @@ static inline void SetEngine(PlayWidget *widget, short engine) {
 }
 
 /* ov020 0x021DF314: the init of the play scene (vtable slot of
- * Thunk_StartPlayScene_021e4da0). Frees what an earlier run left, loads the
+ * Thunk_StartPlayScene). Frees what an earlier run left, loads the
  * graphics of the frame, the stage picture of the mode (gPlayMode,
  * gPlayRoundRule) and the widgets, sets up the runtime and its display and
  * attaches the widget lists. In the set modes it then prepares the opening:

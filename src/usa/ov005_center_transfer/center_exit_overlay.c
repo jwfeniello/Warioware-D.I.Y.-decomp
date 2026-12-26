@@ -2,7 +2,7 @@
 /* The questions the scene factory asks ov005 (CreateScene,
  * UnloadSceneOverlays), CCenter's exit slot and a text helper. */
 
- DoNothing_02027bb4();
+ UnusedTransferHook();
  ReleaseScreenTilemaps();
  FreeCenterScreen();
 extern int gMessageBank;
@@ -33,7 +33,7 @@ void LeaveCenterNetworkIdle(void) {
         return;
     }
     ReleaseScreenTilemaps();
-    DoNothing_02027bb4();
+    UnusedTransferHook();
     gLid[5] |= 0x80;
 }
 

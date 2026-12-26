@@ -7,7 +7,7 @@ extern void *DestructImageBuffer();
 extern void *DestructTilemap();
 extern void FreeHeapLocked();
 extern void __cxa_vec_cleanup();
-extern void OperatorDelete_02002878(void *);
+extern void OperatorDelete(void *);
 #define FREE_FILE(file) \
     if ((file) != 0) { \
         FreeHeapLocked(file); \
@@ -45,6 +45,6 @@ TvStage *DeletingDestructTvStage(TvStage *stage)
     __cxa_vec_cleanup(stage->openMain, TV_OPEN_MAIN_FRAMES, sizeof(BgLayer), DestructTilemap);
     DestructImageBuffer(&stage->blankTile);
     DestructMicrogameRuntimeSceneBase(stage, gTvStageConstructionTables);
-    OperatorDelete_02002878(stage);
+    OperatorDelete(stage);
     return stage;
 }

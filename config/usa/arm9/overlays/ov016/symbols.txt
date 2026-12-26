@@ -3,8 +3,8 @@ DestructShipScreen kind:function(arm,size=0x28c) addr:0x021de828
 DeleteShipScreen kind:function(arm,size=0x294) addr:0x021deab4
 StartShipScreen kind:function(arm,size=0x184) addr:0x021ded48
 UpdateShipScreen kind:function(arm,size=0xa0) addr:0x021deecc
-DrawSceneControls_021def6c kind:function(arm,size=0x14) addr:0x021def6c
-CallReleaseSceneResources_ov016 kind:function(arm,size=0xc) addr:0x021def80
+DrawShipScreenControls kind:function(arm,size=0x14) addr:0x021def6c
+CallReleaseShipScreenResources kind:function(arm,size=0xc) addr:0x021def80
 ResumeShipScreen kind:function(arm,size=0x94) addr:0x021def8c
 SetUpShipScreen kind:function(arm,size=0x1320) addr:0x021df020
 ReleaseShipScreenResources kind:function(arm,size=0x124) addr:0x021e0340
@@ -80,12 +80,12 @@ FinishShipZoom kind:function(arm,size=0x58) addr:0x021e3fdc
 ApplyShipZoom kind:function(arm,size=0x30) addr:0x021e4034
 SetShipPageWindow kind:function(arm,size=0xc8) addr:0x021e4064
 Thunk_DeleteShipScreen kind:function(arm,size=0x10) addr:0x021e412c
-Thunk_DrawSceneControls_021e413c kind:function(arm,size=0x10) addr:0x021e413c
+Thunk_DrawShipScreenControls kind:function(arm,size=0x10) addr:0x021e413c
 Thunk_UpdateShipScreen kind:function(arm,size=0x10) addr:0x021e414c
 Thunk_StartShipScreen kind:function(arm,size=0x10) addr:0x021e415c
 Thunk_DestructShipScreen kind:function(arm,size=0x10) addr:0x021e416c
-Thunk_DestructOverlay16SceneDeleting_021e417c kind:function(arm,size=0x10) addr:0x021e417c
-Thunk_DestructOverlay16Scene_021e418c kind:function(arm,size=0x10) addr:0x021e418c
+ControlThunk_DeleteShipScreen kind:function(arm,size=0x10) addr:0x021e417c
+ControlThunk_DestructShipScreen kind:function(arm,size=0x10) addr:0x021e418c
 gShipFiles kind:data(any) addr:0x021e419c
 OpenShipPackagePage_data_021e41a0 kind:data(any) addr:0x021e41a0
 SetUpShipScreen_data_021e41a6 kind:data(any) addr:0x021e41a6

@@ -34,8 +34,8 @@ int DrawSpeedButtonLabels(void *);
 int DrawWinConditionGroupList(void *);
 int LoadEditorModePanelTilemapA(void *);
 int LoadEditorFrameTilemap(void *);
-int LoadEditorOptionTilemap_021f80f8(void *);
-int LoadEditorRegionTilemap_021f81ac(void *, int);
+int LoadEditorOptionTilemap(void *);
+int LoadEditorRegionTilemap(void *, int);
 int RestoreEditorBackgroundLayers(void *);
 int LoadEditorRegionModeTilemap(void *);
 int LoadEditorMenuRowsTilemap(void *);
@@ -236,7 +236,7 @@ extern "C" void RestoreEditorModeControls(MicrogameEditor *editor) {
       } else {
         enableFocus = 0;
       }
-      LoadEditorRegionTilemap_021f81ac(editor, enableFocus);
+      LoadEditorRegionTilemap(editor, enableFocus);
       return;
     /* Areas. */
     case EDITOR_START_AREA:
@@ -246,7 +246,7 @@ extern "C" void RestoreEditorModeControls(MicrogameEditor *editor) {
       ((EditorFlags *)&editor->controls2AC8[9].inputFlags)->enabled = editor->motionPreview;
       SetControlVisibility(&editor->areaPanel, 1);
       QueueTileLayerUpload(editor->tileGraphics[0]);
-      LoadEditorRegionTilemap_021f81ac(editor, 1);
+      LoadEditorRegionTilemap(editor, 1);
       DrawEditorRegionPreviewBox(editor);
       UpdateRegionPopupButtons(editor);
       return;
@@ -274,7 +274,7 @@ extern "C" void RestoreEditorModeControls(MicrogameEditor *editor) {
     case EDITOR_ART_ACTION_PLAYBACK:
       SetControlVisibility(&editor->artPlaybackPanel, 1);
       DrawArtPlaybackLabels(editor);
-      LoadEditorOptionTilemap_021f80f8(editor);
+      LoadEditorOptionTilemap(editor);
       return;
     /* Direction. */
     case EDITOR_GO_DIRECTION:

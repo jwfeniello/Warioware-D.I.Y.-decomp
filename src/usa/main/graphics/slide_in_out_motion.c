@@ -24,7 +24,7 @@ void SetSlideInFromTop(DisplayObject *object, int distance) {
 }
 
 /* a != b for two reverse iterators over a container's children. */
-unsigned int IteratorNotEqual_0200ffa0(DisplayReverseIterator *a, DisplayReverseIterator *b) {
+unsigned int DisplayIteratorsDiffer(DisplayReverseIterator *a, DisplayReverseIterator *b) {
     if (a->current != b->current) {
         return 1;
     }

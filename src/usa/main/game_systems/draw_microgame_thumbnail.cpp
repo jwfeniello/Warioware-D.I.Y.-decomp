@@ -15,7 +15,7 @@ int GetTiledPixel4bpp(const u8 *, int x, int y, int widthTiles);
 int CountActiveMicrogameObjects(u8 *game);
 int GetObjectInOrder(u8 *game, int order);
 int GetObjectSize(u8 *game, int object);
-u8 *GetObjectFrameTiles_020314c0(u8 *game, int object, int art, int frame);
+u8 *GetObjectFrameTilesCopy(u8 *game, int object, int art, int frame);
 }
 
 #pragma always_inline on
@@ -49,7 +49,7 @@ extern "C" void DrawMicrogameThumbnail(MicrogameRuntime *runtime, CanvasSurface 
             int object = GetObjectInOrder(game, i);
             int size = MICROGAME_ART_SIZE(GetObjectSize(game, object));
             MicrogameObject *live = &runtime->objects[object];
-            u8 *tiles = GetObjectFrameTiles_020314c0(game, object, live->art, 0);
+            u8 *tiles = GetObjectFrameTilesCopy(game, object, live->art, 0);
             int columns = size / scale, rows = size / scale;
             int artX = live->x / 4096 - size / 2;
             int artY = live->y / 4096 - size / 2;

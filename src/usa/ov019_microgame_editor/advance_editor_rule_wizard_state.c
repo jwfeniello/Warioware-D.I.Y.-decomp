@@ -23,11 +23,11 @@ void SetControlVisibility(void *, s32);
 void PlaceDisplayObject(EditorPanel *, s16, s16);
 void NNS_SndPlayerSetVolume(u32 *, s8);
 void SetEditorPanelInputDisabled(MicrogameEditor *, s32);
-void LoadEditorPanelTiles1400(MicrogameEditor *);
+void ShowEditorSlotIcon8(MicrogameEditor *);
 void ShowConditionKindIcon(MicrogameEditor *);
 void ShowActionKindIcon(MicrogameEditor *);
 void DrawMoveModeIconSprite(MicrogameEditor *);
-void LoadEditorPanelTiles3700(MicrogameEditor *);
+void ShowEditorSlotIcon22(MicrogameEditor *);
 void LoadEditorRecordControls(MicrogameEditor *, s32);
 void LoadEditorChoiceGrid(MicrogameEditor *, s32);
 void OpenEditorRowChoice(MicrogameEditor *, s32);
@@ -123,7 +123,7 @@ void AdvanceEditorRuleWizardState(MicrogameEditor *editor, EditorPanel *panel) {
         editor->state.next = EDITOR_START_PLACE_KIND;
         AdvanceStepSequence(&editor->state, 0);
         OpenEditorRowChoice(editor, 0);
-        LoadEditorPanelTiles3700(editor);
+        ShowEditorSlotIcon22(editor);
         return;
     case EDITOR_START_PLACE_KIND:
         placement = ClampRuleValue(ReadRuleBits((editor->actionIndex * 0xC) + (s32) editor->editingRule.actions, 4, 3), 0U, 1U);
@@ -312,7 +312,7 @@ void AdvanceEditorRuleWizardState(MicrogameEditor *editor, EditorPanel *panel) {
         JumpMotionToEnd(editor->controlsEDB0[2].animation);
         JumpMotionToEnd(editor->controlsEDB0[1].animation);
         JumpMotionToEnd(editor->controlsEDB0[0].animation);
-        LoadEditorPanelTiles1400(editor);
+        ShowEditorSlotIcon8(editor);
         if (IsSaveFlag2ClearOrEditLocked() == 0) {
             return;
         }

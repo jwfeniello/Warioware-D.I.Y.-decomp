@@ -14,7 +14,7 @@ extern "C" {
 void MemClear(char *, int);
 U GetPointerVectorCapacity(DisplayChildVector *, U);
 DisplayObject **AllocPointerArrayOrPanic(U *, U, int);
-void InitVectorNode_02001e58(GrowBuffer *), SwapVectorSizes(U *, U *),
+void ReleasePointerVector(GrowBuffer *), SwapVectorSizes(U *, U *),
     SwapVectorData(DisplayObject ***, DisplayObject ***), printf(char *),
     abort(), memset(void *, int, U),
     memcpy(void *, void *, U);
@@ -73,7 +73,7 @@ AddDisplayChild(DisplayContainer *container, DisplayObject *volatile child, ...)
     SwapVectorSizes(&v.capacity, &grow.cap);
     SwapVectorData(&v.data, &grow.data);
     SwapVectorSizes(&v.size, &grow.size);
-    InitVectorNode_02001e58(&grow);
+    ReleasePointerVector(&grow);
   }
   child->parent = container;
 }

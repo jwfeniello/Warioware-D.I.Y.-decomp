@@ -3,7 +3,7 @@ typedef unsigned char u8;
 
 extern "C" {
 extern int gGraphicsEditTarget;       /* enum GraphicsEditTarget */
-void ApplyGraphicsSelection(GraphicsEditor *), FinishGraphicsToolStep_021f4ea4(GraphicsEditor *),
+void ApplyGraphicsSelection(GraphicsEditor *), FinishGraphicsToolStep(GraphicsEditor *),
     BuildRotatedStampImage(GraphicsEditor *, int), SetEntryAnimation(GraphicsWidget *, int, int),
     PlaySoundEffect(GraphicsSound *, int);
 }
@@ -26,7 +26,7 @@ void PlaceStampMark(GraphicsEditor *);
  * rebuilds the stamp image for both engines' sprites. */
 extern "C" void SelectGraphicsStampCategory(GraphicsEditor *editor) {
   ApplyGraphicsSelection(editor);
-  FinishGraphicsToolStep_021f4ea4(editor);
+  FinishGraphicsToolStep(editor);
   editor->toolStep = 0;
   if (gGraphicsEditTarget == GRAPHICS_EDIT_COMIC_PANEL || gGraphicsEditTarget == GRAPHICS_EDIT_COMIC_PANEL_PART)
     SetDefaultMessageBarText(

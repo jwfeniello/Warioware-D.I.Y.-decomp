@@ -10,7 +10,7 @@ extern int gEditLock, gPlayTempo, gPlayMaxLives, gPlayGame,
     gPlayHighScores, gPlayHighScoreCount, gPlaySet, gPlayRoundRule,
     gPlayList, gPlayListLength, gPlayMode;
 CreationHeader *GetReceiveBuffer(CenterScene *, int kind, int *);
-void DoNothing_02027bb4(), RequestSceneMode(void *manager, int mode);
+void UnusedTransferHook(), RequestSceneMode(void *manager, int mode);
 }
 #define EDIT_LOCK_CENTER 5
 #define PLAY_MODE_CENTER 7             /* play one game of the Center once */
@@ -25,7 +25,7 @@ extern "C" void TryProduct(CenterScene *scene, int kind) {
   gLid[5] = gLid[5] | 0x80;
   switch (kind) {
   case SAVE_KIND_GAME:
-    DoNothing_02027bb4();
+    UnusedTransferHook();
     RequestSceneMode(scene->base.manager, SCENE_MODE_PLAY);
     gPlayMaxLives = 0;
     gPlayGame = 0;

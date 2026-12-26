@@ -44,7 +44,7 @@ void target_01ffd420(u8 *, int, int),
 }
 #define IsObjectDefined IsObjectSlotUsed          // (game, object)
 #define RuleHasActions IsObjectRuleSlotUsed           // (game, object, rule)
-#define RandomRange RandomRangeInclusive_01ff80b4              // (random, low, high), inclusive
+#define RandomRange RandomRangeInclusiveCopy              // (random, low, high), inclusive
 #define UpdateAttachedObjectPositions target_01ffd420
 #define PlaceMicrogameObjectInRegion target_01ffd5a8
 

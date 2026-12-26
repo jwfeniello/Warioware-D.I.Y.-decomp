@@ -9,10 +9,10 @@ extern MemberCallbackRecord gObjectMenuCallbacks[], gNoCallback;
 void PlayMotionWithCallback(void *, int, MemberCallbackRecord);
 }
 
-#define CALLBACK_CLOSE_NAME_EDITOR 42 /* OpenObjectAnimationSelector_021fbcb0 */
+#define CALLBACK_CLOSE_NAME_EDITOR 42 /* OpenObjectAnimationSelector */
 
 /* Cancel callback of the animation name editor (table entry 44): closes
- * the editor, whose animation ends in OpenObjectAnimationSelector_021fbcb0,
+ * the editor, whose animation ends in OpenObjectAnimationSelector,
  * turns off its buttons[0] and clears controlC84's callback. */
 extern "C" void CancelAnimationName(GraphicsObjectMenu *menu) {
   StartMotionDelay(&menu->nameEditor, 8);

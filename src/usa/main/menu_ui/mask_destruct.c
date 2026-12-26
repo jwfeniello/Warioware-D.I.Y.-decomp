@@ -27,6 +27,6 @@ MenuMask *DeleteMask(MenuMask *mask) {
     gMenuDisplayWindows.transfer259 = 1;
     DestructSoundPlayer(mask->sound);
     DestructMotion(mask->motion);
-    OperatorDelete_02002878(mask);
+    OperatorDelete(mask);
     return mask;
 }

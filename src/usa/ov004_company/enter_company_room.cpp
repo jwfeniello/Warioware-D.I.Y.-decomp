@@ -32,7 +32,7 @@ struct ImageTransform {
 
 /* The entries of gCompanyCallbacks that the rooms install. */
 enum RoomCallback {
-  ROOM_CB_SCROLL_WIDGET_4 = 1,       /* SetBgScrollFromControlPosAlt */
+  ROOM_CB_SCROLL_WIDGET_4 = 1,       /* ScrollMainBg2ToControl */
   ROOM_CB_STEPS_UP = 3,              /* PressListUpArrow */
   ROOM_CB_SCROLL_WIDGET_3 = 6,       /* SetBgScrollFromControlPos */
   ROOM_CB_PROBLEM_BOARD = 11,        /* UpdateDojoBoard */

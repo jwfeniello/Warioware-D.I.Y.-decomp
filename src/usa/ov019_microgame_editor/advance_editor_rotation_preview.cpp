@@ -76,7 +76,7 @@ extern "C" void AdvanceEditorRotationPreview(MicrogameEditor *editor) {
             0U, 7U));
         break;
       case DIRECTION_RANDOM:
-        editor->angle = DIRECTION_ANGLE(RandomRangeInclusive_01ff80b4(gRandom, 0, 7));
+        editor->angle = DIRECTION_ANGLE(RandomRangeInclusiveCopy(gRandom, 0, 7));
         break;
       }
       break;

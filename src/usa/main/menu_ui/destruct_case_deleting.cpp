@@ -49,6 +49,6 @@ extern "C" CreationCase *DestructCaseDeleting(CreationCase *box)
   DestructImageBuffer(&box->titleImage);
   DestructPalette(&box->palette);
   DestructDisplayContainerBase(box);
-  OperatorDelete_02002878(box);
+  OperatorDelete(box);
   return box;
 }

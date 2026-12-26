@@ -9,7 +9,7 @@ extern "C" {
 void ClampCanvasScrollAndUpdateArrows(GraphicsEditor *editor);
 void ClampInt_021f17f0(s32 *value, s32 low, s32 high);
 void DrawSelectionFrame(GraphicsEditor *editor);
-void DrawGraphicsEditorBrushPanel_021f33b0(GraphicsEditor *editor);
+void DrawGraphicsEditorBrushPanel(GraphicsEditor *editor);
 
 extern u8 gScreens[]; /* screen settings (ScreenSettings in wwdiy/microgame_play.h) */
 }
@@ -74,7 +74,7 @@ extern "C" void UpdateCanvasZoom(GraphicsEditor *editor)
         if (editor->zoomScale == (editor->zoom << 12)) {
             s32 width, height;
             editor->brushPanelShown = editor->brushPanelSetting;
-            DrawGraphicsEditorBrushPanel_021f33b0(editor);
+            DrawGraphicsEditorBrushPanel(editor);
             width = editor->zoom * editor->imageWidth;
             height = editor->zoom * editor->imageHeight;
             if (width > editor->viewMaxWidth)

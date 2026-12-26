@@ -8,7 +8,7 @@ extern u8 target_021a0b0c[];   /* second main-screen tile layer */
 u32 ReadRuleBits(void *, s32, s32);
 u32 ClampRuleValue(u32, u32, u32);
 void FillTilemapSequence(void *, u32, s32, u16, u32, u32);
-void DrawSceneMessage_021f884c(MicrogameEditor *, s32, s32);
+void DrawSceneMessage(MicrogameEditor *, s32, s32);
 
 /* First message of each list of option captions. */
 #define MESSAGE_CAPTIONS 0x150000
@@ -29,28 +29,28 @@ void DrawEditorOptionCaption(MicrogameEditor *editor, s32 shownOptions) {
     eightOptions = shownOptions == 8;
     switch (state) {
     case EDITOR_PICK_CONDITION:
-        DrawSceneMessage_021f884c(editor, editor->pickedOption + MESSAGE_CAPTIONS + 0xCA, eightOptions);
+        DrawSceneMessage(editor, editor->pickedOption + MESSAGE_CAPTIONS + 0xCA, eightOptions);
         break;
     case EDITOR_OUTCOME_TEST:
-        DrawSceneMessage_021f884c(editor, editor->pickedOption + MESSAGE_CAPTIONS + 0xBA, eightOptions);
+        DrawSceneMessage(editor, editor->pickedOption + MESSAGE_CAPTIONS + 0xBA, eightOptions);
         break;
     case EDITOR_PICK_ACTION:
-        DrawSceneMessage_021f884c(editor, editor->pickedOption + MESSAGE_CAPTIONS + 0xAC, eightOptions);
+        DrawSceneMessage(editor, editor->pickedOption + MESSAGE_CAPTIONS + 0xAC, eightOptions);
         break;
     case EDITOR_TRAVEL_TYPE:
-        DrawSceneMessage_021f884c(editor, editor->pickedOption + MESSAGE_CAPTIONS + 0x54, eightOptions);
+        DrawSceneMessage(editor, editor->pickedOption + MESSAGE_CAPTIONS + 0x54, eightOptions);
         break;
     case EDITOR_ROAM_STYLE:
-        DrawSceneMessage_021f884c(editor, editor->pickedOption + MESSAGE_CAPTIONS + 0x5C, eightOptions);
+        DrawSceneMessage(editor, editor->pickedOption + MESSAGE_CAPTIONS + 0x5C, eightOptions);
         break;
     case EDITOR_SOUND_CATEGORY:
-        DrawSceneMessage_021f884c(editor, editor->pickedOption + MESSAGE_CAPTIONS + 0x62, eightOptions);
+        DrawSceneMessage(editor, editor->pickedOption + MESSAGE_CAPTIONS + 0x62, eightOptions);
         break;
     case EDITOR_SOUND:
-        DrawSceneMessage_021f884c(editor, editor->pickedOption + ((ClampRuleValue(ReadRuleBits(&editor->editingRule.actions[editor->actionIndex], 4, 8), 0, 7) * 8) + MESSAGE_CAPTIONS + 0x6A), eightOptions);
+        DrawSceneMessage(editor, editor->pickedOption + ((ClampRuleValue(ReadRuleBits(&editor->editingRule.actions[editor->actionIndex], 4, 8), 0, 7) * 8) + MESSAGE_CAPTIONS + 0x6A), eightOptions);
         break;
     case EDITOR_STAGE_EFFECT:
-        DrawSceneMessage_021f884c(editor, editor->pickedOption + MESSAGE_CAPTIONS + 0x41, eightOptions);
+        DrawSceneMessage(editor, editor->pickedOption + MESSAGE_CAPTIONS + 0x41, eightOptions);
         break;
     }
     if (eightOptions != 0) {

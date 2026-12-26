@@ -8,7 +8,7 @@ typedef unsigned char u8;
  SetEntryAnimation();
  StartSceneBase();
  InitNoteEditorScene();
- ReleaseSoundEditorResources_021e47a4();
+ ReleaseSoundEditorResources();
 extern s32 target_021a2be4; /* pattern to copy a track from, or -1 */
 
 /* Clamps *value to the range min..max. */
@@ -36,9 +36,9 @@ void ResetMusicSceneGlobalsAndInit(NoteEditor *editor) {
     InitNoteEditorScene(editor);
 }
 
-/* Wrapper for ReleaseSoundEditorResources_021e47a4. */
-void CallReleaseSoundEditorResources_021e47a4(void) {
-    ReleaseSoundEditorResources_021e47a4();
+/* Wrapper for ReleaseSoundEditorResources. */
+void CallReleaseSoundEditorResources(void) {
+    ReleaseSoundEditorResources();
 }
 
 /* Resets the entry animation of the first widget at 0x314C. */

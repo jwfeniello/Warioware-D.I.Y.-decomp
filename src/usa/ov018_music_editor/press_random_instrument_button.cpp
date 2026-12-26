@@ -6,7 +6,7 @@ extern u8 gTypeInfoCDisplayObject[], gTypeInfoCSprite[], gRandom[];
 extern MusicCallback gNoteEditorCallbacks[]; /* member-function table */
 void *__dynamic_cast(void *, void *from, void *to, int);
 void SetEntryAnimation(void *, int state, int offset);
-unsigned RandomRangeInclusive_01ff8090(u8 *, int, int);
+unsigned RandomRangeInclusive(u8 *, int, int);
 void SetControlVisibility(void *, int);
 void ClearMotion(u8 *motion);
 /* Keyframes of a motion: offset (x, y) and animation at `time` frames, -1 for
@@ -50,7 +50,7 @@ extern "C" void PressRandomInstrumentButton(MusicInstrumentPicker *picker, void 
         picker->base.flags |= 0x80;
         int chosen;
         do {
-            chosen = picker->instrument8275 = RandomRangeInclusive_01ff8090(gRandom, 0, 47);
+            chosen = picker->instrument8275 = RandomRangeInclusive(gRandom, 0, 47);
         } while (chosen % 8 == InstrumentOf(ShownPattern(picker), picker->track) % 8 ||
                  (unsigned)chosen >> 3 == (unsigned)InstrumentOf(ShownPattern(picker), picker->track) >> 3);
         {
@@ -93,7 +93,7 @@ extern "C" void PressRandomInstrumentButton(MusicInstrumentPicker *picker, void 
         picker->base.flags |= 0x80;
         int chosen;
         do {
-            chosen = picker->instrument8275 = RandomRangeInclusive_01ff8090(gRandom, 0, 7);
+            chosen = picker->instrument8275 = RandomRangeInclusive(gRandom, 0, 7);
         } while (chosen == InstrumentOf(ShownPattern(picker), picker->track));
         MusicWidget *hand;
         short y, x;

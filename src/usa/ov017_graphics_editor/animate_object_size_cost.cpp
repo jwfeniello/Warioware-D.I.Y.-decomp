@@ -7,13 +7,13 @@ typedef unsigned char u8;
 
 extern "C" {
 extern GraphicsAppState gSaveManagerHigh;
-extern u8 gBgLayers[]; /* the tilemap DrawNumberAlt writes into */
+extern u8 gBgLayers[]; /* the tilemap DrawTwoRowNumber writes into */
 /* The object screen's callback table and the empty callback. */
 extern MemberCallbackRecord gObjectMenuCallbacks[], gNoCallback;
 /* (n + 1) squared: the 16x16 cells of one frame of an object of size n. */
 int GetArtBlocksPerFrame(int);
 int GetFreeObjectTileCount(u8 *);
-void DrawNumberAlt(u8 *, int, int, int, int, int),
+void DrawTwoRowNumber(u8 *, int, int, int, int, int),
     PlayMotionWithCallback(void *, int, MemberCallbackRecord);
 }
 
@@ -36,7 +36,7 @@ extern "C" void AnimateObjectSizeCost(GraphicsObjectMenu *menu) {
   if (frame > cost)
     frame = cost;
   int balance = cost + GetFreeObjectTileCount(gSaveManagerHigh.game) - frame;
-  DrawNumberAlt(gBgLayers, 23, 6, balance, 3, 15);
+  DrawTwoRowNumber(gBgLayers, 23, 6, balance, 3, 15);
   if (menu->controlTimer >= (cost + COST_END_DELAY) * 4096) {
     *(MemberCallbackRecord *)&menu->updateCallback = gNoCallback;
     gGraphicsMenuAnimation = 0;

@@ -7,7 +7,7 @@ typedef int s32;
 /* Shows or hides the slot widgets of columns 2-9 of both rows of 12: the
  * widgets indexed by slot (2-9, 14-21) and the slot bars (widgets[25 + slot]),
  * probably to make room for a panel. */
-void SetSoundEditorPanelVisibilityWide_021f7428(ArrangementScene *scene, s32 visible) {
+void SetSoundEditorPanelVisibilityWide(ArrangementScene *scene, s32 visible) {
     s32 bar2;
     s32 cell;
     s32 cell2;
@@ -36,7 +36,7 @@ void SetSoundEditorPanelVisibilityWide_021f7428(ArrangementScene *scene, s32 vis
 }
 
 /* The same for columns 3-8. */
-void SetSoundEditorPanelVisibilityNarrow_021f74d8(ArrangementScene *scene, s32 visible) {
+void SetSoundEditorPanelVisibilityNarrow(ArrangementScene *scene, s32 visible) {
     s32 bar2;
     s32 cell;
     s32 cell2;

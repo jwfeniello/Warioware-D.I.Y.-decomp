@@ -5,7 +5,7 @@ extern u8 gBgLayers[];
 extern int gMakerArtItem;
 u16 GetFreeObjectTileCount(u8 *), CountObjectArtBlocks(u8 *, int);
 void PlaySoundEffect(u8 *, int), CopyTilemap(u8 *, int, int, u8 *),
-    DrawNumberAlt(u8 *, int, int, int, int, int),
+    DrawTwoRowNumber(u8 *, int, int, int, int, int),
     DrawNumber(u8 *, int, int, int, int, int), ShowArtCapacityDigits(u8 *, int),
     DeleteObjectArt(u8 *, int), DrawMakerObjectIcons(u8 *), RefreshMakerArtButtons(u8 *),
     LayoutMakerAnimationPreviews(u8 *, int, int), SetMotionReverse(u8 *, int);
@@ -26,7 +26,7 @@ extern "C" int StepMakerObjectDelete(u8 *scene,
     amount = needed;
   u8 *layer = (gBgLayers + 20);
   CopyTilemap(layer, 3, 5, scene + 0x2820);
-  DrawNumberAlt(layer, 9, 7, available + amount, 3, 15);
+  DrawTwoRowNumber(layer, 9, 7, available + amount, 3, 15);
   DrawNumber(layer, 17, 7, needed - amount, 3, 15);
   DrawNumber(layer, 25, 7, available + needed, 3, 15);
   ShowArtCapacityDigits(scene, available + amount);

@@ -13,9 +13,9 @@ struct SceneBase { char reserved[0x38]; };
 struct Scene : SceneBase, Control {
   int state;
   void ActivateGraphicsSelectionButton();
-  void ActivateGraphicsTool_021e9d64();
-  void ActivateGraphicsTool_021e9e80();
-  void ActivateGraphicsTool_021e9f88();
+  void PressWhirlClear();
+  void PressDisplacementClear();
+  void PressBurstClear();
   void AnimateGraphicsFrameCreation();
   void AnimateGraphicsFrameDeletion();
   void ApplyCanvasBrushEllipseStep();
@@ -41,14 +41,14 @@ struct Scene : SceneBase, Control {
   void CancelFontStylePrompt();
   void CancelGraphicsSubTool();
   void ClearCanvasSweepRow();
-  void ClearFieldAndResetCastSprite_021ea254();
-  void ClearFieldAndResetCastSprite_021ea334();
-  void ClearFieldAndResetCastSprite_021ea418();
-  void ClearFieldAndResetCastSprite_021ea4f8();
+  void StopCanvasScrollYNegative();
+  void StopCanvasScrollYPositive();
+  void StopCanvasScrollXNegative();
+  void StopCanvasScrollXPositive();
   void ClearGraphicsCanvas();
   void CloseFramePicker();
   void CommitGraphicsEditorLayer();
-  void ConfigureSelectionPrompt_021eae30();
+  void PressCelImportButton();
   void ConfirmOrientation();
   void CycleGraphicsSubModeButton();
   void DrawGraphicsEditorHintText();
@@ -63,23 +63,23 @@ struct Scene : SceneBase, Control {
   void FinishFontColorPrompt();
   void FinishFontStylePrompt();
   void HandleGraphicsToolOptionButton();
-  void HideControlAndSetEntryAnimation_021eecfc();
+  void FinishGraphicsToolChange();
   void InitEditorControlAnimAndPosition();
   void MoveCanvasSweepWidgets();
   void NextToolListPage();
   void OnGraphicsCanvasTouchDown();
   void OnGraphicsCanvasTouchDrag();
   void OnGraphicsCanvasTouchUp();
-  void OnGraphicsMode9OptionSelected();
+  void PressGraphicsTool9Option();
   void OnGraphicsShapeOptionSelected();
   void OnTextOptionSelected();
   void OpenAnimationSpeedPrompt();
   void OpenCelImportPicker();
-  void OpenEditorObjectGridPanel_021ebf90();
+  void OpenEditorObjectGridPanel();
   void OpenEditorSubPanelForMode();
   void OpenFontSetPrompt();
   void OpenGraphicsEditorModeSubPanel();
-  void OpenGraphicsPrompt_021eac60();
+  void OpenGraphicsPrompt();
   void OpenTextColorPrompt();
   void PasteSelectedGraphicsFrame();
   void PressAddFrameButton();
@@ -93,7 +93,7 @@ struct Scene : SceneBase, Control {
   void RefreshGraphicsEditorState();
   void ReleaseScrollArrow();
   void RenderGraphicsSelectionFrames();
-  void ResetAnimationAndClearSceneFlag_021eec68();
+  void FinishGraphicsButtonMotion();
   void ResetButtonAndStopSound();
   void ResetObjectAndRefreshPanel131c();
   void RestoreGraphicsSelectionButton();
@@ -118,7 +118,7 @@ struct Scene : SceneBase, Control {
   void ShowGraphicsEditorConfirmPrompt();
   void ShowGraphicsEditorMainControls();
   void ShowGraphicsModePrompt();
-  void ShowPrompt_021e7c58();
+  void PressGraphicsPlainButton();
   void StartCanvasScrollXNegative();
   void StartCanvasScrollXPositive();
   void StartCanvasScrollYNegative();
@@ -167,24 +167,24 @@ static const SceneHandler onStartCanvasScrollYNegative = &Scene::StartCanvasScro
 static const SceneHandler onHandleGraphicsToolOptionButton = &Scene::HandleGraphicsToolOptionButton;
 static const SceneHandler onRestoreGraphicsSelectionButton = &Scene::RestoreGraphicsSelectionButton;
 static const SceneHandler onPreviousToolListPage = &Scene::PreviousToolListPage;
-static const SceneHandler onClearFieldAndResetCastSprite_021ea254_2 = &Scene::ClearFieldAndResetCastSprite_021ea254;
+static const SceneHandler onStopCanvasScrollYNegative_2 = &Scene::StopCanvasScrollYNegative;
 static const SceneHandler onStartCanvasScrollYNegative_2 = &Scene::StartCanvasScrollYNegative;
 static const SceneHandler onStartCanvasScrollYPositive_2 = &Scene::StartCanvasScrollYPositive;
-static const SceneHandler onClearFieldAndResetCastSprite_021ea334_2 = &Scene::ClearFieldAndResetCastSprite_021ea334;
-static const SceneHandler onClearFieldAndResetCastSprite_021ea334 = &Scene::ClearFieldAndResetCastSprite_021ea334;
+static const SceneHandler onStopCanvasScrollYPositive_2 = &Scene::StopCanvasScrollYPositive;
+static const SceneHandler onStopCanvasScrollYPositive = &Scene::StopCanvasScrollYPositive;
 static const SceneHandler onStartCanvasScrollYPositive = &Scene::StartCanvasScrollYPositive;
 static const SceneHandler onStartCanvasScrollXNegative_2 = &Scene::StartCanvasScrollXNegative;
-static const SceneHandler onClearFieldAndResetCastSprite_021ea418_2 = &Scene::ClearFieldAndResetCastSprite_021ea418;
-static const SceneHandler onClearFieldAndResetCastSprite_021ea418 = &Scene::ClearFieldAndResetCastSprite_021ea418;
+static const SceneHandler onStopCanvasScrollXNegative_2 = &Scene::StopCanvasScrollXNegative;
+static const SceneHandler onStopCanvasScrollXNegative = &Scene::StopCanvasScrollXNegative;
 static const SceneHandler onStartCanvasScrollXNegative = &Scene::StartCanvasScrollXNegative;
 static const SceneHandler onStartCanvasScrollXPositive_2 = &Scene::StartCanvasScrollXPositive;
-static const SceneHandler onClearFieldAndResetCastSprite_021ea4f8_2 = &Scene::ClearFieldAndResetCastSprite_021ea4f8;
-static const SceneHandler onClearFieldAndResetCastSprite_021ea4f8 = &Scene::ClearFieldAndResetCastSprite_021ea4f8;
+static const SceneHandler onStopCanvasScrollXPositive_2 = &Scene::StopCanvasScrollXPositive;
+static const SceneHandler onStopCanvasScrollXPositive = &Scene::StopCanvasScrollXPositive;
 static const SceneHandler onStartCanvasScrollXPositive = &Scene::StartCanvasScrollXPositive;
 static const SceneHandler onStopSoundForStates = &Scene::StopSoundForStates;
 static const SceneHandler onPressAddFrameButton = &Scene::PressAddFrameButton;
-static const SceneHandler onOpenGraphicsPrompt_021eac60 = &Scene::OpenGraphicsPrompt_021eac60;
-static const SceneHandler onConfigureSelectionPrompt_021eae30 = &Scene::ConfigureSelectionPrompt_021eae30;
+static const SceneHandler onOpenGraphicsPrompt = &Scene::OpenGraphicsPrompt;
+static const SceneHandler onPressCelImportButton = &Scene::PressCelImportButton;
 static const SceneHandler onToggleAnimationPlayback = &Scene::ToggleAnimationPlayback;
 static const SceneHandler onOpenAnimationSpeedPrompt = &Scene::OpenAnimationSpeedPrompt;
 static const SceneHandler onToggleBackgroundLayerButton = &Scene::ToggleBackgroundLayerButton;
@@ -208,7 +208,7 @@ static const SceneHandler onCallResetButtonAndStopSoundB_2 = &Scene::CallResetBu
 static const SceneHandler onCallResetButtonAndStopSoundB = &Scene::CallResetButtonAndStopSoundB;
 static const SceneHandler onStartScrollArrowXPositive = &Scene::StartScrollArrowXPositive;
 static const SceneHandler onEnableGraphicsEditorLayerFlags_5 = &Scene::EnableGraphicsEditorLayerFlags;
-static const SceneHandler onClearFieldAndResetCastSprite_021ea254 = &Scene::ClearFieldAndResetCastSprite_021ea254;
+static const SceneHandler onStopCanvasScrollYNegative = &Scene::StopCanvasScrollYNegative;
 static const SceneHandler onRefreshGraphicsEditorState_5 = &Scene::RefreshGraphicsEditorState;
 static const SceneHandler onPressOrientationFlip = &Scene::PressOrientationFlip;
 static const SceneHandler onPressOrientationRotate = &Scene::PressOrientationRotate;
@@ -218,7 +218,7 @@ static const SceneHandler onSelectGraphicsTextColor_13 = &Scene::SelectGraphicsT
 static const SceneHandler onZoomOutGraphicsCanvas = &Scene::ZoomOutGraphicsCanvas;
 static const SceneHandler onSwapCanvasUndoBuffer_2 = &Scene::SwapCanvasUndoBuffer;
 static const SceneHandler onZoomInGraphicsCanvas = &Scene::ZoomInGraphicsCanvas;
-static const SceneHandler onActivateGraphicsTool_021e9d64 = &Scene::ActivateGraphicsTool_021e9d64;
+static const SceneHandler onPressWhirlClear = &Scene::PressWhirlClear;
 static const SceneHandler onSelectAnimationSpeed_5 = &Scene::SelectAnimationSpeed;
 static const SceneHandler onSelectGraphicsFontSet_6 = &Scene::SelectGraphicsFontSet;
 static const SceneHandler onOpenGraphicsEditorModeSubPanel = &Scene::OpenGraphicsEditorModeSubPanel;
@@ -236,14 +236,14 @@ static const SceneHandler onSelectGraphicsTextColor_11 = &Scene::SelectGraphicsT
 static const SceneHandler onDrawGraphicsEditorHintText = &Scene::DrawGraphicsEditorHintText;
 static const SceneHandler onSelectGraphicsTextColor_10 = &Scene::SelectGraphicsTextColor;
 static const SceneHandler onSelectFramePickerObject_2 = &Scene::SelectFramePickerObject;
-static const SceneHandler onResetAnimationAndClearSceneFlag_021eec68_2 = &Scene::ResetAnimationAndClearSceneFlag_021eec68;
+static const SceneHandler onFinishGraphicsButtonMotion_2 = &Scene::FinishGraphicsButtonMotion;
 static const SceneHandler onSelectAnimationSpeed_4 = &Scene::SelectAnimationSpeed;
 static const SceneHandler onSelectAnimationSpeed_3 = &Scene::SelectAnimationSpeed;
 static const SceneHandler onApplyGraphicsEditorToolMode = &Scene::ApplyGraphicsEditorToolMode;
 static const SceneHandler onCancelFontStylePrompt = &Scene::CancelFontStylePrompt;
 static const SceneHandler onSelectAnimationSpeed_2 = &Scene::SelectAnimationSpeed;
 static const SceneHandler onShowFramePickerFrames_2 = &Scene::ShowFramePickerFrames;
-static const SceneHandler onOpenEditorObjectGridPanel_021ebf90 = &Scene::OpenEditorObjectGridPanel_021ebf90;
+static const SceneHandler onOpenEditorObjectGridPanel = &Scene::OpenEditorObjectGridPanel;
 static const SceneHandler onSelectGraphicsFontSet_3 = &Scene::SelectGraphicsFontSet;
 static const SceneHandler onScaleInFontHintIcon = &Scene::ScaleInFontHintIcon;
 static const SceneHandler onStartCanvasSweepClear = &Scene::StartCanvasSweepClear;
@@ -253,7 +253,7 @@ static const SceneHandler onSetEnabledTrue = &Scene::SetEnabledTrue;
 static const SceneHandler onSwapCanvasUndoBuffer = &Scene::SwapCanvasUndoBuffer;
 static const SceneHandler onOpenEditorSubPanelForMode_3 = &Scene::OpenEditorSubPanelForMode;
 static const SceneHandler onApplyCanvasToolStep_LineFill = &Scene::ApplyCanvasToolStep_LineFill;
-static const SceneHandler onOnGraphicsMode9OptionSelected = &Scene::OnGraphicsMode9OptionSelected;
+static const SceneHandler onPressGraphicsTool9Option = &Scene::PressGraphicsTool9Option;
 static const SceneHandler onSelectGraphicsColor = &Scene::SelectGraphicsColor;
 static const SceneHandler onSelectGraphicsPageItem = &Scene::SelectGraphicsPageItem;
 static const SceneHandler onPreviousToolListPage_2 = &Scene::PreviousToolListPage;
@@ -265,7 +265,7 @@ static const SceneHandler onSelectNextAnimationFrameButton = &Scene::SelectNextA
 static const SceneHandler onSetWidgetAnimationForEditorMode = &Scene::SetWidgetAnimationForEditorMode;
 static const SceneHandler onSelectFramePickerFrame = &Scene::SelectFramePickerFrame;
 static const SceneHandler onDrawPickerAnimationName = &Scene::DrawPickerAnimationName;
-static const SceneHandler onHideControlAndSetEntryAnimation_021eecfc = &Scene::HideControlAndSetEntryAnimation_021eecfc;
+static const SceneHandler onFinishGraphicsToolChange = &Scene::FinishGraphicsToolChange;
 static const SceneHandler onUpdateGraphicsEditorControlVisibility = &Scene::UpdateGraphicsEditorControlVisibility;
 static const SceneHandler onProcessFieldB318 = &Scene::ProcessFieldB318;
 static const SceneHandler onEnableGraphicsEditorLayerFlags_4 = &Scene::EnableGraphicsEditorLayerFlags;
@@ -288,7 +288,7 @@ static const SceneHandler onRefreshGraphicsEditorState_3 = &Scene::RefreshGraphi
 static const SceneHandler onEnableGraphicsEditorLayerFlags_2 = &Scene::EnableGraphicsEditorLayerFlags;
 static const SceneHandler onRefreshGraphicsEditorState_2 = &Scene::RefreshGraphicsEditorState;
 static const SceneHandler onFinishCelImport = &Scene::FinishCelImport;
-static const SceneHandler onResetAnimationAndClearSceneFlag_021eec68 = &Scene::ResetAnimationAndClearSceneFlag_021eec68;
+static const SceneHandler onFinishGraphicsButtonMotion = &Scene::FinishGraphicsButtonMotion;
 static const SceneHandler onEnableGraphicsEditorLayerFlags = &Scene::EnableGraphicsEditorLayerFlags;
 static const SceneHandler onOpenCelImportPicker = &Scene::OpenCelImportPicker;
 static const SceneHandler onSelectGraphicsTextColor_9 = &Scene::SelectGraphicsTextColor;
@@ -306,8 +306,8 @@ static const SceneHandler onOpenEditorSubPanelForMode = &Scene::OpenEditorSubPan
 static const SceneHandler onFinishFontStylePrompt = &Scene::FinishFontStylePrompt;
 static const SceneHandler onCloseFramePicker_2 = &Scene::CloseFramePicker;
 static const SceneHandler onSelectGraphicsFontSet = &Scene::SelectGraphicsFontSet;
-static const SceneHandler onActivateGraphicsTool_021e9e80 = &Scene::ActivateGraphicsTool_021e9e80;
-static const SceneHandler onActivateGraphicsTool_021e9f88 = &Scene::ActivateGraphicsTool_021e9f88;
+static const SceneHandler onPressDisplacementClear = &Scene::PressDisplacementClear;
+static const SceneHandler onPressBurstClear = &Scene::PressBurstClear;
 static const SceneHandler onSelectGraphicsTextColor_8 = &Scene::SelectGraphicsTextColor;
 static const SceneHandler onSelectGraphicsTextColor_7 = &Scene::SelectGraphicsTextColor;
 static const SceneHandler onAnimateGraphicsFrameCreation = &Scene::AnimateGraphicsFrameCreation;
@@ -354,13 +354,13 @@ static const SceneHandler onActivateGraphicsSelectionButton = &Scene::ActivateGr
 static const SceneHandler onToggleGuideButton = &Scene::ToggleGuideButton;
 static const SceneHandler onCycleGraphicsSubModeButton = &Scene::CycleGraphicsSubModeButton;
 static const SceneHandler onMoveCanvasSweepWidgets = &Scene::MoveCanvasSweepWidgets;
-static const SceneHandler onShowPrompt_021e7c58 = &Scene::ShowPrompt_021e7c58;
+static const SceneHandler onPressGraphicsPlainButton = &Scene::PressGraphicsPlainButton;
 #pragma force_active reset
 
 #pragma define_section TABLE_02204184 ".wwdata.02204184" abs32 RW
 #pragma section TABLE_02204184 begin
 extern "C" { const LayoutRecord data_ov017_02204184[] = {
-  {0x10, 16, 177, 10, 10, {191, 0, 0, 0}, -1, 7, 0, static_cast<ControlHandler>(onShowPrompt_021e7c58)},
+  {0x10, 16, 177, 10, 10, {191, 0, 0, 0}, -1, 7, 0, static_cast<ControlHandler>(onPressGraphicsPlainButton)},
   {0x10, 16, 177, 10, 10, {220, 191, 0, 0}, -1, 5, 0, static_cast<ControlHandler>(onShowGraphicsEditorConfirmPrompt)},
   {0x10, 16, 177, 10, 10, {218, 0, 0, 0}, -1, 174, 0, static_cast<ControlHandler>(onCancelGraphicsSubTool)},
   {0x10, 16, 177, 10, 10, {222, 0, 0, 0}, 983147, 175, 0, static_cast<ControlHandler>(onExitGraphicsZoomedEditMode)},
@@ -373,9 +373,9 @@ extern "C" { const LayoutRecord data_ov017_02204184[] = {
   {0x10, 150, 16, 18, 10, {3, 0, 0, 0}, 983142, -1, 0, static_cast<ControlHandler>(onRestoreGraphicsSelectionButton)},
   {0x10, 142, 16, 10, 10, {257, 0, 0, 0}, 983040, 228, 0, static_cast<ControlHandler>(onClearGraphicsCanvas)},
   {0x10, 163, 16, 10, 10, {259, 0, 0, 0}, 983041, 229, 0, static_cast<ControlHandler>(onStartCanvasSweepClear)},
-  {0x10, 184, 16, 10, 10, {261, 0, 0, 0}, 983042, 230, 0, static_cast<ControlHandler>(onActivateGraphicsTool_021e9d64)},
-  {0x10, 205, 16, 10, 10, {263, 0, 0, 0}, 983043, 231, 0, static_cast<ControlHandler>(onActivateGraphicsTool_021e9e80)},
-  {0x10, 226, 16, 10, 10, {265, 0, 0, 0}, 983044, 232, 0, static_cast<ControlHandler>(onActivateGraphicsTool_021e9f88)},
+  {0x10, 184, 16, 10, 10, {261, 0, 0, 0}, 983042, 230, 0, static_cast<ControlHandler>(onPressWhirlClear)},
+  {0x10, 205, 16, 10, 10, {263, 0, 0, 0}, 983043, 231, 0, static_cast<ControlHandler>(onPressDisplacementClear)},
+  {0x10, 226, 16, 10, 10, {265, 0, 0, 0}, 983044, 232, 0, static_cast<ControlHandler>(onPressBurstClear)},
   {0x10, 15, 94, 10, 10, {309, 0, 0, 0}, 983098, -1, 0, static_cast<ControlHandler>(onOpenTextColorPrompt)},
   {0x10, 15, 119, 10, 10, {311, 0, 0, 0}, -1, -1, 0, static_cast<ControlHandler>(onOpenFontSetPrompt)},
   {0x10, 15, 144, 10, 10, {323, 0, 0, 0}, 983099, 102, 0, static_cast<ControlHandler>(onCycleGraphicsSubModeButton)},
@@ -388,10 +388,10 @@ extern "C" { const LayoutRecord data_ov017_02204184[] = {
   {0x10, 240, 152, 10, 10, {211, 0, 0, 0}, 983205, -1, 0, static_cast<ControlHandler>(onHandleGraphicsToolOptionButton)},
   {0x10, 240, 57, 11, 6, {203, 0, 0, 0}, 983208, -1, 0, static_cast<ControlHandler>(onZoomInGraphicsCanvas)},
   {0x10, 240, 91, 11, 6, {207, 0, 0, 0}, 983213, -1, 0, static_cast<ControlHandler>(onZoomOutGraphicsCanvas)},
-  {0x10, 128, 33, 13, 7, {358, 0, 0, 0}, -1, -1, 0, static_cast<ControlHandler>(onStartCanvasScrollYNegative), static_cast<ControlHandler>(onClearFieldAndResetCastSprite_021ea254), static_cast<ControlHandler>(onClearFieldAndResetCastSprite_021ea254_2), static_cast<ControlHandler>(onStartCanvasScrollYNegative_2)},
-  {0x10, 128, 159, 13, 7, {360, 0, 0, 0}, -1, -1, 0, static_cast<ControlHandler>(onStartCanvasScrollYPositive_2), static_cast<ControlHandler>(onClearFieldAndResetCastSprite_021ea334_2), static_cast<ControlHandler>(onClearFieldAndResetCastSprite_021ea334), static_cast<ControlHandler>(onStartCanvasScrollYPositive)},
-  {0x10, 32, 96, 7, 13, {362, 0, 0, 0}, -1, -1, 0, static_cast<ControlHandler>(onStartCanvasScrollXNegative_2), static_cast<ControlHandler>(onClearFieldAndResetCastSprite_021ea418_2), static_cast<ControlHandler>(onClearFieldAndResetCastSprite_021ea418), static_cast<ControlHandler>(onStartCanvasScrollXNegative)},
-  {0x10, 224, 96, 7, 13, {364, 0, 0, 0}, -1, -1, 0, static_cast<ControlHandler>(onStartCanvasScrollXPositive_2), static_cast<ControlHandler>(onClearFieldAndResetCastSprite_021ea4f8_2), static_cast<ControlHandler>(onClearFieldAndResetCastSprite_021ea4f8), static_cast<ControlHandler>(onStartCanvasScrollXPositive)},
+  {0x10, 128, 33, 13, 7, {358, 0, 0, 0}, -1, -1, 0, static_cast<ControlHandler>(onStartCanvasScrollYNegative), static_cast<ControlHandler>(onStopCanvasScrollYNegative), static_cast<ControlHandler>(onStopCanvasScrollYNegative_2), static_cast<ControlHandler>(onStartCanvasScrollYNegative_2)},
+  {0x10, 128, 159, 13, 7, {360, 0, 0, 0}, -1, -1, 0, static_cast<ControlHandler>(onStartCanvasScrollYPositive_2), static_cast<ControlHandler>(onStopCanvasScrollYPositive_2), static_cast<ControlHandler>(onStopCanvasScrollYPositive), static_cast<ControlHandler>(onStartCanvasScrollYPositive)},
+  {0x10, 32, 96, 7, 13, {362, 0, 0, 0}, -1, -1, 0, static_cast<ControlHandler>(onStartCanvasScrollXNegative_2), static_cast<ControlHandler>(onStopCanvasScrollXNegative_2), static_cast<ControlHandler>(onStopCanvasScrollXNegative), static_cast<ControlHandler>(onStartCanvasScrollXNegative)},
+  {0x10, 224, 96, 7, 13, {364, 0, 0, 0}, -1, -1, 0, static_cast<ControlHandler>(onStartCanvasScrollXPositive_2), static_cast<ControlHandler>(onStopCanvasScrollXPositive_2), static_cast<ControlHandler>(onStopCanvasScrollXPositive), static_cast<ControlHandler>(onStartCanvasScrollXPositive)},
 }; }
 #pragma section TABLE_02204184 end
 
@@ -404,8 +404,8 @@ extern "C" { const LayoutRecord data_ov017_02203d04[] = {
   {0x10, 178, 67, 0, 0, {228, 0, 0, 0}, -1, -1, 0},
   {0x10, 196, 67, 0, 0, {224, 0, 0, 0}, -1, -1, 0},
   {0x10, 185, 84, 9, 9, {366, 368, 0, 0}, 983107, -1, 0, static_cast<ControlHandler>(onPressAddFrameButton)},
-  {0x10, 207, 84, 9, 9, {369, 371, 0, 0}, 983115, -1, 0, static_cast<ControlHandler>(onOpenGraphicsPrompt_021eac60)},
-  {0x10, 196, 105, 20, 9, {372, 0, 0, 0}, 983114, -1, 0, static_cast<ControlHandler>(onConfigureSelectionPrompt_021eae30)},
+  {0x10, 207, 84, 9, 9, {369, 371, 0, 0}, 983115, -1, 0, static_cast<ControlHandler>(onOpenGraphicsPrompt)},
+  {0x10, 196, 105, 20, 9, {372, 0, 0, 0}, 983114, -1, 0, static_cast<ControlHandler>(onPressCelImportButton)},
   {0x10, 185, 130, 9, 9, {374, 377, 0, 0}, 983109, 5, 0, static_cast<ControlHandler>(onToggleAnimationPlayback)},
   {0x10, 207, 130, 9, 8, {383, 0, 0, 0}, 983122, -1, 0, static_cast<ControlHandler>(onOpenAnimationSpeedPrompt)},
   {0x10, 185, 152, 9, 9, {379, 381, 0, 0}, 983112, 5, 0, static_cast<ControlHandler>(onToggleBackgroundLayerButton)},

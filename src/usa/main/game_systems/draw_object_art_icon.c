@@ -3,7 +3,7 @@
 void SetCanvasPixel(CanvasSurface *canvas, int x, int y, unsigned char color);
 int IsObjectSlotUsed(u8 *game, int object);
 int GetObjectSize(u8 *game, int object);           /* art size n */
-u8 *GetObjectFrameTiles_02031498(u8 *game, int object, int art, int frame);
+u8 *GetObjectFrameTiles(u8 *game, int object, int art, int frame);
 /* Pixel (x, y) of 4-bit tiles laid out `widthTiles` tiles to a row. */
 u8 GetTiledPixel4bpp(u8 *tiles, int x, int y, int widthTiles);
 
@@ -28,7 +28,7 @@ void DrawObjectArtIcon(u8 *game, CanvasSurface *canvas, int object, int art) {
     if (IsObjectSlotUsed(game, object) == 0) {
         return;
     }
-    tiles = GetObjectFrameTiles_02031498(game, object, art, 0);
+    tiles = GetObjectFrameTiles(game, object, art, 0);
     if (tiles == 0) {
         return;
     }

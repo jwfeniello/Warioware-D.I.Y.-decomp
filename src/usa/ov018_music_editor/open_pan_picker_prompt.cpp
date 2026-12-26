@@ -52,7 +52,7 @@ extern "C" void OpenPanPickerPrompt(NoteEditor *editor,
   ShowPromptPair(editor, &editor->panPickerList, p1, p0, gNoCallback,
                   gNoCallback);
   LoadUpperScoreBackground(editor);
-  SetSoundEditorPanelFlags_021e6f48(editor, 1);
+  SetSoundEditorPanelFlags(editor, 1);
   editor->list43FC.flags &= ~128;
   PlaceDisplayObject(&editor->panPicker[7], OpenPanPickerPrompt_data_0220859a[option * LAYOUT_SHORTS],
                   OpenPanPickerPrompt_data_0220859c[option * LAYOUT_SHORTS]);

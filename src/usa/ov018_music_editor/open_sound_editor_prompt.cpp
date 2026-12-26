@@ -26,7 +26,7 @@ extern "C" void OpenSoundEditorPrompt(NoteEditor *editor) {
     MemberCallbackRecord cb = gNoteEditorCallbacks[78];
     cb.encodedThisAdjustment -= 112;
     ShowPromptSingleA(editor, cb, gNoCallback);
-    SetSoundEditorPanelFlags_021e6f48(editor, 1);
+    SetSoundEditorPanelFlags(editor, 1);
     SetControlVisibility(&editor->widgets44D4[3], 0);
     PlaySoundEffect(&editor->soundEffects, 35);
     MarkNoteEditorEdited(editor);

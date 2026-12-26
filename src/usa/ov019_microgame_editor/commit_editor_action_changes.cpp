@@ -35,7 +35,7 @@ int SetupActionPanelSlide(u8 *, u8 *);
 int SetupScrolledPanelSlideA(u8 *, u8 *);
 int GetEditorToolbarOffset(u8 *);
 int ClearEditorControlsDirtyFlag(u8 *);
-int PositionEditorPanel_0220421c(u8 *, MemberCallbackRecord);
+int SlidePreviewPanelToBottom(u8 *, MemberCallbackRecord);
 u8 *GetEditorModePanel(u8 *);
 }
 /* The editing fields of MicrogameEditor (0x2B730-0x2B835), seen from
@@ -503,33 +503,33 @@ extern "C" void CommitEditorActionChanges(u8 *editor,
   case 0x3D:
   case 0x3E:
   case 0x43:
-    PositionEditorPanel_0220421c(editor, gNoCallback);
+    SlidePreviewPanelToBottom(editor, gNoCallback);
     break;
   case 0x3:
   case 0x3A:
-    PositionEditorPanel_0220421c(editor, gNoCallback);
+    SlidePreviewPanelToBottom(editor, gNoCallback);
     break;
   case 0x5:
-    PositionEditorPanel_0220421c(editor, gNoCallback);
+    SlidePreviewPanelToBottom(editor, gNoCallback);
     break;
   case 0x6:
-    PositionEditorPanel_0220421c(editor, gNoCallback);
+    SlidePreviewPanelToBottom(editor, gNoCallback);
     break;
   case 0xC:
   case 0x3F:
-    PositionEditorPanel_0220421c(editor, gNoCallback);
+    SlidePreviewPanelToBottom(editor, gNoCallback);
     ClearEditorActionHighlights(editor);
     ClearEditorControlsDirtyFlag(editor);
     InvalidateEditorListItems(editor);
     NNS_SndPlayerStopSeq(SCENE->sound29E8, 8);
     break;
   case 0x44:
-    PositionEditorPanel_0220421c(editor, gNoCallback);
+    SlidePreviewPanelToBottom(editor, gNoCallback);
     ClearEditorControlsDirtyFlag(editor);
     InvalidateEditorListItems(editor);
     break;
   case 0x1C:
-    PositionEditorPanel_0220421c(editor, gNoCallback);
+    SlidePreviewPanelToBottom(editor, gNoCallback);
     InvalidateEditorListItems(editor);
     if (ED->newRule == 0) {
       ClearEditorControlsDirtyFlag(editor);
@@ -542,7 +542,7 @@ extern "C" void CommitEditorActionChanges(u8 *editor,
     }
     break;
   case 0xF:
-    PositionEditorPanel_0220421c(editor, gNoCallback);
+    SlidePreviewPanelToBottom(editor, gNoCallback);
     break;
   }
   state3 = ED->state;

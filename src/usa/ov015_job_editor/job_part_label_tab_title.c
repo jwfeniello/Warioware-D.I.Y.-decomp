@@ -13,13 +13,13 @@ extern s32 gJobEditorTab;
 s8 * GetMessageString();
 void SetSpriteAnimationIndex();
 void PlayMotionWithCallback();
-void DrawSpriteText_020375f0();
+void DrawSpriteText();
 
 /* JOB_CB_DRAW_PART_LABEL, the label panel's callback once it has moved in:
  * clears the callback and draws the chosen part's label (EYES, NOSE, ...). */
 void DrawJobPartLabel(JobEditor *editor) {
     PlayMotionWithCallback(&editor->labelPanel, 1, gNoCallback);
-    DrawSpriteText_020375f0(&editor->labelWidgets[1], (s32 *) GetMessageString(&gMessageBank, gJobSelectedPart + ((editor->job * JOB_PARTS) + JOB_MSG_PART_LABELS)));
+    DrawSpriteText(&editor->labelWidgets[1], (s32 *) GetMessageString(&gMessageBank, gJobSelectedPart + ((editor->job * JOB_PARTS) + JOB_MSG_PART_LABELS)));
 }
 
 /* JOB_CB_SHOW_TAB_TITLE, the callback of the tab title sprite after a tab

@@ -32,7 +32,7 @@ void LoadEditorBufferedTilemap(MicrogameEditor *editor, s32 drawGraphic) {
 
 /* Loads sub-screen tilemap GTCEExpl0.NSCR (`alternate` set) or GTCEExpl1.NSCR and fills
  * two tile sequences on the second sub-screen layer. */
-void LoadEditorPromptTilemap_021f7b18(MicrogameEditor *editor, s32 alternate) {
+void LoadEditorPromptTilemap(MicrogameEditor *editor, s32 alternate) {
     SetRomDirectory(&gMicrogameEditorFolder);
     gScreens[SCREEN_SUB].bg3CharBase = 5;
     gScreens[SCREEN_SUB].bgScroll[3][0] = 0;
@@ -52,7 +52,7 @@ void LoadEditorPromptTilemap_021f7b18(MicrogameEditor *editor, s32 alternate) {
 /* Loads the two halves of main-screen tilemap GTCEPlace1.NSCR/GTCEFill.NSCR, then draws
  * tile graphic 0 onto the second layer when `drawGraphic` is set, else
  * clears that layer. */
-void LoadEditorRegionTilemap_021f81ac(MicrogameEditor *editor, s32 drawGraphic) {
+void LoadEditorRegionTilemap(MicrogameEditor *editor, s32 drawGraphic) {
     SetRomDirectory(&gMicrogameEditorFolder);
     LoadScreenTilemap(gBgLayers, (s32) str_GTCEPlace1_NSCR, 0, 0);
     LoadScreenTilemap(gBgLayers, (s32) str_GTCEFill_NSCR, 0x800, 0);

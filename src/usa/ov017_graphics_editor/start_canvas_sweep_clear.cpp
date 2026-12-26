@@ -17,7 +17,7 @@
  * its per-frame callback, run on the scene's control at 0x38. */
 extern "C" void StartCanvasSweepClear(GraphicsEditor *editor,
                                                         GraphicsWidget *control) {
-  if (FinishGraphicsToolStep_021f4ea4((u8 *)editor))
+  if (FinishGraphicsToolStep((u8 *)editor))
     return;
   u8 *context = (u8 *)&target_0219f040;
   NNS_SndHeapLoadState(*(u8 **)context, 2);
@@ -26,7 +26,7 @@ extern "C" void StartCanvasSweepClear(GraphicsEditor *editor,
   if (IsGraphicsEditLocked((u8 *)editor))
     return;
   ApplyGraphicsSelection((u8 *)editor);
-  FinishGraphicsToolStep_021f4ea4((u8 *)editor);
+  FinishGraphicsToolStep((u8 *)editor);
   editor->toolStep = 0;
   SaveCanvasUndoSnapshot((u8 *)editor);
   ShowTimedButtonHint((u8 *)editor, (u8 *)control, 0, 1000);

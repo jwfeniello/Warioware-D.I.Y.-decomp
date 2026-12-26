@@ -7,7 +7,7 @@ typedef void (*Clear)(u8 *, int);
 extern "C" {
 /* data_021a0a30: a second font, used for card[RECORD_CARD_TEXT35]. */
 extern u8 gFont[], target_021a0a30[];
-void DrawSpriteText_0203753c(void *, char *),
+void DrawSubSpriteText(void *, char *),
     NNS_G2dCharCanvasInitForOBJ1D(u8 *, u8 *, int, int, int),
     NNS_G2dTextCanvasInit(u8 *, u8 *, u8 *, int, int),
     DrawOrientedText(u8 *, int, int, int, int, char *),
@@ -24,7 +24,7 @@ void DrawSpriteText_0203753c(void *, char *),
 extern "C" void DrawRecordCardLabels(RecordPlayer *player) {
   RecordFile *rec = player->record;
   rec->title[sizeof(rec->title) - 1] = 0;
-  DrawSpriteText_0203753c(&player->card[RECORD_CARD_TITLE], rec->title);
+  DrawSubSpriteText(&player->card[RECORD_CARD_TITLE], rec->title);
   int t = GetSpriteTileNumber(player->card[RECORD_CARD_TEXT48].image);
   u8 outer[24];
   NNS_G2dCharCanvasInitForOBJ1D(outer, (u8 *)SCENE_SUB_OBJ_VRAM + t * SCENE_OBJ_TILE_BYTES, 8, 2, 4);

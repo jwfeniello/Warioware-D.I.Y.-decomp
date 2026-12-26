@@ -1,7 +1,7 @@
 #include "wwdiy/factory_settings.h"
 
 int FormatCaseBrand();
-void DrawSpriteLabel_021e116c();
+void DrawSpriteLabel();
 
 /* The brand labels: brandSprites[3 + kind] for the three kinds of
  * creation (games, records, comics). */
@@ -20,7 +20,7 @@ void DrawBrandLabels(FactoryScene *scene, const char *brand) {
     kind = 0;
     do {
         FormatCaseBrand(frame.text, brand, kind);
-        DrawSpriteLabel_021e116c(scene, &scene->brandSprites[kind + BRAND_LABEL_FIRST], frame.text);
+        DrawSpriteLabel(scene, &scene->brandSprites[kind + BRAND_LABEL_FIRST], frame.text);
         kind += 1;
     } while (kind < BRAND_LABELS);
 }
