@@ -76,7 +76,12 @@ def unit_addresses(fs):
     for f in fs:
         for name, addr in f.path.get('bindings', {}).items():
             bindings.setdefault(name, addr)
-    version, mode = fs[0].path['unit_version']
+    # The layout of the variables comes from a version that is known to have
+    # them at a retail address; versions of a file can differ in it.
+    laid_out = [(f.path['version'], f.path['mode']) for f in fs
+                if any(n in ('.bss', '.data', '.sbss', '.sdata', '.rodata') for n in f.path.get('bindings', {}))]
+    unit = fs[0].path['unit_version']
+    version, mode = unit if unit in laid_out or not laid_out else max(laid_out, key=laid_out.count)
     data, _ = mwcc_symbols(fs[0].path['source'], version, mode)
     # Section bases: from a section-relative binding, or a named object.
     base = {}
@@ -238,7 +243,9 @@ def link(parts, funcs, units, arity):
     by_addr = {(f.module, f.addr): f for f in funcs}
     hle_of = {}
     for name in hle:
-        targets = [(f.module, f.addr) for f in name_index.get(name, [])] + [k for k in ref.get(name, ()) if k in by_addr]
+        # (The reference list has a few names at two addresses: a routine's own name counts first.)
+        targets = [(f.module, f.addr) for f in name_index.get(name, [])] + [
+            k for k in ref.get(name, ()) if k in by_addr and by_addr[k].name not in hle]
         if not targets:
             print('warning: HLE_FN for unknown routine', name)
         for k in targets:
@@ -316,7 +323,7 @@ def link(parts, funcs, units, arity):
     # Calls by name to a replaced routine (library code calling its own file's
     # functions directly) go to the replacement too; the original stays
     # reachable as NAME__native.
-    hle_names = sorted(n for n in hle if n != 'name')
+    hle_names = sorted(n for n in hle if n != 'name' and n not in LIBC)  # the runtime uses the host's own
     alias = gen / 'hle_alias.s'
     alias.write_text('.text\n' + ''.join(f'.globl _{n}\n_{n}:\n jmp _hle_{n}\n' for n in hle_names))
     ao = OUT / 'runtime/hle_alias.o'

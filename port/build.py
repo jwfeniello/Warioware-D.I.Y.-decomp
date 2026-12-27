@@ -37,6 +37,7 @@ player_build = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(player_build)  # function_text, PASSTHROUGH
 sys.argv = _argv
 import ir
+from coff import Coff
 
 OUT = ROOT / 'build/port'
 ZIG = ROOT / 'tools/python/ziglang/zig.exe'
@@ -735,10 +736,61 @@ def header_arity(name):
     return found
 
 
+def static_init_unit(f):
+    """The start-up function of a file with layout tables. CodeWarrior converts
+    the tables' pointers to member functions when the overlay starts; clang
+    does it while compiling. So the tables are compiled, and each handler in
+    the object (a relocation, with its adjustment in the next word) becomes
+    the two stores the game's function makes."""
+    text = link_view(link_text(f.path))
+    text = re.sub(r'^(extern "C" \{ )const (?=\w+ target_[0-9a-f]{8}\[)', r'\1', text, flags=re.M)
+    # A handler copied from another module's data is not known here: a method
+    # of this name stands for it.
+    copied = re.findall(r'^extern "C" BaseMethod target_([0-9a-f]{8});', text, re.M)
+    for a in copied:
+        text = re.sub(rf'^extern "C" BaseMethod target_{a};', '', text, flags=re.M)
+        text = re.sub(rf'\btarget_{a}\b', f'&Base::copied_{a}', text)
+        text = text.replace('struct Base {', f'struct Base {{ void copied_{a}();', 1)
+    tables, err = cached_compile(text, '.cpp', [f'-I{ROOT / "include"}', f'-I{ROOT}'], f.impl + '_tables')
+    if err:
+        return None, err
+    names, stores = set(), []
+    for table, offset, handler, adjustment in handler_words(Coff(tables.read_bytes())):
+        place = f'((unsigned *)(target_{table} + {offset}))'
+        kind, address = re.search(r'(method|copied)_([0-9a-f]{8})', handler).groups()
+        names |= {f'target_{table}', f'target_{address}'}
+        if kind == 'copied':
+            stores += [f'{place}[{i}] = ((unsigned *)target_{address})[{i}];' for i in (0, 1)]
+        else:
+            stores += [f'{place}[0] = (unsigned)target_{address};', f'{place}[1] = {2 * adjustment};']
+    if not stores:
+        return None, 'no handlers in the tables'
+    code = ''.join(f'extern unsigned char {n}[];\n' for n in sorted(names))
+    return cached_compile(code + f'void {f.impl}(void) {{\n    ' + '\n    '.join(stores) + '\n}\n', '.c', [], f.impl)
+
+
+def handler_words(obj):
+    """(table, offset, method's symbol, adjustment) for each pointer to member
+    in the tables (target_ variables) of an object."""
+    at = {s.section: s for s in obj.symbols if s.section > 0 and re.fullmatch(r'_target_[0-9a-f]{8}', s.name)}
+    symbols = {s.index: s for s in obj.symbols}
+    for i in range(obj.nsec):
+        if i + 1 not in at:
+            continue
+        header = 20 + obj.optsz + 40 * i
+        raw, relocations = struct.unpack_from('<II', obj.data, header + 20)
+        count, = struct.unpack_from('<H', obj.data, header + 32)
+        for k in range(count):
+            offset, symbol, _ = struct.unpack_from('<IIH', obj.data, relocations + 10 * k)
+            yield at[i + 1].name[8:], offset, symbols[symbol].name, struct.unpack_from('<i', obj.data, raw + offset + 4)[0]
+
+
 def function_unit(f):
     """Compile one function; declarations between the functions of its file
     are tried first, and left out if they do not compile on their own. What
     does not work from the text goes through the intermediate code."""
+    if f.impl.endswith('_globalinit'):
+        return static_init_unit(f)
     unit = build_function_unit(f, True)
     if not unit[0]:
         unit = build_function_unit(f, False)
@@ -1045,9 +1097,26 @@ def library_flags(info):
 
 def plain_c(text):
     """CodeWarrior's C as clang accepts it: assembly routines leave ordinary
-    prototypes, and `((T *)p)++` changes p itself."""
+    prototypes, `((T *)p)++` changes p itself, and no symbol is weak."""
     text = re.sub(r'\basm\s+(?=[\w*\s]+\([^;{}]*\)\s*;)', '', text)
+    text = re.sub(r'__attribute__\s*\(\(weak\)\)', '', text)  # port_link.py looks for ordinary symbols
     return re.sub(r'\(\(((?:const\s+)?\w+\s*\*+)\s*\)\s*(\*?\w+)\)\s*(\+\+|--|\+=|-=|=(?!=))', r'(*(\1 *)&\2)\3', text)
+
+
+def shared_statics(text):
+    """Mark a file's static variables as used from outside: functions the game
+    has from elsewhere write them too, so clang must not take a variable this
+    file only reads for a constant."""
+    out, depth, pos = [], 0, 0
+    for m in re.finditer(r'[{}]|"(?:\\.|[^"\\\n])*"|\'(?:\\.|[^\'\\\n])*\'|\bstatic\b', text):
+        if m[0] in '{}':
+            depth += 1 if m[0] == '{' else -1
+        elif m[0] == 'static' and not depth:
+            head = re.match(r'[^;={(]*(\(\s*\*)?(.)', text[m.end():m.end() + 400], re.S)
+            if head and (head[1] or head[2] != '('):
+                out.append(text[pos:m.end()] + ' __attribute__((used))')
+                pos = m.end()
+    return ''.join(out) + text[pos:]
 
 
 def without_static(text, names):
@@ -1139,10 +1208,16 @@ def library_unit(key, fs):
     # Routines the runtime replaces (HLE_FN): drop the library's own
     # definition so that every call, including calls from the same file,
     # reaches the replacement.
-    for hle_name in HLE_NAMES:
-        if hle_name in text:
-            text = remove_definition(text, hle_name)
-            text = re.sub(r'\bstatic\s+(?:inline\s+|__inline\s+)?([^;{}()=]*?\b' + re.escape(hle_name) + r'\s*\()',
+    # The same for a function of this file that the game has from elsewhere
+    # (another version of the file, or decompiled): the matched functions call
+    # it at a known address, and this file's own may differ. PM_SetAmp once
+    # waited for a lock at another version's address that way.
+    own = {f.impl for f in fs}
+    elsewhere = {n for f in fs for n in f.path.get('bindings', {}) if re.fullmatch(r'[A-Za-z_]\w*', n)} - own
+    for other in sorted(elsewhere | set(HLE_NAMES)):
+        if other in text:
+            text = remove_definition(text, other)
+            text = re.sub(r'\bstatic\s+(?:inline\s+|__inline\s+)?([^;{}()=]*?\b' + re.escape(other) + r'\s*\()',
                           r'\1', text)
     # Functions the cartridge has at their own address must stay ordinary
     # global functions: clang may inline away, or change the calling
@@ -1156,7 +1231,7 @@ def library_unit(key, fs):
         text = narrow_on_entry(text, f.impl)
         text = re.sub(r'\bstatic\s+(?:inline\s+|__inline\s+)?([^;{}()=]*?\b' + re.escape(f.impl) + r'\s*\()',
                       r'\1', text)
-    text = struct_result(text, 'NNSi_G2dFontGetTextRect', 'NNSG2dTextRect')
+    text = shared_statics(struct_result(text, 'NNSi_G2dFontGetTextRect', 'NNSG2dTextRect'))
     obj, err = cached_compile(text, '.c', LIB_FLAGS, name)
     mixed = set(re.findall(r"static declaration of '(\w+)' follows non-static", err or ''))
     if mixed:
@@ -1214,6 +1289,8 @@ def collect(funcs):
         impl = transfers()[f.impl]['source'] if f.impl in transfers() else f.impl
         f.returns = result_type(texts[f.path], impl)
         f.params = parameter_kinds(texts[f.path], impl)
+        if impl.endswith('_globalinit'):
+            f.returns = 0  # made by the compiler: the file has no definition to read
         if returns_struct(texts[f.path], impl):
             STRUCT_RETURNS.add(f.addr)
         params = definition_params(texts[f.path], impl)

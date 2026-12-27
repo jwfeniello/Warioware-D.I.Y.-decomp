@@ -3,13 +3,14 @@
 Runs WarioWare: D.I.Y. on Windows from this repository's decompiled source.
 Each ARM9 function of the game, and of the Nintendo libraries it links, is
 compiled as native x86 code where its source compiles cleanly for x86: in
-the current build that is 8,217 functions (about 93% of the code), including
-nearly all of the game's own. The other 253 (about 6.5%) run from the retail
-code in a small ARM interpreter; more than half of those bytes are GameSpy's
-networking library (see "What is not native" below). The DS hardware is
+the current build that is 8,243 functions (about 95% of the code), including
+all of the game's own. Another 108 small routines are replaced by code in the
+runtime. The other 174 (about 4%) are left to a small ARM interpreter, which
+runs the retail code; nearly all of those bytes are GameSpy's networking
+library (see "What is not native" below). The DS hardware is
 emulated in software: the 2D engines, timers, DMA, the game card and the
 sound driver.
-3D, the microphone and Wi-Fi are not supported yet. The long-term goal is to
+3D and Wi-Fi are not supported yet. The long-term goal is to
 replace the emulated hardware with SDL/OpenGL, by reimplementing the
 graphics, sound and input libraries on top of it.
 
@@ -117,14 +118,16 @@ file compiled whole. `port_link.py` points their globals and statics at the
 cartridge's addresses (from `sdk_sources.json` and the Metrowerks objects), so
 library and game share state exactly as on the DS.
 
-**What is not native.** A small ARM interpreter (`runtime/arm.c`) runs, from
-the retail code itself, the functions that have no native build: hand-written
-assembly, the functions that come from GameSpy's published source (73 KB, for
-online services that no longer exist), the static initialisers (they run once
-when an overlay loads), and a few routines of the C and C++ runtime. Routines
-that are assembly on the DS and touch the CPU itself (thread contexts,
-interrupt bits, Halt, BIOS calls, memory copies, caches) are replaced by
-native code in `runtime/` (`HLE_FN`). Division by zero in native code is
+**What is not native.** A small ARM interpreter (`runtime/arm.c`) is there for
+the functions without a native build: those that come from GameSpy's published
+source (73 KB, for online services that no longer exist), the C++ exception
+unwinder, and boot and cache code that the port does not need. Routines that
+are assembly on the DS (thread contexts, interrupt bits, Halt, BIOS calls,
+memory copies, caches, locks, decimal arithmetic) are replaced by native code
+in `runtime/` (`HLE_FN`; most are in `hle.c` and `lib.c`). A file with layout
+tables has a start-up function that CodeWarrior made to fill in the tables'
+handlers: `static_init_unit` in `build.py` makes it again from the same tables.
+Division by zero in native code is
 caught (`runtime/io.c`) and gets the result the DS library routine gives
 (the DS never traps on it). The WarioWare, Inc. lobby's zoom divides by
 zero on entry.
@@ -136,7 +139,8 @@ are Windows fibers driven by the SDK's own scheduler (`runtime/os.c`). The
 2D engines are drawn from VRAM, OAM and registers (`runtime/ppu.c`). The
 ARM7's services answer over the IPC FIFO (`runtime/arm7.c`): sound through
 Nintendo's ARM7 sound driver (`snd7.dll` from the player build), touch panel,
-power management, RTC and card backup. The sound driver also runs when
+power management, RTC, card backup and the microphone (`runtime/mic.c`: the
+default recording device of Windows, open only while the game is sampling). The sound driver also runs when
 Windows takes no audio (its output is behind, or the device is gone): the game
 waits for its replies.
 
@@ -168,6 +172,8 @@ Environment variables (addresses in hex):
   `WWDIY_CHANGE=ADDR` logs at the next interpreted branch whenever the word
   has changed, whoever wrote it.
 - `WWDIY_NOAUDIO=1` drops all audio, as when the output device has stopped.
+- `WWDIY_MIC=file.wav` plays a 16-bit PCM file into the microphone, over and
+  over; `WWDIY_MIC=-` gives it silence. Neither opens a recording device.
 - `WWDIY_CARDTRACE=1` logs card commands (2: also page reads and DMA).
 - `WWDIY_EFFECT=frame:effect,...` starts a microgame screen effect (0
   flash, 1 shake, 2 confetti, 3 freeze) on the running scene through the

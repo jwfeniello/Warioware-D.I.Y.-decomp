@@ -86,6 +86,10 @@ static int tp_auto, tp_per_frame;
 
 static void reply(u32 tag, u32 command, u32 result) { from_arm7(tag, END | 0x8000 | command << 8 | (result & 0xff)); }
 
+void arm7_reply(u32 command, u32 result) { reply(TAG_MIC, command, result); }  // for mic.c
+void mic_request(u32 command, const u32 *words, int count);
+void mic_frame(void);
+
 static void touch_sample(void) {
     u32 v = 0;
     if (host_touch) v = (u32)(host_touch_x * 16) | (u32)(host_touch_y * 16) << 12 | 1u << 24;
@@ -113,11 +117,13 @@ static void spi_request(u32 tag, const u32 *w, int n) {
             reply(tag, command, 0);
         }
         break;
+    case TAG_MIC:
+        mic_request(command, w, n);
+        break;
     default:
         reply(tag, command, 0);
         break;
     }
-    (void)n;
 }
 
 // ---- real-time clock: the host's local time, BCD, in shared system work ----
@@ -236,8 +242,10 @@ void arm7_receive(u32 word) {
     }
 }
 
-// Once per frame, besides sound: buttons and touch-panel auto-sampling.
+// Once per frame, besides sound: buttons, microphone and touch-panel
+// auto-sampling.
 void arm7_input_frame(void) {
+    mic_frame();
     // As the ARM7 stores them, already in KEYINPUT's layout (the game ORs
     // this into KEYINPUT): X bit 10, Y bit 11, debug bit 13; 1 = released.
     u16 xy = 1u << 13;
