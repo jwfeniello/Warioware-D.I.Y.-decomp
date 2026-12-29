@@ -11,7 +11,7 @@ from collections import defaultdict
 from pathlib import Path
 
 from modules import ROOT, modules
-from verify import HASHES, verify, resolve_at
+from verify import HASHES, module_memory, verify, resolve_at
 from index_matches import index as write_index
 
 
@@ -67,7 +67,9 @@ def main():
     groups = defaultdict(list)
     matched = {}
     stamps = {}
+    memory = {}
     for m in modules("usa"):
+        memory[m.name] = module_memory(m)
         for symbol, mode, size, addr in m.symbols:
             row = rows.get((m.name,addr))
             key = row["source"].split("#")[0] if row else ""
@@ -83,7 +85,7 @@ def main():
         for i,(source,entries) in enumerate(sorted(groups.items())):
             targets=[];bases=[]
             for mod,sym,mode,raw,addr,impl in entries:
-                compiled=resolve_at(reloc[impl],addr) if impl in reloc else plain.get(impl)
+                compiled=resolve_at(reloc[impl],addr,memory[mod]) if impl in reloc else plain.get(impl)
                 name=f"{mod}_{addr:08x}"
                 if source and compiled != raw:
                     raise ValueError(f"Compiled bytes differ for {name} in {source}")

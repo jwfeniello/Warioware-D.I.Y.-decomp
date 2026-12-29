@@ -4,6 +4,8 @@
 
 # WarioWare: D.I.Y. decompilation
 
+[![Code matched](https://bytematch.dev/jwfeniello/Warioware-D.I.Y.-decomp.svg?measure=matched_code&label=Code)](https://bytematch.dev/jwfeniello/Warioware-D.I.Y.-decomp) [![Functions matched](https://bytematch.dev/jwfeniello/Warioware-D.I.Y.-decomp.svg?measure=matched_functions&label=Functions)](https://bytematch.dev/jwfeniello/Warioware-D.I.Y.-decomp)
+
 A matching decompilation of the Nintendo DS game, focused on the USA release (UORE).
 
 The recovered C and C++ code is in [src](src), one folder per game area: [src/usa](src/usa) has a folder for each screen overlay (`ov002_shop`, `ov018_music_editor`, ...) and for each part of the main binary (`main/system`, `main/menu_ui`, ...); see [src/README.md](src/README.md). Shared struct types are in [include/wwdiy](include/wwdiy). Use the [function index](data/functions.tsv) to find a routine by ROM address or overlay.
@@ -24,7 +26,7 @@ Curious what was hiding in the game? See the [interesting findings](docs/interes
 
 > **Native player:** [`player/`](player/README.md) builds a Windows program that plays microgames by compiling the decompiled engine natively (no emulator): `python player/build.py`, then run `build/player/wwdiy_player.exe` on a `.GP` microgame from your own ROM.
 
-> **Native port (work in progress):** [`port/`](port/README.md) runs the whole game on Windows. The game's code is compiled from this source to native x86, but the DS hardware underneath it is still emulated in software: the 2D graphics engines, timers, DMA, the game card and the sound driver. About 93% of the ARM9 code runs natively, including nearly all of the game's own; the other 6.5% runs from the retail code in a small ARM interpreter. More than half of that is GameSpy's networking library, and the rest is mostly static initialisers, the C runtime and routines written in assembly. 3D, the microphone and Wi-Fi aren't supported yet. The goal is to replace the emulated hardware with SDL/OpenGL by reimplementing Nintendo's graphics, sound and input libraries on top of it. The port is separate from the decomp: the decomp's accuracy is measured by byte-matching against the retail ROM, not by the port.
+> **Native port (work in progress):** [`port/`](port/README.md) runs the whole game on Windows. The game's code is compiled from this source to native x86, but the DS hardware underneath it is still emulated in software: the 2D graphics engines, timers, DMA, the game card and the sound driver. About 96% of the ARM9 code runs natively, including all of the game's own; the other 4% runs from the retail code in a small ARM interpreter, and nearly all of that is GameSpy's networking library. The microphone works; 3D and Wi-Fi aren't supported yet. The goal is to replace the emulated hardware with SDL/OpenGL by reimplementing Nintendo's graphics, sound and input libraries on top of it. The port is separate from the decomp: the decomp's accuracy is measured by byte-matching against the retail ROM, not by the port.
 
 ## Progress
 
@@ -40,7 +42,7 @@ Byte-matched functions compile to the exact retail bytes. `scripts/verify.py` sp
 
 **Scope.** The decomp covers the ARM9 processor, which runs the game. The ARM7 side (sound, touch panel, power, Wi-Fi) is Nintendo's standard system component and is not decompiled. **The assembly sources are not undecompiled game code:** they hold only the 116 routines described above, and all of them byte-match. Every other function has C or C++ source. The `asm/` folder a local build produces is a generated disassembly of the whole ROM, used only as reference.
 
-The [progress report](https://github.com/jwfeniello/Warioware-D.I.Y.-decomp/actions/workflows/usa-report.yml) includes game code and the [SDK and middleware sources](docs/libraries.md).
+The [progress report](https://github.com/jwfeniello/Warioware-D.I.Y.-decomp/actions/workflows/usa-report.yml) includes game code and the [SDK and middleware sources](docs/libraries.md). [ByteMatch](https://bytematch.dev/jwfeniello/Warioware-D.I.Y.-decomp) shows it function by function. After changing or moving a source file, run `python scripts/generate_usa_objdiff.py --objdiff path/to/objdiff-cli` and commit the two files it updates in `config/usa`; otherwise the report on GitHub fails and ByteMatch keeps the old numbers.
 
 ## Build
 
