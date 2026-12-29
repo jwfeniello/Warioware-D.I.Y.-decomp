@@ -3,9 +3,10 @@
 Runs WarioWare: D.I.Y. on Windows from this repository's decompiled source.
 Each ARM9 function of the game, and of the Nintendo libraries it links, is
 compiled as native x86 code where its source compiles cleanly for x86: in
-the current build that is 8,243 functions (about 95% of the code), including
-all of the game's own. Another 108 small routines are replaced by code in the
-runtime. The other 174 (about 4%) are left to a small ARM interpreter, which
+the current build that is 8,243 functions (about 84% of the ARM9 code),
+including all of the game's own. The Wi-Fi overlay (ov030, 1,780 functions,
+about 12%) is left out. Another 108 small routines are replaced by code in the
+runtime. The other 174 (about 3.5%) are left to a small ARM interpreter, which
 runs the retail code; nearly all of those bytes are GameSpy's networking
 library (see "What is not native" below). The DS hardware is
 emulated in software: the 2D engines, timers, DMA, the game card and the

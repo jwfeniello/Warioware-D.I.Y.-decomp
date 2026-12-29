@@ -42,7 +42,7 @@ from coff import Coff
 OUT = ROOT / 'build/port'
 ZIG = ROOT / 'tools/python/ziglang/zig.exe'
 TARGET = 'x86-windows-gnu'
-SKIP_MODULES = {'ov030'}  # DS Download Play client (Thumb networking); not ported
+SKIP_MODULES = {'ov030'}  # Wi-Fi Connection libraries; not ported
 COMMON = ['-target', TARGET, '-O1', '-w', '-fno-auto-import', '-mno-ms-bitfields', '-fno-omit-frame-pointer',
           '-include', str(ROOT / 'port/include/ds_abi.h'), '-fwrapv', '-fno-strict-aliasing', '-fsigned-char', '-msse2',
           '-mfpmath=sse', '-fno-builtin', '-ffunction-sections', '-fdata-sections',
